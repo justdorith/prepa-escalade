@@ -249,7 +249,7 @@ $('choix').addEventListener('change',e=>{
 
 /* ---------- séances */
 const cartes=()=>{$('seances').innerHTML=SE.map(s=>`<section class="seance" id="${s.id}"><div class="w"><div class="tete"><div><p class="j" data-j="${s.id}"></p><h2>${s.n}</h2><p class="r">${s.r}</p></div><button class="go" data-go="${s.id}">Lancer, 15&nbsp;min</button></div><div class="mvts">${xs(s).map(x=>`<article data-x="${x}"></article>`).join('')}</div></div></section>`).join('');
-$('post').innerHTML=MO.map(([f,n,c,m])=>`<div>${figure(f)}<h3>${n}</h3><p><b>${m.length<2?'1&nbsp;min':m[0]?'1&nbsp;min par côté':'2&nbsp;min'}.</b> ${c}</p></div>`).join('');refait()};
+$('post').innerHTML=MO.map(([f,n,c,m])=>`<div>${figure(f)}<h3>${n}</h3><p><b>${m.length<2?'1&nbsp;min':m[0]?'2&nbsp;min, 1&nbsp;par côté':'2&nbsp;min'}.</b> ${c}</p></div>`).join('');refait()};
 cartes();
 $('seances').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.closest('[data-x]'),d=b.dataset.d;regle(a.dataset.x,+d);const c=a.querySelector(`[data-d="${d}"]`);(c.disabled?a.querySelector(`[data-d="${-d}"]`):c).focus()});
 
