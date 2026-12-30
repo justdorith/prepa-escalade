@@ -58,15 +58,40 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .troupe .fig{width:100%;align-self:end;max-width:calc(var(--w)*1.75px)}.troupe b{font-weight:500;padding:6px 2px 2px;text-wrap:balance}
 .troupe a:hover b{text-decoration:underline;text-underline-offset:3px}
 .soir .go{min-height:58px;padding:0 28px;font-size:19px}.info{background:#ffffff21;border-radius:14px;padding:14px 16px 16px;margin-bottom:20px;max-width:470px}.info p{font-size:17px;line-height:1.4}.info button{min-height:46px;margin:12px 8px 0 0;padding:0 16px;border:0;border-radius:12px;background:var(--craie);color:var(--nuit);font-size:15px}.info button+button{background:#ffffff26;color:inherit}
-.onglets[hidden]{display:none}.soir .note{margin:0 0 12px;font-size:16px;max-width:40ch}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
-.lourd{position:relative;margin-top:8px;cursor:pointer}.lourd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.lourd span{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.lourd span::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff80}
-.lourd input:checked+span::before{background:var(--soleil);box-shadow:none}.lourd input:checked+span::after{content:"";position:absolute;left:9px;top:14px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
-.lourd input:focus-visible+span{outline:3px solid var(--craie);outline-offset:2px;border-radius:8px}
+.soir .note{margin:0 0 12px;font-size:16px;max-width:40ch}
+.coche{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 17px 0 13px;border:0;border-radius:14px;background:#ffffff26;color:inherit;font-size:16px;font-weight:500;text-align:start}
+.coche::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;opacity:.75}
+.coche[aria-pressed=true]{background:var(--craie);color:var(--nuit);font-weight:700}.coche[aria-pressed=true]::before{background:#10546b;box-shadow:none;opacity:1}
+.coche[aria-pressed=true]::after{content:"";position:absolute;left:22px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid var(--craie);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.soir .duo{flex-wrap:wrap}.soir .duo .go{padding:0 20px}.soir .coche{min-height:58px}
+.plutot{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.plutot p{flex:0 0 100%;font-size:15px}
+.plutot button{min-height:44px;padding:0 13px;border:0;border-radius:11px;background:#ffffff1f;font-size:15px;font-weight:500}.plutot [aria-pressed=true]{background:var(--craie);color:var(--nuit);font-weight:700}
 .agenda{margin-top:16px;max-width:392px}
-.onglets{display:flex;gap:4px;margin-bottom:12px}
-.onglets button{min-height:44px;padding:0 13px;border:0;border-radius:11px;background:none;font-size:15px;font-weight:500}
-.onglets [aria-pressed=true]{background:#ffffff26;font-weight:700}
+.cal{min-width:0}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.onglets{display:flex;padding:3px;border-radius:14px;background:#0000002e}
+.onglets button{min-height:44px;padding:0 15px;border:0;border-radius:11px;background:none;font-size:16px;font-weight:500}
+.onglets [aria-pressed=true]{background:#ffffff38;font-weight:700}
+.nav{display:flex;gap:6px}.nav button{min-height:46px;border:0;border-radius:12px;background:#ffffff26;font-size:15px;font-weight:500;padding:0 12px}.nav button:disabled{opacity:.35;cursor:default}
+.nav .fl{width:46px;padding:0;display:grid;place-items:center}.fl::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateX(2px) rotate(45deg)}.fl.d::before{transform:translateX(-2px) rotate(225deg)}
+.titre{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:23px;font-weight:700;line-height:1.15;margin:14px 0 10px}#cr{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:#ffffff26;font-size:15px;font-weight:500}#cr[hidden]{display:none}.titre small{display:block;font-size:15px;font-weight:500;margin-top:3px}
+.sauve{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:15px;line-height:1.35}.sauve button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#ffffff26;font-size:16px;font-weight:700}.sauve p{max-width:52ch}
+@media(max-width:600px){#vs:not([hidden])~.sauve{margin-left:74px;flex-wrap:wrap}.sauve{gap:10px;margin-top:10px}} /* la corde passe à gauche */
+/* le mois : rond corail pour un renfo, carré jaune pour l'escalade ; plein quand c'est fait */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mois{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+.mois th{font-size:14px;font-weight:500;padding:0}.mois thead th{padding-bottom:5px}.mois th:first-child{width:30px;text-align:start}
+.mois td{padding:2px}.mois td button{position:relative;width:100%;min-height:66px;display:grid;align-content:start;justify-items:center;gap:3px;padding:4px 0 9px;border:0;border-radius:12px;background:#ffffff17;font-size:15px;font-weight:500}
+.mois .ici button{background:#ffffff33}.mois .hors button{background:none}.mois .hors button>*{opacity:.5}.mois button:disabled{background:none;opacity:.45;cursor:default}
+.mois button:enabled:hover{background:#ffffff40}
+.nu{line-height:20px;padding:0 6px}.mois [aria-current] .nu{background:var(--craie);color:var(--nuit);border-radius:7px;font-weight:700}
+.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px}.pts small{flex:0 0 100%;font-size:14px;font-weight:500}
+.pt{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;box-shadow:inset 0 0 0 2px #ff8468;font:700 14px/1 Rubik,sans-serif}.pt.ok{background:var(--prise);color:var(--nuit);box-shadow:none}
+.pt.vol{border-radius:8px;box-shadow:inset 0 0 0 2px var(--soleil)}.pt.vol.ok{background:var(--soleil);box-shadow:none}.pt.vide{box-shadow:none;font-weight:500;font-size:18px;opacity:.75}
+.mo{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #a9dbe4}.mo.ok{background:#a9dbe4}.mois .mo{position:absolute;bottom:4px;left:50%;margin-left:-3.5px}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:15px;margin-top:12px}.lgd span{display:flex;align-items:center;gap:6px}.lgd .pt{width:24px;height:24px;font-size:13px}
+@media(max-width:1000px){.pts small{display:none}}
+@media(min-width:1001px){.mois td button{min-height:86px;padding-bottom:14px}.mois .mo{bottom:5px}}
 .choix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .choix legend{padding:0 0 8px;font-weight:700}
 .choix label{position:relative;cursor:pointer}
@@ -82,9 +107,9 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .corde{stroke:var(--craie);stroke-width:5}
 .petit{display:none}
 .voie li{position:absolute;left:var(--x);top:var(--y)}
-.voie a{position:absolute;left:-56px;top:-28px;width:112px;display:grid;justify-items:center;gap:5px;color:inherit;text-decoration:none;text-align:center;line-height:1.2;font-size:15px}
+.voie button{position:absolute;left:-56px;top:-28px;width:112px;display:grid;justify-items:center;gap:5px;color:inherit;text-align:center;line-height:1.2;font-size:15px;font-weight:400;padding:0;border:0;background:none}.voie button:disabled{opacity:.6;cursor:default}
 .voie b{display:block;font-weight:700}
-.voie a span{display:block;font-size:14px}
+.voie button span{display:block;font-size:14px}
 .prise{position:relative;display:block;width:58px;height:50px;background:var(--prise);border-radius:58% 42% 50% 50%/52% 62% 38% 48%;box-shadow:inset -8px -9px 0 var(--prise2),0 7px 0 #0003;transform:rotate(var(--r,0deg))}
 .prise::after{content:"";position:absolute;left:44%;top:40%;width:9px;height:9px;border-radius:50%;background:#7c1f0b}
 li:nth-child(3n+1) .prise{--r:-14deg;border-radius:48% 52% 36% 64%/60% 42% 58% 40%}
@@ -93,20 +118,22 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .prise.vol{width:64px;height:54px;border-radius:0;box-shadow:none;background:linear-gradient(112deg,#ffe58a 0 47%,#e2ac12 47.5%);clip-path:polygon(44% 0,100% 82%,72% 100%,0 86%)}.prise.vol::after{left:40%;top:58%;background:#8a6600}
 .voie .prise.vol{border-radius:0}
 .prise.rep{width:38px;height:32px;background:#ffffff2b;box-shadow:none}.prise.rep::after{background:none}
-.voie a:hover .prise{filter:brightness(1.08)}
-.fait .prise-c::before{content:"";position:absolute;z-index:1;left:-15px;top:-7px;width:24px;height:6px;border-radius:4px;background:var(--craie);transform:rotate(-38deg)}
+.voie button:enabled:hover .prise{filter:brightness(1.08)}
+.fait .prise-c::before{content:"";position:absolute;z-index:1;right:-9px;top:-7px;width:24px;height:24px;border-radius:50%;background:var(--craie)}.fait .prise-c::after{content:"";position:absolute;z-index:2;right:0;top:-3px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
 .prise-c{position:relative;display:grid;place-items:center;height:50px}
-.now a{align-content:end;top:auto;bottom:-28px}
+.now button{align-content:end;top:auto;bottom:-28px}
 .now .prise-c{order:2}
 .now b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:3px 9px;justify-self:center;margin:0 auto 3px;width:max-content}
 .grimpeuse{position:absolute;z-index:1;left:-115px;top:-23px;width:150px;pointer-events:none}.grimpeuse .fig{width:100%}
+@media(min-width:601px){.voie li:nth-child(even) .grimpeuse{left:-35px;transform:scaleX(-1)}.voie li:nth-child(even):has(+ .now) .prise-c::before{right:auto;left:-9px}.voie li:nth-child(even):has(+ .now) .prise-c::after{right:auto;left:0}} /* un jour sur deux, de l'autre côté de la prise */
 @media(max-width:860px){.mur>.w{grid-template-columns:minmax(0,1fr)}.paroi{height:430px}}
 @media(max-width:600px){
 .large,.autres{display:none}.petit{display:block}.paroi{height:480px;margin-top:4px}
 .voie li{left:var(--mx);top:var(--my)}
-.voie a,.now a{left:-29px;top:-29px;bottom:auto;width:max-content;max-width:250px;min-height:58px;display:flex;align-items:center;gap:14px;text-align:start;font-size:16px}
-.voie a span{font-size:15px}.now .prise-c{order:0}.now b{justify-self:start;margin:0 0 3px;}
+.voie button,.now button{left:-29px;top:-29px;bottom:auto;width:max-content;max-width:250px;min-height:58px;display:flex;align-items:center;gap:14px;text-align:start;font-size:16px}
+.voie button span{font-size:15px}.now .prise-c{order:0}.now b{justify-self:start;margin:0 0 3px;}
 .grimpeuse{left:-87px;top:-15px;width:104px}.voie li:nth-child(even) .grimpeuse{top:-41px} /* un jour sur deux, plus haut : sinon elle cache le nom du jour d'en dessous */
+.voie li:nth-child(odd):has(+ .now) .prise-c::before{right:auto;left:-9px}.voie li:nth-child(odd):has(+ .now) .prise-c::after{right:auto;left:0}
 }
 /* silhouettes */
 .fig{display:block;width:calc(var(--w)*var(--z,1.4)*1px);max-width:100%;height:auto;aspect-ratio:var(--w)/var(--h);overflow:visible;--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fp:var(--soleil);--fo:var(--mur)}
@@ -124,19 +151,25 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <h1><i class="prise" aria-hidden="true"></i>Renfo maison escalade</h1>
     <div class="soir" id="soir"></div>
     <div class="agenda">
-      <div class="onglets"><button id="o0" aria-pressed="true">Cette semaine</button><button id="o1" aria-pressed="false">Semaine suivante</button></div>
-      <fieldset class="choix" id="choix"><legend>Tes jours d'escalade</legend></fieldset>
-      <p>Ces jours-là, mobilité. Les autres soirs, renfo. Tout reste dans ce téléphone, rien n'est envoyé.</p>
+      <fieldset class="choix" id="choix"><legend>Tes jours d'escalade, chaque semaine</legend></fieldset>
+      <p>Une exception&nbsp;? Touche le jour dans le calendrier. Les autres soirs, renfo.</p>
     </div>
   </div>
-  <nav class="paroi" aria-label="La semaine, de lundi en bas à dimanche en haut">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="large"><path class="topo" id="topoL"/><path class="corde" id="cordeL"/></g><g class="petit"><path class="topo" id="topoP"/><path class="corde" id="cordeP"/></g></svg>
-    <ol class="voie" id="voie"></ol>
-  </nav>
+  <div class="cal" id="cal">
+    <div class="barre"><div class="onglets" role="group" aria-label="Affichage du calendrier"><button type="button" id="o0" aria-pressed="true">Semaine</button><button type="button" id="o1" aria-pressed="false">Mois</button></div>
+      <div class="nav"><button type="button" id="cg" class="fl" aria-label="Avant"></button><button type="button" id="cd" class="fl d" aria-label="Après"></button></div></div>
+    <div class="titre"><p id="ct" aria-live="polite"></p><button type="button" id="cr" hidden>Aujourd'hui</button></div>
+    <div class="paroi" id="vs" role="group" aria-label="La semaine, de lundi en bas à dimanche en haut">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="large"><path class="topo" id="topoL"/><path class="corde" id="cordeL"/></g><g class="petit"><path class="topo" id="topoP"/><path class="corde" id="cordeP"/></g></svg>
+      <ol class="voie" id="voie"></ol>
+    </div>
+    <div id="vm" hidden></div>
+    <div class="sauve"><button type="button" id="cop">Sauvegarder</button><p id="cs" role="status"></p></div>
+  </div>
 </div></header>
 
 <style>
-.cop::before,#inst::before{display:none}.cop{margin-top:20px;background:light-dark(#10546b,#1f6a82);color:var(--craie)}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
+#inst::before{display:none}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
 @media(max-width:600px){.appli{display:block}}
 @media(display-mode:standalone){.appli{display:none}}
 </style>
@@ -144,7 +177,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <h2>Installer sur le téléphone</h2>
   <button class="go" id="inst" hidden>Installer l'appli</button>
   <p id="im">Dans Chrome, touche le menu ⋮, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;» et «&nbsp;Installer&nbsp;». Si l'icône n'apparaît pas, autorise Chrome à créer des raccourcis&nbsp;: réglages du téléphone, Applications, Chrome, Autorisations.</p>
-  <p>Ouvre ensuite l'icône et coche tes jours d'escalade dedans. Tu as le plein écran, ça marche sans réseau, et tes résultats y restent.</p>
+  <p>Ouvre ensuite l'icône et coche tes jours d'escalade dedans. Tu as le plein écran, ça marche sans réseau, et ton suivi y reste.</p>
   <button class="go alt" id="essai">Tester la voix</button>
   <p id="vx" role="status"></p>
   <p id="hc"></p>
@@ -170,9 +203,9 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <li><i>2</i>Échauff.</li><li class="f"><i>3</i>Légère</li><li class="d"><i>3</i>Dure</li><li class="d"><i>3</i>Dure</li><li class="d"><i>3</i>Dure</li><li><i>1</i>Fin</li>
   </ol>
   <div class="trois">
-    <p><b>5, puis 6, puis 7&nbsp;répétitions</b>3&nbsp;séries dures de 5&nbsp;répétitions la première semaine, puis une répétition de plus chaque semaine.</p>
+    <p><b>5, puis 6, puis 7&nbsp;répétitions</b>Une séance faite, c'est une répétition de plus la semaine suivante. Après trois semaines, l'exercice passe au cran du dessus.</p>
     <p><b>Dur, mais propre</b>Descends en 3&nbsp;s, remonte vite. Arrête quand tu pourrais encore en faire 1 ou 2.</p>
-    <p><b>Trop facile, trop dur&nbsp;?</b>Touche le bouton pendant la récup. L'exercice s'ajuste dès la série suivante.</p>
+    <p><b>Rien à régler</b>Coche ce que tu fais, la suite se cale dessus. Une série vraiment trop facile ou trop dure&nbsp;? Touche le bouton pendant la récup.</p>
   </div>
   <p class="pq">Pourquoi s'arrêter avant l'échec&nbsp;: la force progresse autant, alors que c'est surtout en s'approchant de l'échec que le muscle prend du volume (Robinson et al., 2024).</p>
 </div></section>
@@ -192,6 +225,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .mvts .but{margin-top:7px;font-weight:500}.mvts .but b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap}@media(min-width:601px) and (max-width:1000px){.mvts .but b{font-size:20px}}
 .mvts .lg{font-size:15px;color:var(--doux);margin-top:4px}
 .mvts p.c{margin:10px 0 14px}
+.suite{align-self:end}.suite>p{font-weight:500;color:light-dark(#0d6b4f,#7fd6b4)}.suite summary{display:inline-flex;align-items:center;min-height:46px;font-size:15px;color:var(--doux);cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}.suite summary::-webkit-details-marker{display:none}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:12px;overflow:hidden;align-self:end}
 .pm button{min-height:46px;border:0;background:light-dark(#e2eef1,#133f4d);font-size:15px;font-weight:500}.pm button:focus-visible{outline-offset:-4px;border-radius:12px}
 .pm button:disabled{opacity:.4;cursor:default}
@@ -218,12 +252,12 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 
 <style>
 .grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
-.grimpe .pm{margin-top:12px;max-width:340px}.grimpe .pm button{background:#ffffff26;color:inherit}#gc{margin-top:8px;font-weight:700}.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
+.grimpe .suite{max-width:340px;margin-top:6px}.grimpe .suite>p,.grimpe summary{color:inherit}.grimpe .pm button{background:#ffffff26;color:inherit}#gc{margin-top:8px;font-weight:700}.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
 </style>
 <section class="grimpe pli" id="grimpe"><h2 class="plih"><button type="button" aria-expanded="false"><span><small class="je"></small>À la salle d'escalade</span></button></h2><div class="w">
   <h2>À la salle d'escalade</h2>
   <div class="trois">
-    <div><b>Avec tractions<span id="gt"></span></b><p>Juste après l'échauffement&nbsp;: <span id="gn"></span>&nbsp;séries de 3&nbsp;tractions, 2&nbsp;min&nbsp;30 de repos.</p><p id="gc"></p><div class="pm" id="gp"><button data-d="-1">Plus facile</button><button data-d="1">Plus dur</button></div></div>
+    <div><b>Avec tractions<span id="gt"></span></b><p>Juste après l'échauffement&nbsp;: <span id="gn"></span>, 2&nbsp;min&nbsp;30 de repos.</p><p id="gc"></p><div class="suite"><p id="ge"></p><details><summary>Régler à la main</summary><div id="gp"></div></details></div></div>
     <div><b>Sans tractions<span id="gs"></span></b><p>Escalade seulement. C'est le jour pour essayer dur.</p></div>
     <div><b>Et les doigts&nbsp;?</b><p>Ils se renforcent en grimpant. Les tendons suivent moins vite que les muscles&nbsp;: pas de poutre à ajouter pendant ces huit semaines.</p></div>
   </div>
@@ -232,50 +266,38 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 <style>
 .sem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin:24px 0 26px}
 @media(max-width:600px){.sem{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}} /* deux blocs de quatre semaines */
-.sem button{display:grid;gap:4px;padding:6px;border:0;border-radius:14px;background:none;font-size:15px}
+.sem li{display:grid;gap:4px;padding:6px;border-radius:14px;font-size:15px;font-weight:700;line-height:1.2;text-align:center}
 .sem small{font-size:13px;font-weight:500;white-space:nowrap}.sem i{height:26px;border-radius:7px;background:var(--prise)}.sem i.f{background:light-dark(#ffc6b8,#74392a)}
-.sem button[aria-pressed=true]{background:var(--soleil);color:var(--nuit)}
-.sem button[aria-pressed=true] i.f{background:#ff9d85}
+.sem .ici{background:var(--soleil);color:var(--nuit)}.sem .ici i.f{background:#ff9d85}.sem .fini i{opacity:.45}
 .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
 .phases b{display:block;font-weight:700}
 .leg{color:var(--doux);max-width:64ch;margin-top:10px}
 @media(max-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr);gap:12px}.sem button{padding:5px 3px}.sem i{height:22px}}
+@media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr);gap:12px}.sem li{padding:5px 3px}.sem i{height:22px}}
 </style>
 <section class="pli" id="semaines"><h2 class="plih"><button type="button" aria-expanded="false"><span><small id="ws"></small>Huit semaines</span></button></h2><div class="w">
   <h2 id="dates">Huit semaines</h2>
-  <p class="leg">Touche la semaine où tu en es, la page et le minuteur s'y adaptent. Sur une jambe, compte une répétition de moins, de chaque côté.</p>
-  <div class="sem" id="sem"></div>
+  <p class="leg">Rien à choisir&nbsp;: la semaine compte dès que tu as coché deux renfos. Sinon, elle se refait. Sur une jambe, compte une répétition de moins, de chaque côté.</p>
+  <ol class="sem" id="sem"></ol>
   <div class="phases">
-    <p><b>S1 à S3</b>Même exercice, une répétition de plus chaque semaine.</p>
+    <p><b>S1 à S3</b>Même exercice, une répétition de plus à chaque semaine faite.</p>
     <p><b>S4</b>Semaine légère. Bonne semaine pour essayer une voie dure.</p>
-    <p><b>S5 à S7</b>Tout passe un cran plus dur, et tu repars à 3&nbsp;séries de&nbsp;5.</p>
-    <p><b>S8</b>Semaine légère, puis refais les <a href="#progres">tests de la semaine&nbsp;1</a>.</p>
+    <p><b>S5 à S7</b>Un exercice fait trois semaines passe au cran du dessus, et repart à 5&nbsp;répétitions.</p>
+    <p><b>S8</b>Semaine légère. Ensuite, huit nouvelles semaines s'enchaînent toutes seules, à partir de ton niveau.</p>
   </div>
 </div></section>
 
 <style>
 .phases a,.leg a{color:inherit;text-underline-offset:3px}
 .pro .w{padding-top:0}
-.tests{width:100%;max-width:820px;border-collapse:collapse;margin-top:18px;table-layout:fixed}
-.tests th,.tests td{padding:12px 5px;border-top:1px solid var(--trait);vertical-align:middle;text-align:center}
-.tests thead th{border:0;padding-block:0 6px;font-size:15px}.tests th:first-child{text-align:start;padding-left:0;width:auto}
-.tests th:nth-child(2),.tests th:nth-child(3){width:78px}.tests th:nth-child(4){width:64px}
-.tests tbody th{font-size:17px;line-height:1.25}.tests small{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--doux);margin-top:2px}
-.tests .reg{color:light-dark(#0d6b4f,#7fd6b4);font-weight:500}
-.tests input{width:100%;height:50px;border:2px solid light-dark(#8fb0ba,#3f7687);border-radius:12px;background:var(--sol);color:inherit;font:700 20px Rubik,system-ui,sans-serif;text-align:center;appearance:textfield;-moz-appearance:textfield}
-.tests input::-webkit-inner-spin-button{appearance:none}.tests .g{font-weight:800;font-size:18px}
-.tests button{margin-top:8px;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:light-dark(#10546b,#1f6a82);color:var(--craie);font-size:15px}
-.tests button.on{background:var(--prise);color:var(--nuit);font-size:19px;min-height:64px;width:100%}
-@media(max-width:600px){.tests th:nth-child(2),.tests th:nth-child(3){width:66px}.tests th:nth-child(4){width:46px}.tests th,.tests td{padding-inline:4px}.tests td:last-child,.tests thead th:last-child{padding-right:0}}
+.avance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 28px;margin-top:22px}.avance[hidden]{display:none}
+.avance b,.avance small{display:block}.avance b{font-size:18px}.avance small{font-size:15px;color:var(--doux)}
 </style>
 <section class="pro pli" id="progres"><h2 class="plih"><button type="button" aria-expanded="false"><span><small id="ps"></small>Tes progrès</span></button></h2><div class="w">
   <h2>Tes progrès</h2>
-  <p class="leg">Quatre tests en semaine&nbsp;1, les mêmes en semaine&nbsp;8. Fais les trois premiers un soir de renfo, à la place de la séance&nbsp;: 5&nbsp;minutes d'échauffement, puis 3&nbsp;minutes de repos entre deux tests. Arrête dès que la position se dégrade.</p>
-  <table class="tests"><thead><tr><th scope="col">Test</th><th scope="col">S1</th><th scope="col">S8</th><th scope="col">Gain</th></tr></thead><tbody id="tests"></tbody></table>
   <p class="leg" id="faits"></p>
-  <button class="go cop" id="cop">Sauvegarder mes résultats</button>
-  <p class="leg" id="cs" role="status">Ils sont seulement dans ce téléphone. Ce bouton en fait un lien à t'envoyer&nbsp;: ouvert sur un autre téléphone, il remet tout en place.</p>
+  <ul class="avance" id="avance" hidden></ul>
+  <p class="leg" id="rien">Ce qui monte s'affichera ici, dès la deuxième semaine.</p>
 </div></section>
 
 <style>
@@ -321,8 +343,10 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 <section class="aju pli" id="aju"><h2 class="plih"><button type="button" aria-expanded="false"><span>Quand la semaine déborde</span></button></h2><div class="w">
   <h2>Quand la semaine déborde</h2>
   <dl>
-    <div><dt>Jambes lourdes</dt><dd>Coche «&nbsp;Jambes lourdes ce soir&nbsp;» en haut de la page&nbsp;: même séance, mais au sol, à genoux ou assise. Tout revient à la normale le lendemain.</dd></div>
-    <div><dt>Une séance d'escalade déplacée ou en plus</dt><dd>Change les jours en haut de la page. Les séances pas encore faites se replacent dans les jours qui restent.</dd></div>
+    <div><dt>Jambes lourdes</dt><dd>Touche «&nbsp;Jambes lourdes&nbsp;» en haut de la page&nbsp;: même séance, mais au sol, à genoux ou assise. Tout revient à la normale le lendemain.</dd></div>
+    <div><dt>Une séance d'escalade déplacée ou en plus</dt><dd>Touche le jour dans le calendrier. Les séances pas encore faites se replacent dans les jours qui restent.</dd></div>
+    <div><dt>Pas disponible, pas le matériel</dt><dd>Mets «&nbsp;Repos&nbsp;» ce soir-là, ou à l'avance dans le calendrier. La séance se replace toute seule.</dd></div>
+    <div><dt>Vacances, maladie</dt><dd>Rien à faire, le programme t'attend. Après trois semaines sans un exercice, il repart à 5&nbsp;répétitions.</dd></div>
     <div><dt>Trop fatiguée</dt><dd>Saute la séance sans la rattraper. Le sommeil fait plus pour la force qu'un soir de plus.</dd></div>
     <div><dt>Deux soirs seulement</dt><dd>Garde la traction, puis les dips.</dd></div>
     <div><dt>Mal au doigt, au coude, à l'épaule</dt><dd>Arrête le mouvement. Si ça dure plus d'une semaine, consulte.</dd></div>
@@ -360,6 +384,23 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-height:620px){#tl{font-size:19px}#tc{font-size:66px}#tc small{font-size:24px}#te{font-size:23px}#te small{display:inline;margin-right:.35em}#tq{font-size:16px;margin-top:2px}#tp{font-size:15px;min-height:0;margin-top:2px}.avis{font-size:14px}.avis:not(:empty){min-height:0;margin-top:4px}.avis button{min-height:40px}.avis span{flex:none}.ctl button{min-height:50px}.vue{padding-bottom:4px}}
 @media(orientation:landscape) and (max-height:385px){#tl{display:none}#tc{font-size:46px}#tc small{font-size:20px}#te{font-size:20px}}
 @media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4;overflow:hidden}.ctl{align-self:end}.ctl button{min-height:46px}}
+/* la fiche d'un jour : en bas de l'écran sur téléphone */
+#fiche{width:min(480px,calc(100% - 32px));max-height:min(88vh,820px);padding:0;border:0;border-radius:22px;background:var(--sol);color:var(--encre);overflow:auto;overscroll-behavior:contain}
+#fiche::backdrop{background:#04151cb8}
+@media(max-width:600px){#fiche{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0}}
+.fc{display:grid;gap:14px;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.fc header{display:flex;align-items:center;justify-content:space-between;gap:12px}.fc h2{font-size:25px}
+#fx{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:light-dark(#e2eef1,#133f4d);font-size:15px}
+.sous{color:var(--doux);font-size:15px}.fc header+.sous{margin-top:-12px}
+.inters{display:grid;border-radius:14px;background:light-dark(#eef5f6,#0e303c)}.inter{position:relative;min-height:54px;padding:0 74px 0 15px;border:0;background:none;font-size:16px;font-weight:500;text-align:start}.inter+.inter{border-top:1px solid var(--trait)}
+.inter::before{content:"";position:absolute;right:14px;top:50%;width:48px;height:28px;margin-top:-14px;border-radius:14px;background:light-dark(#9db7bf,#3a6675)}.inter::after{content:"";position:absolute;right:37px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;transition:transform .15s}
+.inter[aria-checked=true]::before{background:light-dark(#10546b,#ffd23e)}.inter[aria-checked=true]::after{transform:translateX(20px)}
+.lignes{display:grid;gap:8px}.lignes:empty{display:none}.fc .coche{background:light-dark(#e2eef1,#133f4d)}.fc .ligne{width:100%;min-height:62px;padding:9px 15px;gap:13px}.ligne b,.ligne small,.pr b,.ex b,.ex small{display:block}.ligne small,.ex small{font-size:15px;font-weight:400}.ligne b{font-size:17px}
+.fc .coche[aria-pressed=true]{background:light-dark(#10546b,#1f6a82);color:var(--craie)}.fc .coche[aria-pressed=true]::before{background:var(--soleil)}.fc .coche[aria-pressed=true]::after{border-color:var(--nuit)}.fc .ligne[aria-pressed=true]::after{left:24px}
+.pr b{font-size:20px;line-height:1.25}.ex{display:grid;gap:9px}.ex small{color:var(--doux)}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.puces .coche{min-height:44px;font-size:15px;padding:0 14px 0 10px;gap:7px}.puces .coche::before{width:20px;height:20px}.puces .coche[aria-pressed=true]::after{left:17px;width:5px;height:9px;margin-top:-7px}
+.no{font-weight:500}.no textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:2px solid light-dark(#8fb0ba,#3f7687);border-radius:12px;background:var(--sol);color:inherit;font:400 16px/1.4 Rubik,system-ui,sans-serif;resize:vertical}.no textarea::placeholder{color:var(--doux);opacity:1}
+.fc .go{justify-content:center;background:light-dark(#10546b,#ffd23e);color:light-dark(#f6faf9,#0b2a35)}.vers{justify-self:start;min-height:44px;display:flex;align-items:center;color:inherit;text-underline-offset:4px}
 </style>
 <dialog id="t" aria-labelledby="te"><div class="tt">
   <header><button id="tx">Fermer</button><span id="tn"></span><button id="ts" aria-label="Changer le son">Voix</button></header>
@@ -368,7 +409,8 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="ctl"><button id="ta">Retour</button><button id="tb" autofocus>Pause</button><button id="tz">Passer</button></div>
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
+<dialog id="fiche" aria-labelledby="ft"><div class="fc" id="fc"></div></dialog>
 
-<script src="app.js?v=16889daa" defer></script>
+<script src="app.js?v=a2e0fe4d" defer></script>
 </body>
 </html>
