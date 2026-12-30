@@ -137,14 +137,12 @@ const MV={
  thrust:{d:2,u:'jam',c:'Un pied au sol, monte le bassin à hauteur des épaules, pause 1&nbsp;s.',v:[{n:'Hip thrust une jambe',ch:'Dos au sol',f:'thrust1'},{n:'Hip thrust une jambe',ch:'Haut du dos sur le canapé',f:'thrust'},{n:'Hip thrust une jambe',ch:'Dos au canapé, un haltère de 10&nbsp;kg sur le bassin',f:'thrust3'}]},
  biceps:{d:2,c:'Coudes collés au corps. Pars paumes face à face, tourne-les vers le haut en montant, redescends en 3&nbsp;s. Debout ou assise.',v:[{n:'Curl marteau avec rotation',ch:'Élastique jaune sous les pieds',f:'biceps1'},{n:'Curl marteau avec rotation',ch:'Deux haltères de 8&nbsp;kg',f:'biceps'},{n:'Curl marteau avec rotation',ch:'Deux haltères de 10&nbsp;kg',f:'biceps'}]}
 };
-/* tractions à la salle ; m : ce qu'on met dans le sac */
-MV.tractions={d:2,u:'tra',v:[{ch:'Élastique bleu, un pied dedans'},{ch:'Sans poids'},{ch:'Sac à dos de 4&nbsp;kg',m:'les deux haltères de 2&nbsp;kg'},{ch:'Sac à dos de 7&nbsp;kg',m:'les deux haltères de 2&nbsp;kg et les deux de 1,5&nbsp;kg'},{ch:'Sac à dos de 10&nbsp;kg',m:'un haltère de 10&nbsp;kg'}]};
 /* t : secondes par série et sa récup ; plus long quand il faut faire les deux jambes. Un tour dure toujours 3 min */
 const SE=[
  {id:'pompes',n:'Pompes et ischios',r:"Rien ici ne fatigue les doigts, donc ça passe même la veille de l'escalade. Des ischios forts tiennent mieux les crochets de talon.",x:['pompes','rdl','laterale'],t:[55,70,55]},
  {id:'gainage',n:'Gainage pour le dévers',r:"Des tenues courtes et à fond, pour garder les pieds au mur. Placé de préférence la veille de l'escalade.",x:['hollow','lsit','longue'],t:[60,60,60]},
  {id:'dips',n:'Dips et épaules',r:"Les muscles qui poussent travaillent pendant que ceux qui tirent récupèrent. Placé de préférence le lendemain de l'escalade.",x:['dips','ecartes','developpe'],t:[60,60,60]},
- {id:'traction',n:'Traction et jambes',r:"La séance la plus complète, donc placée loin de l'escalade. Les jambes servent à pousser sur un pied haut, les biceps aux blocages et aux prises inversées.",x:['rowing','squat','biceps'],t:[55,70,55]}
+ {id:'traction',n:'Tirage et jambes',r:"La séance la plus complète, donc placée loin de l'escalade. Les jambes servent à pousser sur un pied haut, les biceps aux blocages et aux prises inversées.",x:['rowing','squat','biceps'],t:[55,70,55]}
 ];
 /* version au sol, en option, les soirs de jambes lourdes */
 MV.ecartes2={...MV.ecartes,c:"Assise en tailleur, dos droit, bras tendus à hauteur d'épaules. Ouvre jusqu'à toucher la poitrine, reviens en 3&nbsp;s.",v:MV.ecartes.v.map((w,i)=>({...w,f:i?'ecartes4':'ecartes2'}))};
@@ -170,10 +168,10 @@ const MO=[
 const FACILES=[1,1,1,2,1,1,1,2]; /* séries légères sur 4 ; semaines 4 et 8 allégées */
 
 /* ---------- le carnet, gardé dans l'appareil. On n'y note que des faits ; la semaine et la difficulté s'en déduisent.
-   d : renfo fait, m : mobilité, e : escalade, a : tractions à la salle, l : renfo fait au sol, o : pas disponible ('r' repos, 'n' pas fait), n : note, q : question déjà posée
+   d : renfo fait, m : mobilité, e : escalade, l : renfo fait au sol, o : pas disponible ('r' repos, 'n' pas fait), n : note, q : question déjà posée
    f : réglages à la main, +1 ou -1 par exercice ; b0 : version et cran de départ
    hab : jours d'escalade habituels, w : semaines qui ont leurs propres jours ; c : cycles de huit semaines déjà fêtés */
-const CLE='prepa-escalade',et={v:2,sol:'',hab:[],w:{},s0:'2026-12-28',dep:'2026-12-30',d:{},m:{},e:{},a:{},l:{},o:{},n:{},q:{},f:{},b0:{},c:0,son:1,vue:'s'};
+const CLE='prepa-escalade',et={v:2,sol:'',hab:[],w:{},s0:'2026-12-28',dep:'2026-12-30',d:{},m:{},e:{},l:{},o:{},n:{},q:{},f:{},b0:{},c:0,son:1,vue:'s'};
 const jour=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),lu=d=>plus(d,-(d.getDay()+6)%7);
 const date=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -181,7 +179,8 @@ const ajd=()=>jour(new Date()),auj=()=>(new Date().getDay()+6)%7,cle=n=>jour(plu
 const lundi=j=>jour(lu(date(j))),jours=k=>[0,1,2,3,4,5,6].map(i=>jour(plus(date(k),i))),rang=k=>Math.round((date(k)-date(et.s0))/6048e5);
 /* carnet d'avant le calendrier : on garde les séances, les jours cochés et les réglages */
 const reprend=o=>{
-  if(!o||typeof o!=='object'||o.v>1||!Object.keys(o).length)return o||{};
+  if(!o||typeof o!=='object'||!Object.keys(o).length)return{};
+  if(o.v>1){const{a,...r}=o;return r} /* a : tractions à la salle, retirées */
   const g=o.av5&&!o.av5.non?o.av5:o,p=g.p||{},b=g.b||{},W=Object.keys(o.w||{}).sort(),r={v:2,dep:o.dep||'2026-12-30',sol:o.sol||'',son:o.son??1,d:{},m:{},w:{...o.w},b0:{}};
   r.s0=jour(lu(date(r.dep)));
   for(const[j,x]of Object.entries(o.d||{}))if(/^mob|^retour/.test(x))r.m[j]=1;else r.d[j]=x;
@@ -196,9 +195,9 @@ const garde=()=>{film=[];try{localStorage.setItem(CLE,JSON.stringify(et))}catch{
 /* ---------- la surcharge progressive, déduite du carnet
    s : les trois premiers crans, un par semaine faite ; pas, lo, hi : au-delà ; l : série légère */
 const U={rep:{s:[5,6,7],pas:1,lo:3,hi:8,l:5,m:'répétitions',b:'rép.'},lg:{s:[10,11,12],pas:1,lo:8,hi:12,l:8,m:'répétitions',b:'rép.'},jam:{s:[4,5,6],pas:1,lo:3,hi:6,l:4,m:'répétitions par jambe',b:'rép. par jambe'},len:{s:[10,10,10],pas:2,lo:6,hi:10,l:8,m:'répétitions lentes',b:'rép. lentes'},
- ten:{s:[15,18,20],pas:3,lo:9,hi:30,l:12,h:1,m:'secondes'},lsi:{s:[10,12,15],pas:3,lo:5,hi:24,l:8,h:1,m:'secondes'},cot:{s:[12,15,18],pas:3,lo:8,hi:18,l:10,h:1,m:'secondes par côté'},tra:{s:[3,4,5],pas:1,lo:2,hi:5,l:0,m:'tractions'}};
-const SEANCE=Object.fromEntries(SE.map(s=>[s.id,s])),TOUS=[...new Set([...SE.flatMap(s=>s.x),...Object.values(ALT).map(cl),'tractions'])];
-const exos=j=>{const s=SEANCE[et.d[j]];return[...(s?s.x.map(x=>cl(et.l[j]&&ALT[x]||x)):[]),...(et.a[j]?['tractions']:[])]};
+ ten:{s:[15,18,20],pas:3,lo:9,hi:30,l:12,h:1,m:'secondes'},lsi:{s:[10,12,15],pas:3,lo:5,hi:24,l:8,h:1,m:'secondes'},cot:{s:[12,15,18],pas:3,lo:8,hi:18,l:10,h:1,m:'secondes par côté'}};
+const SEANCE=Object.fromEntries(SE.map(s=>[s.id,s])),TOUS=[...new Set([...SE.flatMap(s=>s.x),...Object.values(ALT).map(cl)])];
+const exos=j=>{const s=SEANCE[et.d[j]];return s?s.x.map(x=>cl(et.l[j]&&ALT[x]||x)):[]};
 const unite=(x,v)=>MV[x].v[v-1].u||MV[x].u||'rep',val=(u,r)=>r<0?Math.max(u.lo,u.s[0]+r*u.pas):r<3?u.s[r]:Math.min(u.hi,u.s[2]+(r-2)*u.pas);
 const bout=(x,v)=>{const u=U[unite(x,v)];return 2+Math.max(0,Math.ceil((u.hi-u.s[2])/u.pas))}; /* dernier cran de la dernière version */
 /* à la main : on change de version, et en bout de liste on joue sur le nombre */
@@ -206,12 +205,14 @@ const pousse=(x,{v,r},a)=>{for(;a>0;a--)if(v<MV[x].v.length){v++;r=0}else r=Math
 /* rejoue le carnet semaine par semaine, jusqu'à celle du lundi k.
    Un exercice fait dans la semaine gagne un cran la semaine suivante ; après trois crans, il passe à la version du dessus.
    Une semaine à moins de deux renfos ne compte pas, le programme attend. Trois semaines sans un exercice : il repart du premier cran.
-   À partir de la semaine en cours, on suppose que tout sera fait : c'est ce qui permet de voir venir. */
+   Pour la semaine en cours, on compte ce qui est fait et ce qui est encore prévu ; pour les suivantes, on suppose que tout sera fait : c'est ce qui permet de voir venir. */
+const encours=()=>{const w=sem(cle(0)),a=auj(),r=w.J.map((j,i)=>{const s=SEANCE[w.p[i]];return et.d[j]?exos(j):i>=a&&s?(i===a?xs(s):s.x).map(cl):[]});
+  return{n:r.filter(l=>l.length).length,x:new Set(r.flat())}};
 const mieux=(a,b)=>!a||b&&(b.v>a.v||b.v===a.v&&b.n>a.n)?b:a;
 const filme=k=>{
   const i=Math.max(0,rang(k)),K=rang(cle(0));
   while(film.length<=i){
-    const n=film.length,p=film[n-1],J=jours(jour(plus(date(et.s0),7*n))),pos=p?p.pos+p.compte:0,leger=FACILES[pos%8]>1,faits=new Set(n<K?J.flatMap(exos):TOUS),x={},fin={};
+    const n=film.length,p=film[n-1],J=jours(jour(plus(date(et.s0),7*n))),pos=p?p.pos+p.compte:0,leger=FACILES[pos%8]>1,E=n===K&&encours(),faits=E?E.x:new Set(n<K?J.flatMap(exos):TOUS),x={},fin={};
     for(const e of TOUS){
       let s=p?p.fin[e]:{v:et.b0[e]?.[0]||MV[e].d,r:et.b0[e]?.[1]||0,der:0};const top=MV[e].v.length;
       if(n-s.der>3)s={...s,r:Math.min(0,s.r)};
@@ -219,7 +220,7 @@ const filme=k=>{
       for(const j of J){const a=et.f[j]?.[e];if(a)s={...s,...pousse(e,s,a)}}
       x[e]=s;
       fin[e]=faits.has(e)?{v:s.v,r:leger?s.r:Math.min(s.r+1,s.v<top?3:bout(e,s.v)),der:n,av:{v:s.v,n:val(U[unite(e,s.v)],leger?Math.min(0,s.r):s.r)}}:s;if(fin[e].av)fin[e].haut=mieux(s.haut,fin[e].av)}
-    film.push({k:J[0],pos,leger,x,fin,compte:+(n>=K||J.filter(j=>et.d[j]).length>1)})}
+    film.push({k:J[0],pos,leger,x,fin,compte:+(n>K||(E?E.n:J.filter(j=>et.d[j]).length)>1)})}
   return film[i]};
 const semaine=(k=cle(0))=>filme(k).pos%8+1,series=k=>4-FACILES[semaine(k)-1],niv=(x,k=cle(0))=>filme(k).x[cl(x)].v;
 const cible=(x,dur=1,v,k=cle(0))=>{const S=filme(k),s=S.x[cl(x)],w=MV[x].v[(v??=s.v)-1],c=w.u||MV[x].u||'rep',u=U[c],n=dur?val(u,S.leger?Math.min(0,s.r):s.r):u.l;return{w,k:c,u,n,h:u.h,t:`${n}\u00a0${u.m}`}};
@@ -271,25 +272,19 @@ const agence=(k,a,avant,sauf=avant?a:-1)=>{
     sac.forEach((x,i)=>{if(pris>>i&1)return;cur[j]=x;essai(j+1,pris|1<<i,s+pts[i][j])})};
   essai(0,0,0);memo.set(id,sol);return sol};
 const vuDe=k=>k===cle(0)?auj():k<cle(0)?7:-1;
-const sem=k=>{const g=grimpes(k),J=jours(k);return{k,J,g,p:agence(k,vuDe(k)),av:g.filter(i=>J[i]>=et.dep)}}; /* av : jours d'escalade depuis le premier soir */
+const sem=k=>{const g=grimpes(k),J=jours(k);return{k,J,g,p:agence(k,vuDe(k))}};
 const prevu=j=>{const k=lundi(j),i=jours(k).indexOf(j);return agence(k,i,1)[i]}; /* ce qui était prévu ce jour-là, vu depuis ce jour-là */
-const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);const g=w.av.length?w.av:w.g;return t.length?[g.find(i=>t.every(j=>{const d=Math.abs(i-j);return Math.min(d,7-d)>1}))??g[0]]:[g[0],g[g.length-1]]};
-/* à la salle : quatre séries, deux les semaines légères ; la charge suit la même progression que le reste */
-const salle=k=>{const c=cible('tractions',1,undefined,k);return{...c.w,n:4-2*(FACILES[semaine(k)-1]>1),r:c.n}};
-const dit4=k=>{const s=salle(k);return`${s.n}&nbsp;séries de ${s.r}&nbsp;tractions, ${min(s.ch)}`};
-
 /* ---------- noter : un appui coche, un autre décoche */
 const nom=(x,j)=>x==='off'&&et.o[j]==='n'?'Pas fait':NOM[x];
 const place=(j,on)=>{const k=lundi(j);et.w[k]={g:avec(brut(k),jours(k).indexOf(j),on)};if(on)delete et.o[j]};
-const fait=(j,q)=>!!(q==='off'?et.o[j]:q==='e'?et.e[j]:q==='a'?et.a[j]:q==='mobilite'?et.m[j]:et.d[j]===q);
+const fait=(j,q)=>!!(q==='off'?et.o[j]:q==='e'?et.e[j]:q==='mobilite'?et.m[j]:et.d[j]===q);
 const note1=(o,j,on)=>{if(on)o[j]=1;else delete o[j]};
 const inscrit=(j,q,on)=>{
   const i=jours(lundi(j)).indexOf(j),g=brut(lundi(j)).includes(i);et.q[j]=1;
-  if(q==='off'){if(on){et.o[j]=j<ajd()?'n':'r';for(const o of[et.d,et.e,et.a,et.l])delete o[j]}else delete et.o[j]}
+  if(q==='off'){if(on){et.o[j]=j<ajd()?'n':'r';for(const o of[et.d,et.e,et.l])delete o[j]}else delete et.o[j]}
   else if(q==='mobilite')note1(et.m,j,on);
   else{if(on)delete et.o[j];
-    if(q==='e'){note1(et.e,j,on);if(!on)delete et.a[j];if(on&&!g||!on&&g&&j<ajd()&&!et.hab.includes(i))place(j,on)}
-    else if(q==='a'){note1(et.a,j,on);if(on){et.e[j]=1;if(!g)place(j,1)}}
+    if(q==='e'){note1(et.e,j,on);if(on&&!g||!on&&g&&j<ajd()&&!et.hab.includes(i))place(j,on)}
     else{if(on)et.d[j]=q;else delete et.d[j];note1(et.l,j,on&&SEANCE[q]&&j===ajd()&&lourd())}}
   garde()};
 /* une habitude change à partir d'aujourd'hui : les jours passés gardent ce qui était prévu */
@@ -320,7 +315,7 @@ const neuf=id=>{const S=filme(cle(0)),l=xs(SEANCE[id]).map(x=>({x,s:S.x[cl(x)],c
   if(v.length)return`Un cran plus dur&nbsp;: ${liste(v.map(o=>min(court(o.c.w.n))))}.`;
   return p.length?p.every(o=>o.c.h)?'Quelques secondes de plus que la dernière fois.':'Une répétition de plus que la dernière fois.':''};
 const troupe=x=>{
-  const s=SEANCE[x],l=s?xs(s).map(k=>{const w=MV[k].v[niv(k)-1];return[w.f||k,court(w.n),x]}):x==='grimpe'?[['grimpe','À la salle','grimpe'],['ouverture','Dos','mobilite'],['grenouille','Hanches','mobilite']]:[];
+  const s=SEANCE[x],l=s?xs(s).map(k=>{const w=MV[k].v[niv(k)-1];return[w.f||k,court(w.n),x]}):x==='grimpe'?[['grimpe','Escalade','mobilite'],['ouverture','Dos','mobilite'],['grenouille','Hanches','mobilite']]:[];
   return l.length?`<div class="troupe" style="grid-template-columns:${l.map(([f])=>`minmax(0,${cadre(f)[2]}fr)`).join(' ')}">${l.map(([f,n,id])=>`<a href="#${id}">${figure(f)}<b>${n}</b></a>`).join('')}</div>`:''};
 /* hier ou avant-hier, rien de noté : on demande, une fois */
 const oubli=()=>{for(const n of[2,1]){const j=jour(plus(new Date(),-n));if(j<et.dep||et.q[j]||et.d[j]||et.e[j]||et.o[j])continue;const x=prevu(j);if(x!=='repos')return{j,x,n}}};
@@ -340,12 +335,12 @@ const report=j=>{const k=lundi(j),J=jours(k),i=J.indexOf(j),a=ajd();if(k<cle(0))
 /* ce soir, plutôt : trois façons de changer le programme du jour, toutes réversibles */
 const plutot=(l=['sol','grimpe','off'])=>`<div class="plutot"><p>Ce soir, plutôt&nbsp;:</p>${l.map(q=>`<button type="button" data-soir="${q}" aria-pressed="${!!{sol:lourd(),grimpe:grimpes(cle(0)).includes(auj()),off:et.o[ajd()]}[q]}">${{sol:'Jambes lourdes',grimpe:'Escalade',off:'Repos'}[q]}</button>`).join('')}</div>`;
 const soir=()=>{
-  const j=ajd(),i=auj(),w=sem(cle(0)),x=w.p[i],r=et.d[j],tr=tractions(w).includes(i),e=encart(),d=(i<6?w:sem(cle(1))).p[i<6?i+1:0],suite=`Demain&nbsp;: ${d==='grimpe'?'escalade, puis mobilité':min(NOM[d])}.`,nf=!r&&SEANCE[x]&&neuf(x);
+  const j=ajd(),i=auj(),w=sem(cle(0)),x=w.p[i],r=et.d[j],e=encart(),d=(i<6?w:sem(cle(1))).p[i<6?i+1:0],suite=`Demain&nbsp;: ${d==='grimpe'?'escalade, puis mobilité':min(NOM[d])}.`,nf=!r&&SEANCE[x]&&neuf(x);
   $('soir').innerHTML=(e&&`<div class="info">${e}</div>`)+`<p class="quand">Ce soir, ${min(long(j))}</p><p class="quoi">${NOM[x]}</p>${troupe(x)}`+(
-    x==='grimpe'?`${tr?`<p class="note">À la salle, après l'échauffement&nbsp;: ${dit4()}.</p>`:''}<div class="duo">${coche('e','Escalade')}${tr?coche('a','Tractions'):''}</div><p class="note">En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button>${coche('mobilite','Fait')}</div>${et.e[j]?'':plutot(['grimpe','off'])}`
+    x==='grimpe'?`<div class="duo">${coche('e',"J'ai grimpé")}</div><p class="note">En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button>${coche('mobilite','Fait')}</div>${et.e[j]?'':plutot(['grimpe','off'])}`
     :x==='off'?`<p class="note">${report(j)} Envie de bouger quand même&nbsp;? La mobilité se fait sans matériel.</p><div class="duo"><button class="go alt" data-go="mobilite8">Mobilité, 8&nbsp;min</button>${et.m[j]?coche('mobilite','Fait'):''}</div>${plutot(['grimpe','off'])}`
     :x==='repos'?`<p class="note">Rien de prévu ce soir.</p>${plutot(['grimpe'])}`
-    :r?`<p class="note">C'est fait. ${suite}</p><div class="duo">${coche(x,'Fait')}${SEANCE[x]?`<button class="go alt" data-go="${x}">Refaire</button>`:''}</div>`
+    :r?`<p class="note">C'est fait. ${suite} ${bientot(x)}</p><div class="duo">${coche(x,'Fait')}${SEANCE[x]?`<button class="go alt" data-go="${x}">Refaire</button>`:''}</div>`
     :`${lourd()?'<p class="note">Version au sol, pour ménager les jambes.</p>':''}${sortir(x)}${nf?`<p class="note">${nf}</p>`:''}<div class="duo"><button class="go" data-go="${x}">Lancer, 15&nbsp;min</button>${coche(x,'Fait')}</div>${plutot()}`);
   anime($('soir'))};
 $('soir').addEventListener('click',e=>{const q=e.target.closest('[data-soir]')?.dataset.soir;if(!q)return;
@@ -355,7 +350,7 @@ $('soir').addEventListener('click',e=>{const q=e.target.closest('[data-soir]')?.
   toutRevoir();$('soir').querySelector(`[data-soir="${q}"]`)?.focus({preventScroll:true})});
 $('soir').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(!p)return;const o=oubli();
   if(p==='fin')et.c=boucle()||et.c;
-  else if(p==='oui'&&o){if(o.x==='grimpe'){inscrit(o.j,'e',true);if(tractions(sem(lundi(o.j))).includes(jours(lundi(o.j)).indexOf(o.j)))inscrit(o.j,'a',true)}else inscrit(o.j,o.x,true)}
+  else if(p==='oui'&&o)inscrit(o.j,o.x==='grimpe'?'e':o.x,true);
   else if(p==='non'&&o)inscrit(o.j,'off',true);
   else if(p==='refaire')et.q['s'+cle(0)]=1;
   garde();toutRevoir()});
@@ -365,14 +360,14 @@ const PL=[[8,84],[21,77],[35,64],[49,57],[63,41],[77,32],[91,14]],PP=[[15,91],[3
 const courbe=a=>a.length<2?'':a.reduce((s,p,i)=>{if(!i)return`M${p}`;const o=a[i-2]||a[i-1],q=a[i-1],z=a[i+1]||p,k=.17;return`${s}C${q[0]+(p[0]-o[0])*k},${q[1]+(p[1]-o[1])*k} ${p[0]-(z[0]-q[0])*k},${p[1]-(z[1]-q[1])*k} ${p}`},'');
 let dS=0,dM=0; /* semaines et mois d'écart avec aujourd'hui */
 const mur=()=>{
-  const k=cle(dS),w=sem(k),tr=tractions(w),a=dS?dS<0?7:-1:auj(),S=filme(k);
+  const k=cle(dS),w=sem(k),a=dS?dS<0?7:-1:auj(),S=filme(k);
   $('ct').innerHTML=`${dS?`Semaine du ${jm(date(k))}`:'Cette semaine'}<small>Semaine ${S.pos%8+1} sur 8${S.leger?', légère':''}</small>`;
   $('voie').innerHTML=JR.map((n,i)=>{const j=w.J[i],x=w.p[i],g=x==='grimpe',f=g?et.e[j]:et.d[j],tot=j<et.dep,ok=f?'<span class="vh">, fait</span>':'',c=tot?' rep':{grimpe:' vol',repos:' rep',passe:' rep',off:' rep'}[x]||'';
-    const quoi=tot?'Avant le début':g?(tr.includes(i)&&(a<=i||et.a[j])?'Escalade et tractions':'Escalade')+ok+(a>i&&!et.m[j]?'':'<br>puis mobilité'+(et.m[j]?', faite':''))+(et.d[j]?`<br>${min(NOM[et.d[j]])}, fait`:''):(x==='passe'||x==='off')&&et.m[j]?`${x==='off'?nom(x,j)+'<br>':''}Mobilité, faite`:nom(x,j)+ok;
+    const quoi=tot?'Avant le début':g?'Escalade'+ok+(a>i&&!et.m[j]?'':'<br>puis mobilité'+(et.m[j]?', faite':''))+(et.d[j]?`<br>${min(NOM[et.d[j]])}, fait`:''):(x==='passe'||x==='off')&&et.m[j]?`${x==='off'?nom(x,j)+'<br>':''}Mobilité, faite`:nom(x,j)+ok;
     return`<li class="${i===a?'now ':''}${f?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe','',[14,4,172,126])}</div>`:''}<button type="button" data-fiche="${j}" ${tot?'disabled':''}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${n} ${num(j)}</b>${quoi}</span></button></li>`}).join('');
   for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-4,150],[-3.5,98]]:[[P[0][0]-9,170],[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',a<0?'':courbe([...bas,...P.slice(0,a+1)]))}
   anime($('voie'))};
-const LET={pompes:['P','Pompes'],gainage:['G','Gainage'],dips:['D','Dips'],traction:['T','Traction'],e:['E','Escalade']};
+const LET={pompes:['P','Pompes'],gainage:['G','Gainage'],dips:['D','Dips'],traction:['T','Tirage'],e:['E','Escalade']};
 const point=(q,ok,s=1)=>`<i class="pt ${q==='e'?'vol':''} ${ok?'ok':''}">${LET[q][0]}</i>${s?`<small>${LET[q][1]}</small>`:''}`;
 /* premier jour du mois affiché : 0 est le mois où finit la semaine en cours, pour toujours voir les semaines qui viennent */
 const mois1=n=>{const d=plus(lu(new Date()),6);return new Date(d.getFullYear(),d.getMonth()+n,1)};
@@ -400,14 +395,14 @@ $('choix').addEventListener('change',e=>{habitude(+e.target.value,e.target.check
 let fj='';
 const ligne=(q,t,s,j)=>`<button type="button" class="coche ligne" data-q="${q}" data-le="${j}" aria-pressed="${fait(j,q)}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
 const fiche=()=>{if(!fj)return;
-  const j=fj,a=ajd(),k=lundi(j),i=jours(k).indexOf(j),w=sem(k),S=filme(k),g=grimpes(k).includes(i),grimpe=g||et.e[j],off=et.o[j],x=off?'off':j<a?prevu(j):w.p[i],r=et.d[j]||(SEANCE[x]?x:''),tr=et.a[j]||grimpe&&tractions(w).includes(i),s8=S.pos%8,s=SEANCE[r];
+  const j=fj,a=ajd(),k=lundi(j),i=jours(k).indexOf(j),w=sem(k),S=filme(k),g=grimpes(k).includes(i),grimpe=g||et.e[j],off=et.o[j],x=off?'off':j<a?prevu(j):w.p[i],r=et.d[j]||(SEANCE[x]?x:''),s8=S.pos%8,s=SEANCE[r];
   const ex=s?`<ul class="ex">${s.x.map(x=>(et.d[j]?et.l[j]:j===a&&lourd())&&ALT[x]||x).map(x=>{const c=cible(x,1,undefined,k);return`<li><b>${court(c.w.n)}</b> ${series(k)}&nbsp;séries de ${c.t}<small>${c.w.ch}</small></li>`}).join('')}</ul>`:'';
   const autres=[...(grimpe?[]:['e']),...SE.map(s=>s.id),...(grimpe||et.m[j]?[]:['mobilite']),...(j<a?['off']:[])].filter(q=>q!==r);
   $('fc').innerHTML=`<header><h2 id="ft">${long(j)}</h2><button type="button" id="fx">Fermer</button></header><p class="sous">${j===a?'Ce soir, semaine':'Semaine'} ${s8+1} sur 8${S.leger?', légère':''}</p>`
    +(j>=a?`<div class="inters"><button type="button" class="inter" id="fe" role="switch" aria-checked="${g}">Jour d'escalade</button><button type="button" class="inter" data-q="off" data-le="${j}" role="switch" aria-checked="${!!off}">Repos, pas disponible</button></div>`:'')
    +(off?`<p class="pr"><b>${nom('off',j)}</b>${report(j)}</p>`:'')
-   +(j<=a?`<div class="lignes">${grimpe?ligne('e','Escalade','',j):''}${tr?ligne('a','Tractions à la salle',dit4(k),j):''}${grimpe||et.m[j]?ligne('mobilite','Mobilité','8 ou 15&nbsp;minutes, en rentrant',j):''}${r?ligne(r,NOM[r],'15&nbsp;minutes',j):''}</div>`
-     :off?'':`<p class="pr"><b>${grimpe?'Escalade, puis mobilité':NOM[x]}</b>${tr?`À la salle&nbsp;: ${dit4(k)}.`:''}</p>`)
+   +(j<=a?`<div class="lignes">${grimpe?ligne('e','Escalade','',j):''}${grimpe||et.m[j]?ligne('mobilite','Mobilité','8 ou 15&nbsp;minutes, en rentrant',j):''}${r?ligne(r,NOM[r],'15&nbsp;minutes',j):''}</div>`
+     :off?'':`<p class="pr"><b>${grimpe?'Escalade, puis mobilité':NOM[x]}</b></p>`)
    +ex+(ex&&k>cle(0)?'<p class="sous">Niveau prévu si tu fais tes séances d\'ici là.</p>':'')
    +(j<=a?`<div><p class="sous">Autre chose ce jour-là&nbsp;?</p><div class="puces">${autres.map(q=>coche(q,q==='e'?'Escalade':q==='mobilite'?'Mobilité':q==='off'?'Pas fait':LET[q][1],j)).join('')}</div></div>`:'')
    +`<label class="no">Note<textarea id="fn" rows="2" maxlength="280" placeholder="${off?'Pas disponible, pas le matériel…':'Voie, cotation, sensations…'}"></textarea></label>`
@@ -421,7 +416,7 @@ $('fiche').addEventListener('close',()=>{const j=fj;fj='';document.querySelector
 
 /* ---------- le reste de la page suit la semaine en cours */
 const ordre=()=>{
-  const w=sem(cle(0)),a=auj(),x=w.p[a],tr=tractions(w),L=plus(lu(new Date()),7),apres=sem(cle(1)).p;
+  const w=sem(cle(0)),a=auj(),x=w.p[a],L=plus(lu(new Date()),7),apres=sem(cle(1)).p;
   JR.forEach((_,i)=>$('g'+i).checked=et.hab.includes(i));
   const js=id=>w.p.flatMap((y,i)=>y===id?[i]:[]),dit=l=>liste(l.map((i,n)=>n?JR[i].toLowerCase():JR[i]));
   const ou=id=>{const l=js(id);return l.find(i=>i>=a)??(l.length?l[0]+7:99)};
@@ -429,11 +424,8 @@ const ordre=()=>{
   const avant=x==='grimpe',mb=$('mobilite');if(avant!==!!(mb.compareDocumentPosition($('seances'))&4))avant?$('seances').before(mb):$('seances').after(mb);
   /* pas de place cette semaine : on donne la date suivante */
   document.querySelectorAll('[data-j]').forEach(p=>{const i=apres.indexOf(p.dataset.j);p.textContent=dit(js(p.dataset.j))||(i<0?'Pas cette semaine':`Prochaine fois\u00a0: ${JR[i].toLowerCase()} ${jm(plus(L,i))}`)});
-  document.querySelectorAll('.je').forEach(e=>e.textContent=dit(w.g)||"Coche tes jours d'escalade en haut de la page");
-  const T=w.g.filter(i=>tr.includes(i)),R=w.g.filter(i=>!tr.includes(i)),noms=l=>l.length?'\u00a0: '+l.map(i=>JR[i].toLowerCase()).join(', '):'';
-  const G=salle();$('gn').innerHTML=`${G.n}&nbsp;séries de ${G.r}&nbsp;tractions`;$('gc').innerHTML=G.ch+(G.m?`&nbsp;: ${G.m}`:'');$('ge').innerHTML=ensuite('tractions');$('gp').innerHTML=pm('tractions');
-  $('gt').textContent=noms(T);$('gs').textContent=noms(R)};
-$('gp').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;regle('tractions',+d);toutRevoir();const c=$('gp').querySelector(`[data-d="${d}"]`);(c.disabled?$('gp').querySelector(`[data-d="${-d}"]`):c).focus()});
+  let pro="Coche tes jours d'escalade en haut de la page";for(let n=1;n<5&&!w.g.length;n++){const g=grimpes(cle(n));if(g.length){pro=`Prochaine fois\u00a0: ${JR[g[0]].toLowerCase()} ${jm(plus(date(cle(n)),g[0]))}`;break}}
+  document.querySelectorAll('.je').forEach(e=>e.textContent=dit(w.g)||pro)};
 const toutRevoir=()=>{film=[];soir();calendrier();ordre();semaines();bilan();refait();plis();fiche()};
 
 /* ---------- sur téléphone : la partie du soir s'ouvre toute seule, un appui ouvre ou replie les autres */
@@ -466,8 +458,7 @@ const bilan=()=>{
   $('faits').textContent=t.length?`Depuis le ${jm(date(et.dep))} : ${liste(t)}.`:"Coche ce que tu fais, le total s'affichera ici.";
   const l=TOUS.flatMap(x=>{const s=S.x[x],a={v:S0.x[x].v,n:val(U[unite(x,S0.x[x].v)],S0.x[x].r)},b=mieux(s.haut,fs.has(x)&&{v:s.v,n:cible(x).n});if(!b||mieux(a,b)===a)return[];
     const w=MV[x].v[b.v-1],o=MV[x].v[a.v-1],m=U[unite(x,b.v)].m;
-    const nm=w=>court(w.n||'Tractions à la salle');
-    return[`<li><b>${nm(w)}</b>${b.v===a.v?`De ${a.n} à ${b.n}&nbsp;${m}<small>${w.ch}</small>`:`${w.ch}, ${b.n}&nbsp;${m}<small>Au départ&nbsp;: ${o.n===w.n?'':min(nm(o))+', '}${min(o.ch)}</small>`}</li>`]});
+    return[`<li><b>${court(w.n)}</b>${b.v===a.v?`De ${a.n} à ${b.n}&nbsp;${m}<small>${w.ch}</small>`:`${w.ch}, ${b.n}&nbsp;${m}<small>Au départ&nbsp;: ${o.n===w.n?'':min(court(o.n))+', '}${min(o.ch)}</small>`}</li>`]});
   $('avance').innerHTML=l.join('');$('avance').hidden=!l.length;$('rien').hidden=!!l.length};
 
 /* ---------- minuteur : une liste d'étapes {k,d,l,n,q,p,f} */
@@ -601,7 +592,7 @@ const propre=o=>{
   if(!D(o?.dep||o?.s0))throw new Error('lien illisible');
   let dep=o.dep||'2026-12-30';if(dep<'2026-12-30'||dep>ajd())dep='2026-12-30'; /* le programme a commencé ce jour-là */
   if(o.v!==2)return{s0:o.s0==='2027-01-04'?o.s0:lundi(dep),...(o.dep?{dep}:{}),w,d:trie(o.d,(k,v)=>D(k)&&typeof v==='string'&&(a(SEANCE,v)||/^mob|^retour/.test(v))),p:p(o.p),b:b(o.b),son,...(o.av5&&!o.av5.non?{av5:{p:p(o.av5.p),b:b(o.av5.b)}}:{})};
-  return{v:2,dep,s0:lundi(dep),hab:js(o.hab),w,d:trie(o.d,(k,v)=>D(k)&&a(SEANCE,v)),m:un(o.m),e:un(o.e),a:un(o.a),l:un(o.l),o:trie(o.o,(k,v)=>D(k)&&(v==='r'||v==='n')),n:trie(o.n,(k,v)=>D(k)&&typeof v==='string'&&v.length<=280),q:trie(o.q,(k,v)=>D(k.replace(/^s/,''))&&v===1),
+  return{v:2,dep,s0:lundi(dep),hab:js(o.hab),w,d:trie(o.d,(k,v)=>D(k)&&a(SEANCE,v)),m:un(o.m),e:un(o.e),l:un(o.l),o:trie(o.o,(k,v)=>D(k)&&(v==='r'||v==='n')),n:trie(o.n,(k,v)=>D(k)&&typeof v==='string'&&v.length<=280),q:trie(o.q,(k,v)=>D(k.replace(/^s/,''))&&v===1),
     f:Object.fromEntries(Object.entries(o.f||{}).filter(([k])=>D(k)).map(([k,v])=>[k,trie(v,(k,v)=>a(MV,k)&&nb(v,-20,20))])),b0:trie(o.b0,(k,v)=>a(MV,k)&&Array.isArray(v)&&v.length===2&&nb(v[0],1,MV[k].v.length)&&nb(v[1],-9,20)),c:nb(o.c,0,99)?o.c:0,son,vue:o.vue==='m'?'m':'s'}};
 const dansN=n=>jour(plus(new Date(),n)),dit=(t='')=>$('cs').innerHTML=t||(et.sv?`Dernière sauvegarde le ${jm(date(et.sv))}. Le lien remet tout en place sur un autre téléphone.`:"Ton suivi reste dans ce téléphone. Envoie-toi un lien, pour tout retrouver sur un autre.");
 const sauve=async()=>{

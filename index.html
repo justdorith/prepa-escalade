@@ -63,7 +63,7 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .coche::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;opacity:.75}
 .coche[aria-pressed=true]{background:var(--craie);color:var(--nuit);font-weight:700}.coche[aria-pressed=true]::before{background:#10546b;box-shadow:none;opacity:1}
 .coche[aria-pressed=true]::after{content:"";position:absolute;left:22px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid var(--craie);border-width:0 3px 3px 0;transform:rotate(45deg)}
-.soir .duo{flex-wrap:wrap}.soir .duo .go{padding:0 20px}.soir .coche{min-height:58px}
+.soir .duo{flex-wrap:wrap}.soir .duo+.note{margin-top:20px}.soir .duo .go{padding:0 20px}.soir .coche{min-height:58px}
 .plutot{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.plutot p{flex:0 0 100%;font-size:15px}
 .plutot button{min-height:44px;padding:0 13px;border:0;border-radius:11px;background:#ffffff1f;font-size:15px;font-weight:500}.plutot [aria-pressed=true]{background:var(--craie);color:var(--nuit);font-weight:700}
 .agenda{margin-top:16px;max-width:392px}
@@ -251,19 +251,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></section>
 
 <style>
-.grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
-.grimpe .suite{max-width:340px;margin-top:6px}.grimpe .suite>p,.grimpe summary{color:inherit}.grimpe .pm button{background:#ffffff26;color:inherit}#gc{margin-top:8px;font-weight:700}.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
-</style>
-<section class="grimpe pli" id="grimpe"><h2 class="plih"><button type="button" aria-expanded="false"><span><small class="je"></small>À la salle d'escalade</span></button></h2><div class="w">
-  <h2>À la salle d'escalade</h2>
-  <div class="trois">
-    <div><b>Avec tractions<span id="gt"></span></b><p>Juste après l'échauffement&nbsp;: <span id="gn"></span>, 2&nbsp;min&nbsp;30 de repos.</p><p id="gc"></p><div class="suite"><p id="ge"></p><details><summary>Régler à la main</summary><div id="gp"></div></details></div></div>
-    <div><b>Sans tractions<span id="gs"></span></b><p>Escalade seulement. C'est le jour pour essayer dur.</p></div>
-    <div><b>Et les doigts&nbsp;?</b><p>Ils se renforcent en grimpant. Les tendons suivent moins vite que les muscles&nbsp;: pas de poutre à ajouter pendant ces huit semaines.</p></div>
-  </div>
-</div></section>
-
-<style>
 .sem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin:24px 0 26px}
 @media(max-width:600px){.sem{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}} /* deux blocs de quatre semaines */
 .sem li{display:grid;gap:4px;padding:6px;border-radius:14px;font-size:15px;font-weight:700;line-height:1.2;text-align:center}
@@ -348,7 +335,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <div><dt>Pas disponible, pas le matériel</dt><dd>Mets «&nbsp;Repos&nbsp;» ce soir-là, ou à l'avance dans le calendrier. La séance se replace toute seule.</dd></div>
     <div><dt>Vacances, maladie</dt><dd>Rien à faire, le programme t'attend. Après trois semaines sans un exercice, il repart à 5&nbsp;répétitions.</dd></div>
     <div><dt>Trop fatiguée</dt><dd>Saute la séance sans la rattraper. Le sommeil fait plus pour la force qu'un soir de plus.</dd></div>
-    <div><dt>Deux soirs seulement</dt><dd>Garde la traction, puis les dips.</dd></div>
+    <div><dt>Deux soirs seulement</dt><dd>Garde le tirage, puis les dips.</dd></div>
     <div><dt>Mal au doigt, au coude, à l'épaule</dt><dd>Arrête le mouvement. Si ça dure plus d'une semaine, consulte.</dd></div>
     <div><dt>Avant de te suspendre aux barres</dt><dd>Vis serrées, sol qui accroche, mains au milieu de chaque barre.</dd></div>
   </dl>
@@ -411,6 +398,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></dialog>
 <dialog id="fiche" aria-labelledby="ft"><div class="fc" id="fc"></div></dialog>
 
-<script src="app.js?v=a2e0fe4d" defer></script>
+<script src="app.js?v=19739c4f" defer></script>
 </body>
 </html>
