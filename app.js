@@ -477,7 +477,7 @@ const etapes=id=>{
 let M=null,ctx=null,verrou=null;
 const total=E=>E.reduce((a,e)=>a+e.d,0);
 const bip=(f,d=.14,dans=0)=>{if(!et.son||!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+dans;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.02)};
-const syn=window.speechSynthesis,MODES=syn?[1,2,0]:[2,0],SONS={1:'Voix',2:'Bips',0:'Muet'}; /* 1 voix et bips, 2 bips, 0 rien */
+const syn=window.speechSynthesis,MODES=syn?[1,2,0]:[2,0],SONS={1:'Son&nbsp;: voix',2:'Son&nbsp;: bips',0:'Muet'}; /* 1 voix et bips, 2 bips, 0 rien */
 if(!MODES.includes(et.son))et.son=MODES[0];
 const oral=t=>t.replace(/<[^>]*>/g,' ').replace(/&nbsp;|\u00a0/g,' ').replace(/ \([^)]*\)/g,'').replace(/ × /g,' fois ').replace(/ kg\b/g,' kilos').replace(/ cm\b/g,' centimètres').replace(/\b1 s\b/g,'1 seconde').replace(/(\d) s\b/g,'$1 secondes');
 let mots=null;
@@ -518,7 +518,7 @@ const chiffre=()=>{
 const sonne=(e,dans=380)=>{
   if(e.k==='e'){bip(1175,.42);vibre(180);parle(e.c.h?`${e.l}, ${e.d} secondes`:`${e.l}, ${e.c.t}`,dans)}
   else if(e.k==='r'){bip(523,.12);bip(523,.2,.17);vibre([70,60,70]);parle(e.suite?`Récup. Ensuite : ${presente(M.E[M.i+1])}`:e.l,dans)}
-  else{bip(740,.25);vibre(90);const pareil=e.k==='m'&&M.E[M.i-1]?.n===e.n;
+  else{bip(1175,.42);vibre(90);const pareil=e.k==='m'&&M.E[M.i-1]?.n===e.n;
     parle(pareil?'Deuxième minute, un peu plus loin.':`${M.i?e.k==='c'?'Retour au calme. ':'':e.k==='w'?"C'est parti. Échauffement : ":"C'est parti. "}${e.n}. ${e.q||''}`,dans)}};
 /* ce que la semaine prochaine apportera pour cette séance */
 const bientot=id=>{const s=SEANCE[id];if(!s)return'';if(filme(cle(1)).leger)return'La semaine prochaine sera légère.';
@@ -542,10 +542,29 @@ const tic=()=>{
     else{const av=Math.ceil(r);M.t+=d;d=0;const ap=Math.ceil(e.d-M.t);if(ap<av){if(ap<4&&ap>0)bip(880,.13);annonce(e,av,ap)}chiffre()}}
 };
 setInterval(tic,200);
-const joue=on=>{if(on){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();M.der=performance.now();if(et.son===1&&M.i===0&&syn.getVoices().length&&!voix().length)$('tp').textContent='Pas de voix française sur ce téléphone, seuls les bips sonnent.';veille(1).then(ok=>{if(!ok&&M&&M.i===0&&M.E[0].k==='w')$('tp').textContent="Si l'écran s'éteint, allonge le verrouillage automatique du téléphone."})}else{veille(0);chut()}M.run=on;chiffre()};
-const ouvre=(id,d)=>{const E=etapes(id);M={id,E,j:ajd(),i:0,t:0,run:0,dit:{},...d};if($('fiche').open)$('fiche').close();$('tv').dataset.f='';$('tg').innerHTML='<i></i>'.repeat(total(E)/60);$('ts').textContent=SONS[et.son];if(!$('t').open)$('t').showModal();montre()};
+const joue=on=>{if(on){reveil();M.der=performance.now();if(et.son===1&&M.i===0&&syn.getVoices().length&&!voix().length)$('tp').textContent='Pas de voix française sur ce téléphone, seuls les bips sonnent.';veille(1).then(ok=>{if(!ok&&M&&M.i===0&&M.E[0].k==='w')$('tp').textContent="Si l'écran s'éteint, allonge le verrouillage automatique du téléphone."})}else{veille(0);chut()}M.run=on;chiffre()};
+const ouvre=(id,d)=>{const E=etapes(id);M={id,E,j:ajd(),i:0,t:0,run:0,dit:{},...d};if($('fiche').open)$('fiche').close();$('tv').dataset.f='';$('tg').innerHTML='<i></i>'.repeat(total(E)/60);$('ts').innerHTML=SONS[et.son];$('to').hidden=true;if(!$('t').open)$('t').showModal();montre()};
+/* avant de commencer : le matériel, le son, et ce que veut dire chaque bip. La séance part avec le bouton */
+const SON={1:['Voix et bips',"La voix dit l'exercice, les répétitions et la suite. Les bips donnent le départ et la fin."],2:['Bips',"Pas de voix&nbsp;: l'écran dit quoi faire."],0:['Muet',"Aucun son&nbsp;: l'écran dit quoi faire."]};
+const SIGNE={c:[[880,.13,0],[880,.13,.5],[880,.13,1]],l:[[1175,.42,0]],g:[[523,.12,0],[523,.2,.17]]};
+const reveil=()=>{ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.()},etire=()=>M.id.startsWith('mob');
+const signes=()=>etire()?et.son?[['c','3&nbsp;bips courts','Ça finit dans 3&nbsp;secondes.'],['m','1&nbsp;bip long',"L'étirement suivant."]]:[]
+  :et.son?[['c','3&nbsp;bips courts','Ça finit dans 3&nbsp;secondes.'],['l','1&nbsp;bip long',"À toi. L'écran devient corail."],['g','2&nbsp;bips graves',"Récup. L'écran devient bleu."]]:[['l','Écran corail','À toi.'],['g','Écran bleu','Récup.']];
+const pret=()=>{const m=et.son,s=SEANCE[M.id],l=signes(),sourd=m===1&&syn.getVoices().length&&!voix().length;
+  $('t').dataset.k='pret';$('te').textContent='Avant de commencer';$('tn').innerHTML=`${s?s.n:'Mobilité'}<br>${M.id==='mobilite8'?8:15}&nbsp;minutes`;
+  $('tr').innerHTML=`<div><h2>Avant de commencer</h2>${s?sortir(M.id):`<p class="note">À sortir&nbsp;: ${M.id==='mobilite'?'un tapis, élastique jaune':'un tapis'}.</p>`}</div>
+  <div><div class="son" role="radiogroup" aria-label="Son">${MODES.map(k=>`<button type="button" role="radio" data-son="${k}" aria-checked="${k===m}">${SON[k][0]}</button>`).join('')}</div><p>${sourd?'Pas de voix française sur ce téléphone, seuls les bips sonneront.':m===1&&!s?"La voix dit l'étirement et la suite. Les bips donnent le départ et la fin.":SON[m][1]}</p></div>
+  <div class="signes">${l.map(([k,a,b])=>`<button type="button" data-signe="${k}" ${m?'':'disabled'}><span class="sg ${k}">${'<i></i>'.repeat(m?k==='c'?3:k==='g'?2:1:0)}</span><span><b>${a}</b>${b}</span></button>`).join('')}${m?'<p>Touche une ligne pour l\'entendre. Rien&nbsp;? Monte le volume.</p>':''}</div>
+  <button type="button" class="go" id="tgo">Commencer</button>`};
+const prepare=id=>{M={id,E:etapes(id),j:ajd(),i:0,t:0,run:0,dit:{},pret:1};if($('fiche').open)$('fiche').close();$('to').hidden=true;pret();if(!$('t').open)$('t').showModal();$('tr').scrollTop=0;$('tgo').focus({preventScroll:true})};
+const joueSigne=k=>{reveil();chut();SIGNE[k==='m'?'l':k].forEach(([f,d,t])=>bip(f,d,t));vibre(60);parle(k==='l'?'À toi, 5 répétitions':k==='g'?'Récup. Ensuite : dips':k==='m'?'Posture de l\'enfant':'',500)};
+$('tr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!M?.pret)return;const{son,signe}=b.dataset;
+  if(signe)joueSigne(signe);
+  else if(son!=null){et.son=+son;garde();pret();$('tr').querySelector(`[data-son="${son}"]`).focus();if(et.son)joueSigne(etire()?'m':et.son===1?'l':'c');else chut()}
+  else{const id=M.id;chut();ouvre(id);joue(true);sonne(M.E[0],0)}});
+let finBulle=0;const bulle=t=>{$('to').innerHTML=t;$('to').hidden=false;clearTimeout(finBulle);finBulle=setTimeout(()=>$('to').hidden=true,5000)};
 const ferme=()=>{chut();if(M?.id==='mobilite'&&M.i>7)inscrit(M.j,'mobilite',true);if(M)M.run=0;veille(0);M=null;if($('t').open)$('t').close();toutRevoir()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ouvre(b.dataset.go);joue(true);sonne(M.E[0],0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)prepare(b.dataset.go)});
 $('ti').addEventListener('click',ev=>{
   const a=+ev.target.dataset.a;if(!a)return;const x=M.E[M.i-1].x,ok=peut(x,a);regle(x,a);
   M.E=etapes(M.id);montre();const c=cible(x),q=M.E.slice(M.i).some(z=>z.k==='e'&&z.x===x)?'Prochaine série':'La prochaine fois';
@@ -554,8 +573,9 @@ $('tb').onclick=()=>M.fin?ferme():joue(!M.run);
 $('ta').onclick=()=>va(M.t>2&&!M.fin?M.i:M.i-1);/* fini en avance : les secondes restantes passent dans la récup, la minute garde sa durée */
 $('tz').onclick=()=>{if(M.fin)return ferme();const e=M.E[M.i],reste=e.d-M.t;va(M.i+1);if(e.k==='e'&&!M.fin){M.t=-reste;chiffre()}};
 $('tx').onclick=ferme;$('t').addEventListener('close',()=>{if(M)ferme()});
-$('ts').onclick=()=>{et.son=MODES[(MODES.indexOf(et.son)+1)%MODES.length];garde();$('ts').textContent=SONS[et.son];chut();bip(740);if(et.son===1)parle('Voix activée',300)};
-$('t').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('tz').click();else if(e.key==='ArrowLeft')$('ta').click()});
+$('ts').onclick=()=>{et.son=MODES[(MODES.indexOf(et.son)+1)%MODES.length];garde();$('ts').innerHTML=SONS[et.son];chut();bip(1175,.42);if(et.son===1)parle('Voix activée',500);
+  bulle(`<b>${SON[et.son][0]}.</b> ${et.son===1?'La voix annonce la suite.':et.son?`3&nbsp;courts&nbsp;: ça finit dans 3&nbsp;secondes. 1&nbsp;long&nbsp;: ${etire()?"l'étirement suivant.":'à toi. 2&nbsp;graves&nbsp;: récup.'}`:etire()?"L'écran dit quoi faire.":'Écran corail&nbsp;: à toi. Écran bleu&nbsp;: récup.'}`)};
+$('t').addEventListener('keydown',e=>{if(M?.pret)return;if(e.key==='ArrowRight')$('tz').click();else if(e.key==='ArrowLeft')$('ta').click()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M?.run){verrou=null;veille(1);tic()}});
 
 /* rouverte un autre jour sans avoir été fermée : on se remet au bon soir */
