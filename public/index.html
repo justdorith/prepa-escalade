@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10546b">
+<link rel="icon" href="/icone.png">
+<link rel="apple-touch-icon" href="/icone.png">
+<title>Renfo maison escalade</title>
+<style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(/polices/rubik.woff2) format('woff2')}
+/* un mur bleu pétrole, une voie corail, le jaune pour agir */
+:root{color-scheme:light dark;--mur:light-dark(#10546b,#0b3c4d);--mur2:light-dark(#0b4458,#082f3d);--sol:light-dark(#fff,#071f28);--encre:light-dark(#0b2a35,#eaf4f4);--doux:light-dark(#45636e,#a8c3ca);--trait:light-dark(#cfdfe3,#1d4857);--ciel:light-dark(#a9dbe4,#0f4454);--bande:light-dark(#ffd23e,#0f3f4f);--prise:#ff5a36;--prise2:#cf3d1d;--soleil:#ffd23e;--craie:#f6faf9;--nuit:#0b2a35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--sol);color:var(--encre);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.08;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;font-weight:700}
+.w{max-width:1200px;margin:auto;padding:clamp(34px,5vw,64px) max(16px,4vw)}
+button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--soleil);color:var(--nuit)}
+.go::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:currentColor}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mur{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px,linear-gradient(101deg,var(--mur) 0 66%,var(--mur2) 66.1%);color:var(--craie)}
+.mur{position:relative;overflow:clip}.mur>.w{position:relative}.autres{position:absolute;inset:0;width:100%;height:100%;fill:light-dark(#1b6780,#114b5e);opacity:.75}.mur>.w{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px;padding-block:clamp(26px,3.4vw,46px) clamp(26px,3vw,40px);align-items:center}
+.intro p{margin-top:12px;font-size:17px;max-width:38ch}
+.soir{margin-top:24px;display:grid;gap:4px;justify-items:start}
+.soir .quoi{font-size:25px;line-height:1.15;font-weight:700;margin:0 0 12px}
+.soir .quand{margin:0;font-size:16px}
+.soir .note{margin:0 0 8px;font-size:16px}
+.lourd{position:relative;margin-top:8px;cursor:pointer}.lourd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.lourd span{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.lourd span::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff80}
+.lourd input:checked+span::before{background:var(--soleil);box-shadow:none}.lourd input:checked+span::after{content:"";position:absolute;left:9px;top:14px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lourd input:focus-visible+span{outline:3px solid var(--craie);outline-offset:2px;border-radius:8px}
+.agenda{margin-top:16px;max-width:392px}
+.onglets{display:flex;gap:4px;margin-bottom:12px}
+.onglets button{min-height:44px;padding:0 13px;border:0;border-radius:11px;background:none;font-size:15px;font-weight:500}
+.onglets [aria-pressed=true]{background:#ffffff26;font-weight:700}
+.choix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.choix legend{padding:0 0 8px;font-weight:700}
+.choix label{position:relative;cursor:pointer}
+.choix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.choix span{display:grid;place-items:center;height:48px;border-radius:12px;background:#ffffff26;font-weight:500;font-size:15px}
+.choix input:checked+span{background:var(--soleil);color:var(--nuit);font-weight:700}
+.choix input:focus-visible+span{outline:3px solid var(--craie);outline-offset:2px}
+.agenda p{font-size:15px;margin-top:9px}
+.paroi{position:relative;height:clamp(440px,46vw,540px)}
+.paroi>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.paroi path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.topo{stroke:#ffffff80;stroke-width:2;stroke-dasharray:1 9}
+.corde{stroke:var(--craie);stroke-width:5}
+.petit{display:none}
+.voie li{position:absolute;left:var(--x);top:var(--y)}
+.voie a{position:absolute;left:-56px;top:-28px;width:112px;display:grid;justify-items:center;gap:5px;color:inherit;text-decoration:none;text-align:center;line-height:1.2;font-size:15px}
+.voie b{display:block;font-weight:700}
+.voie a span{display:block;font-size:14px}
+.prise{position:relative;display:block;width:58px;height:50px;background:var(--prise);border-radius:58% 42% 50% 50%/52% 62% 38% 48%;box-shadow:inset -8px -9px 0 var(--prise2),0 7px 0 #0003;transform:rotate(var(--r,0deg))}
+.prise::after{content:"";position:absolute;left:44%;top:40%;width:9px;height:9px;border-radius:50%;background:#7c1f0b}
+li:nth-child(3n+1) .prise{--r:-14deg;border-radius:48% 52% 36% 64%/60% 42% 58% 40%}
+li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
+.prise.mob{width:50px;height:40px;background:#a9dbe4;box-shadow:inset -7px -7px 0 #6fb3c0,0 6px 0 #0003}.prise.mob::after{background:#2b6675}
+.prise.vol{width:64px;height:54px;border-radius:0;box-shadow:none;background:linear-gradient(112deg,#ffe58a 0 47%,#e2ac12 47.5%);clip-path:polygon(44% 0,100% 82%,72% 100%,0 86%)}.prise.vol::after{left:40%;top:58%;background:#8a6600}
+.voie .prise.vol{border-radius:0}
+.prise.rep{width:38px;height:32px;background:#ffffff2b;box-shadow:none}.prise.rep::after{background:none}
+.voie a:hover .prise{filter:brightness(1.08)}
+.fait .prise-c::before{content:"";position:absolute;z-index:1;left:-15px;top:-7px;width:24px;height:6px;border-radius:4px;background:var(--craie);transform:rotate(-38deg)}
+.prise-c{position:relative;display:grid;place-items:center;height:50px}
+.now a{align-content:end;top:auto;bottom:-28px}
+.now .prise-c{order:2}
+.now b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:3px 9px;justify-self:center;margin:0 auto 3px;width:max-content}
+.grimpeuse{position:absolute;z-index:1;left:-115px;top:-23px;width:150px;pointer-events:none}
+@media(max-width:860px){.mur>.w{grid-template-columns:minmax(0,1fr)}.paroi{height:430px}}
+@media(max-width:600px){
+.large,.autres{display:none}.petit{display:block}.paroi{height:480px;margin-top:4px}
+.voie li{left:var(--mx);top:var(--my)}
+.voie a,.now a{left:-29px;top:-29px;bottom:auto;width:max-content;max-width:250px;min-height:58px;display:flex;align-items:center;gap:14px;text-align:start;font-size:16px}
+.voie a span{font-size:15px}.now .prise-c{order:0}.now b{margin:0 0 3px;}
+.grimpeuse{left:-100px;top:-19px;width:126px}
+}
+/* silhouettes */
+.fig{display:block;width:100%;overflow:visible;--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fp:var(--soleil);--fo:var(--mur)}
+.fig polyline,.fig path,.fig line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .l{stroke-width:8.6}.fig .a{stroke-width:6.6}
+.fig .n{stroke:var(--fl)}.fig .far{stroke:var(--ff)}.fig.face .far{stroke:var(--fl)}
+.fig .h{stroke:var(--fo)}.fig .h.l{stroke-width:12}.fig .h.a{stroke-width:10}
+.fig .torse{stroke:var(--fb);stroke-width:12.5}.fig.face .torse{stroke-width:7;fill:var(--fb)}
+.fig circle{fill:var(--fl)}.fig .q{stroke:var(--fl);stroke-width:4}.fig.face .q{stroke-width:7}
+.fig .sol{stroke:var(--ff);stroke-width:2;opacity:.7}.fig .eq{stroke:var(--fp);stroke-width:4.4}.fig .eq2{stroke:var(--fp);stroke-width:4;opacity:.45}.fig .el{stroke:var(--fp);stroke-width:3}
+.fig .sofa{fill:var(--ff);opacity:.55}.fig .chaise{stroke:var(--ff);stroke-width:4.5}.fig .fle{stroke:var(--fl);stroke-width:2.3;opacity:.8}.fig .sac{fill:var(--fp)}.fig .tapis{fill:var(--fo);stroke:var(--ff);stroke-width:2;opacity:.5}
+</style>
+<header class="mur"><svg class="autres" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><path d="M560 70c34-22 80-14 88 18s-24 54-58 50-60-48-30-68z"/><path d="M742 176c20-14 48-6 50 14s-18 32-38 28-30-30-12-42z"/><path d="M470 250l58-34 34 56-60 26z"/><path d="M612 262c24-18 62-10 66 16s-20 44-48 38-42-38-18-54z"/><path d="M842 60l74-30 22 66-62 24z"/><path d="M1010 330c26-18 66-8 68 20s-26 42-54 36-40-38-14-56z"/><path d="M880 500c30-22 78-12 82 18s-28 50-62 44-48-44-20-62z"/><path d="M1090 520l64-22 14 58-58 14z"/><path d="M30 560c18-14 46-8 48 12s-16 32-36 28-28-28-12-40z"/></g></svg><div class="w">
+  <div class="intro">
+    <h1>Renfo maison escalade</h1>
+    <p>15&nbsp;minutes par soir pour gagner en force, calées autour de tes jours de grimpe.</p>
+    <div class="soir" id="soir"></div>
+    <div class="agenda">
+      <div class="onglets"><button id="o0" aria-pressed="true">Cette semaine</button><button id="o1" aria-pressed="false">Semaine suivante</button></div>
+      <fieldset class="choix" id="choix"><legend>Tes jours de grimpe</legend></fieldset>
+      <p>Les séances maison se replacent autour. Tout reste dans ce téléphone, rien n'est envoyé.</p>
+    </div>
+  </div>
+  <nav class="paroi" aria-label="La semaine, de lundi en bas à dimanche en haut">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="large"><path class="topo" id="topoL"/><path class="corde" id="cordeL"/></g><g class="petit"><path class="topo" id="topoP"/><path class="corde" id="cordeP"/></g></svg>
+    <ol class="voie" id="voie"></ol>
+  </nav>
+</div></header>
+
+<style>
+.regle{background:var(--bande)}
+.regle p.lead{margin-top:12px;max-width:62ch;font-size:17px}
+.mins{display:grid;grid-template-columns:2fr 3fr 3fr 3fr 3fr 1fr;gap:4px;margin:26px 0 30px}
+.mins li{font-size:14px;font-weight:500;text-align:center;white-space:nowrap}
+.mins li:first-child{text-align:start}.mins li:last-child{direction:rtl;text-align:start}
+.mins i{display:grid;place-items:center;height:54px;margin-bottom:6px;border-radius:8px;background:light-dark(#10546b,#1f6a82);color:var(--craie);font:800 22px Rubik,sans-serif}
+.mins .d i{background:var(--prise);color:var(--nuit)}.mins .f i{background:#ff9d85;color:var(--nuit)}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 34px}
+.trois b{display:block;font-size:27px;line-height:1.1;font-weight:800;margin-bottom:6px}
+.pq{margin-top:26px;max-width:70ch;font-size:15px}
+@media(max-width:600px){.trois{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="regle"><div class="w">
+  <h2>3 exercices, 4 séries chacun</h2>
+  <p class="lead">Les exercices alternent&nbsp;: une série de chaque, puis on recommence, quatre fois. La première série est légère, les trois autres sont dures. Une voix annonce la suite, pas besoin de regarder l'écran.</p>
+  <ol class="mins" aria-label="Les 15 minutes d'une séance de force">
+    <li><i>2</i>Échauff.</li><li class="f"><i>3</i>Légère</li><li class="d"><i>3</i>Dure</li><li class="d"><i>3</i>Dure</li><li class="d"><i>3</i>Dure</li><li><i>1</i>Calme</li>
+  </ol>
+  <div class="trois">
+    <p><b>3&nbsp;×&nbsp;5, puis 6, puis 7</b>3&nbsp;séries dures de 5&nbsp;répétitions la première semaine, puis une répétition de plus chaque semaine.</p>
+    <p><b>Dur, mais propre</b>Descends en 3&nbsp;s, remonte vite. Arrête quand tu pourrais encore en faire 1 ou 2.</p>
+    <p><b>Trop facile, trop dur&nbsp;?</b>Touche le bouton pendant la récup. L'exercice s'ajuste dès la série suivante.</p>
+  </div>
+  <p class="pq">Pourquoi s'arrêter avant l'échec&nbsp;: la force progresse autant, alors que c'est surtout en s'approchant de l'échec que le muscle prend du volume (Robinson et al., 2024).</p>
+</div></section>
+
+<style>
+.seance+.seance .w{padding-top:0}
+.tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
+.tete p.j{font-weight:700;font-size:17px;color:light-dark(#c23c1c,#ff8a6d);margin-bottom:4px}
+.tete p.r{margin-top:8px;max-width:58ch;color:var(--doux)}
+.seance .go,.mobi .go{background:light-dark(#10546b,#1f6a82);color:var(--craie)}
+.mvts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.mvts figure{background:radial-gradient(circle,var(--mur2) 2.4px,transparent 3px) 0 0/32px 32px var(--mur);border-radius:16px;padding:10px 6px 8px;margin-bottom:14px}
+.mvts .fig{max-width:300px;margin:auto}
+@media(min-width:601px){.mvts article{display:flex;flex-direction:column}.mvts .pm{margin-top:auto}}
+.mvts .ch{line-height:1.35}
+.mvts .but{margin-top:10px;font-weight:500}.mvts .but b{font-size:32px;font-weight:800;line-height:1.05;white-space:nowrap}
+.mvts .lg{font-size:14px;color:var(--doux)}
+.mvts p.c{margin:10px 0 14px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pm button{min-height:46px;border:0;border-radius:12px;background:light-dark(#e2eef1,#133f4d);font-size:15px;font-weight:500}
+.pm button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.mvts{grid-template-columns:minmax(0,1fr);gap:32px}.mvts .fig{max-width:236px}.tete .go{width:100%;justify-content:center}}
+</style>
+<main>
+<div id="seances"></div>
+
+<style>
+.mobi{background:var(--ciel)}.mobi .tete p.j{color:inherit}.mobi .tete p.r{color:inherit}
+.post{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
+.post .fig{--fl:light-dark(#0b2a35,#f6faf9);--ff:light-dark(#5c97a6,#5e97a6);--fo:var(--ciel);--fp:light-dark(#fff,#ffd23e);max-width:220px}
+.post h3{font-size:17px;margin-top:4px}.post p{font-size:15px;line-height:1.4}.post b{font-weight:500}
+@media(max-width:1000px){.post{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}.post>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:end}.post .fig{grid-row:1/3}.post h3{margin:0;align-self:end}.post p{align-self:start}}
+@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="mobi" id="mobilite"><div class="w">
+  <div class="tete"><div><p class="j" data-j="mobilite"></p><h2>Mobilité</h2><p class="r">15&nbsp;minutes pour ouvrir les hanches et les épaules, et soulager les jambes et le dos. Reste à un étirement que tu peux tenir en respirant.</p></div><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button></div>
+  <div class="post" id="post"></div>
+</div></section>
+
+<style>
+.grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
+.grimpe .trois{margin-top:22px}.grimpe .trois b{font-size:21px}
+</style>
+<section class="grimpe" id="grimpe"><div class="w">
+  <h2>Les soirs de grimpe, rien à la maison</h2>
+  <div class="trois">
+    <div><b>Avec tractions<span id="gt"></span></b><p>À la salle, juste après l'échauffement&nbsp;: 4&nbsp;séries de 3&nbsp;tractions dures, 2&nbsp;min&nbsp;30 de repos. Une fois par semaine, ou deux quand la séance traction de la maison n'a pas trouvé de place. Trop facile&nbsp;? Ajoute du poids. Trop dur&nbsp;? Prends un élastique.</p></div>
+    <div><b>Sans tractions<span id="gs"></span></b><p>Grimpe seulement. C'est le soir pour essayer dur.</p></div>
+    <div><b>Et les doigts&nbsp;?</b><p>Ils se renforcent en grimpant. Les tendons suivent moins vite que les muscles&nbsp;: pas de poutre à ajouter pendant ces huit semaines.</p></div>
+  </div>
+</div></section>
+
+<style>
+.sem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin:24px 0 26px}
+.sem button{display:grid;gap:4px;padding:6px;border:0;border-radius:14px;background:none;font-size:15px}
+.sem small{font-size:13px;font-weight:500;white-space:nowrap}.sem i{height:26px;border-radius:7px;background:var(--prise)}.sem i.f{background:light-dark(#ffc6b8,#74392a)}
+.sem button[aria-pressed=true]{background:var(--soleil);color:var(--nuit)}
+.sem button[aria-pressed=true] i.f{background:#ff9d85}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
+.phases b{display:block;font-weight:700}
+.leg{color:var(--doux);max-width:64ch;margin-top:10px}
+@media(max-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr);gap:12px}.sem button{padding:5px 3px}.sem i{height:22px}}
+</style>
+<section><div class="w">
+  <h2 id="dates">Huit semaines</h2>
+  <p class="leg">Touche la semaine où tu en es, la page et le minuteur s'y adaptent. Sur une jambe, compte une répétition de moins, de chaque côté.</p>
+  <div class="sem" id="sem"></div>
+  <div class="phases">
+    <p><b>S1 à S3</b>Même exercice, une répétition de plus chaque semaine.</p>
+    <p><b>S4</b>Semaine légère. Bonne semaine pour essayer une voie dure.</p>
+    <p><b>S5 à S7</b>Passe chaque exercice sur «&nbsp;Plus dur&nbsp;» et repars à 3&nbsp;×&nbsp;5.</p>
+    <p><b>S8</b>Semaine légère, puis bilan&nbsp;: compare avec la semaine&nbsp;1.</p>
+  </div>
+</div></section>
+
+<style>
+.sec .w{padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 56px}
+.sec h2,.sec .leg{grid-column:1/-1}.sec h2{margin-bottom:-14px}.sec .leg{margin:0;color:inherit;font-size:17px}
+.barres{display:grid;gap:14px;align-content:start}
+.barres figcaption{font-weight:700}
+.barres div p{display:flex;justify-content:space-between;gap:16px;align-items:end;line-height:1.3}
+.barres div b{flex:none;font-size:27px;font-weight:800;line-height:1;white-space:nowrap}
+.barres s{display:block;height:20px;margin-top:6px;border-radius:6px;background:linear-gradient(var(--prise),var(--prise)) 0 0/var(--v) 100% no-repeat var(--trait)}
+.barres small{font-size:14px;color:var(--doux)}
+.sec ul{display:grid;gap:12px;align-content:start}
+.sec li b{font-weight:700}
+.stop{background:light-dark(#ffe3da,#4a2016);border-radius:14px;padding:14px 16px}
+@media(max-width:760px){.sec .w{grid-template-columns:minmax(0,1fr)}.sec h2{margin-bottom:-12px}}
+</style>
+<section class="sec" id="secher"><div class="w">
+  <h2>Se dessiner sans maigrir</h2>
+  <p class="leg">À un poids déjà normal, perdre quelques kilos n'apporte presque rien en grimpe et fatigue. L'objectif&nbsp;: plus de force au même poids.</p>
+  <figure class="barres"><figcaption>Ce qui explique l'écart de niveau entre 44&nbsp;grimpeurs et grimpeuses</figcaption>
+    <div><p>Ce qui s'entraîne&nbsp;: force, puissance, endurance <b>59&nbsp;%</b></p><s style="--v:58.9%"></s></div>
+    <div><p>Souplesse <b>2&nbsp;%</b></p><s style="--v:1.8%"></s></div>
+    <div><p>Gabarit&nbsp;: taille, poids, masse grasse <b>0,3&nbsp;%</b></p><s style="--v:.4%"></s></div>
+    <small>Mermier et al., 2000. Le reste n'est pas expliqué par les mesures de l'étude.</small></figure>
+  <ul>
+    <li><b>Mange à ta faim.</b> Trop peu manger pour ce que tu dépenses peut faire baisser la force et ralentir la récupération.</li>
+    <li><b>1,6 à 2&nbsp;g de protéines par kilo et par jour,</b> en 3 ou 4&nbsp;prises.</li>
+    <li><b>Des féculents</b> avant et après la grimpe.</li>
+    <li><b>Juge à tes séries et à tes voies,</b> pas à la balance. Les épaules, les bras et les abdos se dessinent en devenant plus forts.</li>
+    <li class="stop"><b>À prendre au sérieux&nbsp;:</b> règles irrégulières ou absentes, fatigue qui dure, petites blessures à répétition. Allège et vois un médecin du sport.</li>
+  </ul>
+</div></section>
+</main>
+
+<style>
+.aju{background:var(--bande)}
+.aju dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin-top:22px}
+.aju dt{font-weight:700;font-size:18px;line-height:1.25}
+.src{font-size:14px;margin-top:34px}.src a{color:inherit;text-underline-offset:3px}
+@media(max-width:860px){.aju dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.aju dl{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="aju"><div class="w">
+  <h2>Quand la semaine déborde</h2>
+  <dl>
+    <div><dt>Jambes lourdes</dt><dd>Coche «&nbsp;Jambes lourdes ce soir&nbsp;» en haut de la page&nbsp;: même séance, mais au sol, à genoux ou assise. Tout revient à la normale le lendemain.</dd></div>
+    <div><dt>Une grimpe déplacée ou en plus</dt><dd>Change les jours en haut de la page. Les séances pas encore faites se replacent dans les jours qui restent.</dd></div>
+    <div><dt>Trop fatiguée</dt><dd>Saute la séance sans la rattraper. Le sommeil fait plus pour la force qu'un soir de plus.</dd></div>
+    <div><dt>Deux soirs seulement</dt><dd>Garde la traction, puis les dips.</dd></div>
+    <div><dt>Mal au doigt, au coude, à l'épaule</dt><dd>Arrête le mouvement. Si ça dure plus d'une semaine, consulte.</dd></div>
+    <div><dt>Avant de te suspendre aux barres</dt><dd>Vis serrées, sol qui accroche, mains au milieu de chaque barre.</dd></div>
+  </dl>
+  <p class="src">Sources&nbsp;: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1756253">Mermier 2000, facteurs du niveau en escalade</a>, <a href="https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/">Robinson 2024, force et proximité de l'échec</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018, protéines</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">consensus du CIO 2023 sur le manque d'énergie chez les sportifs</a>.</p>
+</div></section>
+
+<style>
+#t{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--tb);color:var(--tc);overflow:hidden}
+#t{--tb:#a9dbe4;--tc:#0b2a35}#t[data-k=e]{--tb:#ff5a36}#t[data-k=r]{--tb:#10546b;--tc:#f6faf9}
+#t .fig{--fl:#0b2a35;--ff:#5c97a6;--fb:#ff5a36;--fp:#fff;--fo:var(--tb)}
+#t[data-k=e] .fig{--ff:#b23a1c;--fb:#fff;--fp:#ffd23e}#t[data-k=r] .fig{--fl:#f6faf9;--ff:#5f98a8;--fp:#ffd23e}
+.tt{height:100%;max-width:620px;margin:auto;padding:10px 16px 16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;text-align:center}
+.tt header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}
+.tt header span{font-size:15px;line-height:1.25}
+.tt header button{min-width:76px;min-height:44px;border:0;border-radius:12px;background:#0002;font-size:15px}
+.vue{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:center;min-height:0;overflow:hidden}.vue .fig{width:100%;height:100%;max-height:330px}
+.vue .mir{transform:scaleX(-1)}
+#tl{font-size:23px;font-weight:700;line-height:1.1}
+#tc{font-size:clamp(92px,27vw,168px);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}#tc small{font-size:.27em;font-weight:700;margin-left:.2em}
+#te{font-size:27px;line-height:1.1}#te small{display:block;font-size:17px;font-weight:500;margin-top:4px}#tq{font-size:19px;font-weight:500;margin-top:4px}#tp{font-size:17px;min-height:3em;margin-top:2px}
+.avis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;font-size:15px}.avis:not(:empty){min-height:52px;margin-top:8px}.avis span{flex:0 0 100%}#tp:has(+.avis:not(:empty)){min-height:0}
+.avis button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#ffffff2b;font-size:15px}
+.ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+.ctl button{min-height:58px;border:0;border-radius:16px;background:#0002}.ctl #tb,[data-k=e] .ctl #tz{background:var(--tc);color:var(--tb)}[data-k=e] .ctl #tb{background:#0002;color:inherit}[data-k=e] .ctl{grid-template-columns:1fr 1fr 1.5fr}
+.seg{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding-top:4px}.seg i{height:9px;border-radius:4px;background:linear-gradient(currentColor,currentColor) 0 0/var(--v,0%) 100% no-repeat #0002}
+@media(max-height:620px){#tp{min-height:0}#tc{font-size:72px}.vue .fig{max-height:200px}}
+@media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4}.ctl{align-self:end}}
+</style>
+<dialog id="t" aria-labelledby="te"><div class="tt">
+  <header><button id="tx">Fermer</button><span id="tn"></span><button id="ts" aria-label="Changer le son">Voix</button></header>
+  <div class="vue" id="tv"></div>
+  <div><p id="tl" aria-live="assertive"></p><p id="tc" role="timer"></p><h2 id="te"></h2><p id="tq"></p><p id="tp"></p><div class="avis" id="ti"></div></div>
+  <div class="ctl"><button id="ta">Retour</button><button id="tb" autofocus>Pause</button><button id="tz">Passer</button></div>
+  <div class="seg" id="tg" aria-hidden="true"></div>
+</div></dialog>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
