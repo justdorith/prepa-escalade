@@ -166,9 +166,11 @@ const MO=[
 const FACILES=[1,1,1,2,1,1,1,2]; /* séries légères sur 4 ; semaines 4 et 8 allégées */
 
 /* ---------- mémoire de l'appareil (versions, semaine, jours faits) */
-const CLE='prepa-escalade',et={sol:'',w:{},s0:'2027-01-04',p:{},b:{},d:{},t:{},son:1};
+const CLE='prepa-escalade',et={sol:'',w:{},s0:'2026-12-28',p:{},b:{},d:{},t:{},son:1};
 try{Object.assign(et,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch{}
 for(const k in et.d)if(et.d[k]==='retour')et.d[k]='mobilite'; /* ancien nom */
+/* le départ était prévu le 4 janvier : les téléphones déjà réglés passent une seule fois au 30 décembre, avec leurs jours cochés. dep : jour du premier soir */
+if(!et.dep){if(et.s0==='2027-01-04'){et.s0='2026-12-28';if(et.w['2027-01-04'])et.w['2026-12-28']??=et.w['2027-01-04']}et.dep='2026-12-30'}
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(et))}catch{}};
 const jour=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),lu=d=>plus(d,-(d.getDay()+6)%7);
@@ -221,8 +223,8 @@ const agence=(n,g)=>{
       if(s>top){top=s;sol=q}return}
     sac.forEach((x,i)=>{if(pris>>i&1)return;cur[j]=x;essai(j+1,pris|1<<i,s+pts[i][j])})};
   essai(0,0,0);return sol};
-const sem=n=>{const g=grimpes(cle(n));return{g,p:agence(n,g)}};
-const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);return t.length?[w.g.find(i=>t.every(j=>{const d=Math.abs(i-j);return Math.min(d,7-d)>1}))??w.g[0]]:[w.g[0],w.g[w.g.length-1]]};
+const sem=n=>{const k=cle(n),g=grimpes(k);return{g,p:agence(n,g),av:g.filter(i=>jour(plus(date(k),i))>=et.dep)}}; /* av : jours d'escalade depuis le premier soir */
+const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);const g=w.av.length?w.av:w.g;return t.length?[g.find(i=>t.every(j=>{const d=Math.abs(i-j);return Math.min(d,7-d)>1}))??g[0]]:[g[0],g[g.length-1]]};
 
 /* ---------- le mur */
 const PL=[[8,84],[21,77],[35,64],[49,57],[63,41],[77,32],[91,14]],PP=[[15,91],[33,78],[17,64.5],[35,51.5],[18,38],[34,25],[16,11.5]];
@@ -271,7 +273,7 @@ const toutRevoir=()=>{vue=0;palier();mur();semaines();bilan();refait()};
 $('soir').addEventListener('click',e=>{const q=e.target.closest('[data-p]')?.dataset.p;if(!q)return;
   if(q==='vu')et.av5.vu=1;
   else if(q==='non'){et.p=et.av5.p;et.b=et.av5.b;et.av5={non:1}}
-  else{(et.h??=[]).push({s0:et.s0,t:et.t});et.t={1:{...et.t[8]}};et.s0=jour(lu(new Date()));et.b={};et.r={};delete et.av5} /* les tests de fin deviennent ceux du départ */
+  else{(et.h??=[]).push({s0:et.s0,t:et.t});et.t={1:{...et.t[8]}};et.s0=jour(lu(new Date()));et.dep=jour(new Date());et.b={};et.r={};delete et.av5} /* les tests de fin deviennent ceux du départ */
   garde();toutRevoir()});
 $('choix').addEventListener('change',e=>{
   const i=+e.target.value,g=grimpes(cle(vue));et.w[cle(vue)]={g:e.target.checked?[...g,i].sort():g.filter(x=>x!==i)};
@@ -298,9 +300,9 @@ $('seances').addEventListener('click',e=>{const b=e.target.closest('[data-d]');i
 /* ---------- huit semaines */
 const jm=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ').replace(' ','\u00a0');
 const semaines=()=>{const w=semaine(),d=date(et.s0);
-  $('ws').textContent=attend()?`Début lundi ${jm(d)}`:finies()?'Terminées':`Semaine ${w} sur 8`;$('dates').textContent=`Huit semaines, du ${jm(d)} au ${jm(plus(d,55))}`;
+  $('ws').textContent=attend()?`Début lundi ${jm(d)}`:finies()?'Terminées':`Semaine ${w} sur 8`;$('dates').textContent=`Huit semaines, du ${jm(et.dep>et.s0&&et.dep<jour(plus(d,7))?date(et.dep):d)} au ${jm(plus(d,55))}`;
   $('sem').innerHTML=FACILES.map((f,i)=>`<button data-w="${i+1}" aria-pressed="${!attend()&&!finies()&&w===i+1}" aria-label="Semaine ${i+1}, ${4-f} séries de ${U.rep.s[i]}">${[0,1,2].map(k=>`<i class="${k<4-f?'':'f'}"></i>`).join('')}S${i+1}<small>${4-f} séries<br>de ${U.rep.s[i]}</small></button>`).join('')};
-$('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;et.s0=jour(plus(lu(new Date()),-7*(b.dataset.w-1)));garde();toutRevoir()});
+$('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;et.s0=jour(plus(lu(new Date()),-7*(b.dataset.w-1)));if(b.dataset.w==='1')et.dep=jour(new Date());garde();toutRevoir()});
 
 /* ---------- progrès : mêmes tests en semaine 1 et en semaine 8, gardés dans l'appareil.
    En début de programme, le résultat choisit aussi la version de départ (seuils estimés). */
