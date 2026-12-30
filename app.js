@@ -397,6 +397,6 @@ const demarre=()=>{$('o1').textContent=`Semaine du ${jm(plus(lu(new Date()),7))}
   if(!fixe){let der=0;const boucle=ts=>{if(ts-der>32){der=ts;const o=$('t').open;vus.forEach(s=>{if(!o||$('t').contains(s))dessine(s,phase(F[s.dataset.f],ts))})}requestAnimationFrame(boucle)};requestAnimationFrame(boucle)}};
 demarre();
 /* ---------- l'appli : copie hors connexion, et résultats que le téléphone n'efface pas */
-if('serviceWorker'in navigator&&/^https|localhost/.test(location.protocol+location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&/^https|localhost/.test(location.protocol+location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(()=>$('hc').textContent='La copie hors connexion est prête sur ce téléphone.')}
 if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
 }
