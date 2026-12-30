@@ -135,15 +135,17 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></header>
 
 <style>
-.appli{display:none}.appli p+p{margin-top:12px}#hc{font-weight:500}#hc:empty{display:none}
+.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
 @media(max-width:600px){.appli{display:block}}
 @media(display-mode:standalone){.appli{display:none}}
 </style>
 <section class="appli pli" id="appli"><h2 class="plih"><button type="button" aria-expanded="false"><span><small>À faire en premier</small>Installer sur le téléphone</span></button></h2><div class="w">
   <h2>Installer sur le téléphone</h2>
-  <p><b>iPhone.</b> Dans Safari, touche Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p>
-  <p><b>Android.</b> Dans Chrome, touche le menu ⋮, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+  <button class="go" id="inst" hidden>Installer l'appli</button>
+  <p id="im">Dans Chrome, touche le menu ⋮, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;» et «&nbsp;Installer&nbsp;». Si l'icône n'apparaît pas, autorise Chrome à créer des raccourcis&nbsp;: réglages du téléphone, Applications, Chrome, Autorisations.</p>
   <p>Ouvre ensuite l'icône et coche tes jours d'escalade dedans. Tu as le plein écran, ça marche sans réseau, et tes résultats y restent.</p>
+  <button class="go alt" id="essai">Tester la voix</button>
+  <p id="vx" role="status"></p>
   <p id="hc"></p>
 </div></section>
 
@@ -364,6 +366,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=32fb0e56" defer></script>
+<script src="app.js?v=30dcdf20" defer></script>
 </body>
 </html>

@@ -336,8 +336,10 @@ const syn=window.speechSynthesis,MODES=syn?[1,2,0]:[2,0],SONS={1:'Voix',2:'Bips'
 if(!MODES.includes(et.son))et.son=MODES[0];
 const oral=t=>t.replace(/<[^>]*>/g,' ').replace(/&nbsp;|\u00a0/g,' ').replace(/ \([^)]*\)/g,'').replace(/ × /g,' fois ').replace(/ kg\b/g,' kilos').replace(/ cm\b/g,' centimètres').replace(/\b1 s\b/g,'1 seconde').replace(/(\d) s\b/g,'$1 secondes');
 let mots=null;
+/* voix françaises, la meilleure d'abord ; Android écrit fr_FR au lieu de fr-FR */
+const voix=()=>{const q=v=>(/^fr[-_]FR/i.test(v.lang)?2:0)+(/premium|enhanced|natural|améliorée|google/i.test(v.name)?1:0);return(syn?.getVoices()??[]).filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>q(b)-q(a))};
 const parle=(t,dans=0)=>{if(et.son!==1||!syn||!t)return;try{
-  const v=syn.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>(b.lang==='fr-FR')*2+/premium|enhanced|natural|améliorée|google/i.test(b.name)-(a.lang==='fr-FR')*2-/premium|enhanced|natural|améliorée|google/i.test(a.name))[0];
+  const v=voix()[0];
   mots=new SpeechSynthesisUtterance(oral(t));mots.lang='fr-FR';if(v)mots.voice=v;mots.rate=1.05;
   const m=mots,va=()=>{if(m===mots)syn.speak(m)};if(syn.speaking||syn.pending){syn.cancel();dans=Math.max(dans,90)}
   dans?setTimeout(va,dans):va()}catch{}};
@@ -391,7 +393,7 @@ const tic=()=>{
     else{const av=Math.ceil(r);M.t+=d;d=0;const ap=Math.ceil(e.d-M.t);if(ap<av){if(ap<4&&ap>0)bip(880,.13);annonce(e,av,ap)}chiffre()}}
 };
 setInterval(tic,200);
-const joue=on=>{if(on){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();M.der=performance.now();veille(1).then(ok=>{if(!ok&&M&&M.i===0&&M.E[0].k==='w')$('tp').textContent="Si l'écran s'éteint, allonge le verrouillage automatique du téléphone."})}else{veille(0);chut()}M.run=on;chiffre()};
+const joue=on=>{if(on){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();M.der=performance.now();if(et.son===1&&M.i===0&&syn.getVoices().length&&!voix().length)$('tp').textContent='Pas de voix française sur ce téléphone, seuls les bips sonnent.';veille(1).then(ok=>{if(!ok&&M&&M.i===0&&M.E[0].k==='w')$('tp').textContent="Si l'écran s'éteint, allonge le verrouillage automatique du téléphone."})}else{veille(0);chut()}M.run=on;chiffre()};
 const ouvre=(id,d)=>{const E=etapes(id);M={id,E,i:0,t:0,run:0,dit:{},...d};$('tv').dataset.f='';$('tg').innerHTML='<i></i>'.repeat(total(E)/60);$('ts').textContent=SONS[et.son];if(!$('t').open)$('t').showModal();montre()};
 const ferme=()=>{chut();if(M?.id==='mobilite'&&M.i>7){et.d[jour(new Date())]=M.id;garde();mur()}if(M)M.run=0;veille(0);M=null;if($('t').open)$('t').close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ouvre(b.dataset.go);joue(true);sonne(M.E[0],0)}});
@@ -413,5 +415,15 @@ const demarre=()=>{$('o1').textContent=`Semaine du ${jm(plus(lu(new Date()),7))}
 demarre();
 /* ---------- l'appli : copie hors connexion, et résultats que le téléphone n'efface pas */
 if('serviceWorker'in navigator&&/^https|localhost/.test(location.protocol+location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(()=>$('hc').textContent='La copie hors connexion est prête sur ce téléphone.')}
+/* le navigateur propose l'installation : un seul bouton à toucher */
+let propose=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();propose=e;$('inst').hidden=false;$('im').hidden=true});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;$('im').hidden=false;$('im').textContent="L'appli est installée : ouvre-la depuis son icône."});
+$('inst').onclick=()=>propose?.prompt();
+if(/iPhone|iPad/.test(navigator.userAgent))$('im').textContent="Dans Safari, touche Partager, puis « Sur l'écran d'accueil ».";
+$('essai').onclick=()=>{
+  ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();const son=et.son;et.son=1;bip(880,.13);bip(880,.13,.4);bip(1175,.42,.8);vibre(180);
+  const n=syn?.getVoices().length,ok=voix().length;if(ok||!n)parle('À toi, 5 répétitions',1300);et.son=son;
+  $('vx').textContent=ok||syn&&!n?"Trois bips, puis « À toi, 5 répétitions ». Rien entendu ? Monte le volume des médias.":"Ce téléphone n'a pas de voix française : les bips marchent quand même. Pour la voix, installe l'appli de synthèse vocale de Google depuis le Play Store, puis rouvre la page."};
 if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
 }
