@@ -169,6 +169,8 @@ const MO2=[
  ['ouverture','Ouverture du dos',"À quatre pattes, passe le bras dessous, puis ouvre-le vers le plafond.",[', gauche',', droite']],
  ['avantbras','Avant-bras','À quatre pattes, doigts vers les genoux, recule doucement.',['']]
 ];
+/* au retour de la grimpe : 8 minutes prises dans la mobilité */
+const MOG=[['avantbras',['']],['enfant',['']],['ouverture',[', gauche',', droite']],['fente',[', gauche',', droite']],['grenouille',['']],['mur',['']]].map(([f,m])=>{const x=MO.find(y=>y[0]===f);return[f,x[1],x[2],m]});
 const FACILES=[1,1,1,2,1,1,1,2]; /* séries légères sur 4 ; semaines 4 et 8 allégées */
 
 /* ---------- mémoire de l'appareil (versions, semaine, jours faits) */
@@ -194,7 +196,7 @@ const refait=()=>document.querySelectorAll('[data-x]').forEach(a=>{const h=carte
 
 /* ---------- l'agenda : les séances maison se placent autour des jours de grimpe */
 const JR=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-const NOM={grimpe:'Grimpe',mobilite:'Mobilité',repos:'Repos',passe:'Passé',...Object.fromEntries(SE.map(s=>[s.id,s.n]))};
+const NOM={grimpe:'Grimpe',mobilite:'Mobilité',retour:'Mobilité',repos:'Repos',passe:'Passé',...Object.fromEntries(SE.map(s=>[s.id,s.n]))};
 const VAL={traction:6,dips:5,pompes:4.5,gainage:4,mobilite:2.5,souple:2.1,encore:2,repos:0};
 const auj=()=>(new Date().getDay()+6)%7,cle=n=>jour(plus(lu(new Date()),7*n)); /* n : 0 cette semaine, 1 la suivante */
 const grimpes=k=>{const a=Object.keys(et.w).filter(x=>x<=k).sort().pop();return a?et.w[a].g:[]};
@@ -217,7 +219,7 @@ const agence=(n,g)=>{
       const t=q.flatMap((x,i)=>x==='traction'||x==='encore'?[i]:[]);if(t.length>1&&Math.min(t[1]-t[0],7-t[1]+t[0])<3)s-=5;
       if(s>top){top=s;sol=q}return}
     let vu=0;sac.forEach((x,i)=>{if(pris>>i&1||x==='souple'&&vu++)return;cur[j]=x;essai(j+1,pris|1<<i,s+pts[i][j])})};
-  essai(0,0,0);return sol.map(x=>x==='encore'?'traction':x==='souple'?'mobilite':x)};
+  essai(0,0,0);return sol.map(x=>x==='encore'?'traction':x==='souple'||x==='retour'?'mobilite':x)};
 const sem=n=>{const g=grimpes(cle(n));return{g,p:agence(n,g)}};
 const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);return t.length?[w.g.find(i=>t.every(j=>{const d=Math.abs(i-j);return Math.min(d,7-d)>1}))??w.g[0]]:[w.g[0],w.g[w.g.length-1]]};
 
@@ -228,11 +230,11 @@ let vue=0;
 const mur=()=>{
   const a=vue?-1:auj(),w=sem(vue),tr=tractions(w),L=plus(lu(new Date()),7*vue);
   $('voie').innerHTML=JR.map((j,i)=>{const x=w.p[i],fait=et.d[jour(plus(L,i))],c={grimpe:' vol',mobilite:' mob',repos:' rep',passe:' rep'}[x]||'';
-    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe')}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'&&tr.includes(i)?'Grimpe et tractions':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
+    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe')}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'?(tr.includes(i)?'Grimpe et tractions':'Grimpe')+'<br>puis mobilité':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
   for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-6,122],[-5,98]]:[[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',courbe([...bas,...P.slice(0,a+1)]))}
   /* ce soir, toujours d'après la semaine en cours */
   const c=vue?sem(0):w,x=c.p[auj()],quand=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement.":'Rien à faire à la maison.'}</p>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
+  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}Au retour, 8&nbsp;minutes de mobilité.</p><button class="go" data-go="retour">Lancer, 8&nbsp;min</button>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
   /* jours cochés, ordre et jours des séances */
   JR.forEach((_,i)=>$('g'+i).checked=w.g.includes(i));
   [0,1].forEach(n=>$('o'+n).setAttribute('aria-pressed',vue===n));
@@ -265,7 +267,7 @@ $('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- minuteur : une liste d'étapes {k,d,l,n,q,p,f} */
 const etapes=id=>{
-  if(id==='mobilite')return(lourd()?MO2:MO).flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
+  if(id==='mobilite'||id==='retour')return(id==='retour'?MOG:lourd()?MO2:MO).flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
   const s=SE.find(s=>s.id===id),fac=FACILES[semaine()-1],E=(lourd()?EC2:EC).map(([f,n])=>({k:'w',d:30,l:'Échauffement',n,f}));
   for(let r=1;r<5;r++)xs(s).forEach((x,j)=>{
     const dur=r>fac,c=cible(x,dur,dur?niv(x):Math.max(1,niv(x)-1)),base={n:c.w.n,ch:c.w.ch,c,fac:!dur,f:c.w.f||x,x,r};

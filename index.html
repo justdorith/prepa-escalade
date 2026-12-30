@@ -181,10 +181,10 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 
 <style>
 .grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
-.grimpe .trois{margin-top:22px}.grimpe .trois b{font-size:21px}
+.grimpe .tete p.r{color:inherit}.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
 </style>
 <section class="grimpe" id="grimpe"><div class="w">
-  <h2>Les soirs de grimpe, rien à la maison</h2>
+  <div class="tete"><div><h2>Les soirs de grimpe</h2><p class="r">Au retour, 8&nbsp;minutes de mobilité pendant que le corps est encore chaud&nbsp;: avant-bras, dos, hanches. Garde ces étirements pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><button class="go" data-go="retour">Lancer, 8&nbsp;min</button></div>
   <div class="trois">
     <div><b>Avec tractions<span id="gt"></span></b><p>À la salle, juste après l'échauffement&nbsp;: 4&nbsp;séries de 3&nbsp;tractions dures, 2&nbsp;min&nbsp;30 de repos. Une fois par semaine, ou deux quand la séance traction de la maison n'a pas trouvé de place. Trop facile&nbsp;? Ajoute du poids. Trop dur&nbsp;? Prends un élastique.</p></div>
     <div><b>Sans tractions<span id="gs"></span></b><p>Grimpe seulement. C'est le soir pour essayer dur.</p></div>
@@ -266,7 +266,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <div><dt>Mal au doigt, au coude, à l'épaule</dt><dd>Arrête le mouvement. Si ça dure plus d'une semaine, consulte.</dd></div>
     <div><dt>Avant de te suspendre aux barres</dt><dd>Vis serrées, sol qui accroche, mains au milieu de chaque barre.</dd></div>
   </dl>
-  <p class="src">Sources&nbsp;: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1756253">Mermier 2000, facteurs du niveau en escalade</a>, <a href="https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/">Robinson 2024, force et proximité de l'échec</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018, protéines</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">consensus du CIO 2023 sur le manque d'énergie chez les sportifs</a>.</p>
+  <p class="src">Sources&nbsp;: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1756253">Mermier 2000, facteurs du niveau en escalade</a>, <a href="https://rke.abertay.ac.uk/en/publications/exploring-the-dose-response-relationship-between-estimated-resist/">Robinson 2024, force et proximité de l'échec</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018, protéines</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/37752011/">consensus du CIO 2023 sur le manque d'énergie chez les sportifs</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/26642915/">Behm 2016, étirements et force</a>.</p>
 </div></section>
 
 <style>
@@ -287,7 +287,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .avis button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#ffffff2b;font-size:15px}
 .ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
 .ctl button{min-height:58px;border:0;border-radius:16px;background:#0002}.ctl #tb,[data-k=e] .ctl #tz{background:var(--tc);color:var(--tb)}[data-k=e] .ctl #tb{background:#0002;color:inherit}[data-k=e] .ctl{grid-template-columns:1fr 1fr 1.5fr}
-.seg{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding-top:4px}.seg i{height:9px;border-radius:4px;background:linear-gradient(currentColor,currentColor) 0 0/var(--v,0%) 100% no-repeat #0002}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding-top:4px}.seg i{height:9px;border-radius:4px;background:linear-gradient(currentColor,currentColor) 0 0/var(--v,0%) 100% no-repeat #0002}
 @media(max-height:620px){#tp{min-height:0}#tc{font-size:72px}.vue .fig{max-height:200px}}
 @media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4}.ctl{align-self:end}}
 </style>
@@ -299,6 +299,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=072db44f" defer></script>
+<script src="app.js?v=2a0d8470" defer></script>
 </body>
 </html>
