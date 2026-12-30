@@ -103,12 +103,12 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 <header class="mur"><svg class="autres" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><path d="M560 70c34-22 80-14 88 18s-24 54-58 50-60-48-30-68z"/><path d="M742 176c20-14 48-6 50 14s-18 32-38 28-30-30-12-42z"/><path d="M470 250l58-34 34 56-60 26z"/><path d="M612 262c24-18 62-10 66 16s-20 44-48 38-42-38-18-54z"/><path d="M842 60l74-30 22 66-62 24z"/><path d="M1010 330c26-18 66-8 68 20s-26 42-54 36-40-38-14-56z"/><path d="M880 500c30-22 78-12 82 18s-28 50-62 44-48-44-20-62z"/><path d="M1090 520l64-22 14 58-58 14z"/><path d="M30 560c18-14 46-8 48 12s-16 32-36 28-28-28-12-40z"/></g></svg><div class="w">
   <div class="intro">
     <h1>Renfo maison escalade</h1>
-    <p>15&nbsp;minutes par soir pour gagner en force, calées autour de tes jours de grimpe.</p>
+    <p>15&nbsp;minutes par soir&nbsp;: du renfo, ou de la mobilité les jours d'escalade.</p>
     <div class="soir" id="soir"></div>
     <div class="agenda">
       <div class="onglets"><button id="o0" aria-pressed="true">Cette semaine</button><button id="o1" aria-pressed="false">Semaine suivante</button></div>
-      <fieldset class="choix" id="choix"><legend>Tes jours de grimpe</legend></fieldset>
-      <p>Les séances maison se replacent autour. Tout reste dans ce téléphone, rien n'est envoyé.</p>
+      <fieldset class="choix" id="choix"><legend>Tes jours d'escalade</legend></fieldset>
+      <p>Tous les autres soirs, c'est renfo. Tout reste dans ce téléphone, rien n'est envoyé.</p>
     </div>
   </div>
   <nav class="paroi" aria-label="La semaine, de lundi en bas à dimanche en haut">
@@ -168,26 +168,26 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 
 <style>
 .mobi{background:var(--ciel)}.mobi .tete p.j{color:inherit}.mobi .tete p.r{color:inherit}
-.post{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}
+.post{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px}
 .post .fig{--fl:light-dark(#0b2a35,#f6faf9);--ff:light-dark(#5c97a6,#5e97a6);--fo:var(--ciel);--fp:light-dark(#fff,#ffd23e);max-width:220px}
 .post h3{font-size:17px;margin-top:4px}.post p{font-size:15px;line-height:1.4}.post b{font-weight:500}
 @media(max-width:1000px){.post{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}.post>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:end}.post .fig{grid-row:1/3}.post h3{margin:0;align-self:end}.post p{align-self:start}}
 @media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
 <section class="mobi" id="mobilite"><div class="w">
-  <div class="tete"><div><p class="j" data-j="mobilite"></p><h2>Mobilité</h2><p class="r">15&nbsp;minutes pour ouvrir les hanches et les épaules, et soulager les jambes et le dos. Reste à un étirement que tu peux tenir en respirant.</p></div><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button></div>
+  <div class="tete"><div><p class="j" id="je"></p><h2>Mobilité</h2><p class="r">Les jours d'escalade, en rentrant&nbsp;: 15&nbsp;minutes d'étirements doux, à tenir en respirant. Fatiguée&nbsp;? Les 6&nbsp;premiers suffisent, ça fait 8&nbsp;minutes. Garde-les pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button></div>
   <div class="post" id="post"></div>
 </div></section>
 
 <style>
 .grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
-.grimpe .tete p.r{color:inherit}.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
+.grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
 </style>
 <section class="grimpe" id="grimpe"><div class="w">
-  <div class="tete"><div><h2>Les soirs de grimpe</h2><p class="r">Au retour, 8&nbsp;minutes de mobilité pendant que le corps est encore chaud&nbsp;: avant-bras, dos, hanches. Garde ces étirements pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><button class="go" data-go="retour">Lancer, 8&nbsp;min</button></div>
+  <h2>À la salle d'escalade</h2>
   <div class="trois">
-    <div><b>Avec tractions<span id="gt"></span></b><p>À la salle, juste après l'échauffement&nbsp;: 4&nbsp;séries de 3&nbsp;tractions dures, 2&nbsp;min&nbsp;30 de repos. Une fois par semaine, ou deux quand la séance traction de la maison n'a pas trouvé de place. Trop facile&nbsp;? Ajoute du poids. Trop dur&nbsp;? Prends un élastique.</p></div>
-    <div><b>Sans tractions<span id="gs"></span></b><p>Grimpe seulement. C'est le soir pour essayer dur.</p></div>
+    <div><b>Avec tractions<span id="gt"></span></b><p>Juste après l'échauffement&nbsp;: 4&nbsp;séries de 3&nbsp;tractions dures, 2&nbsp;min&nbsp;30 de repos. Trop facile&nbsp;? Ajoute du poids. Trop dur&nbsp;? Prends un élastique.</p></div>
+    <div><b>Sans tractions<span id="gs"></span></b><p>Escalade seulement. C'est le jour pour essayer dur.</p></div>
     <div><b>Et les doigts&nbsp;?</b><p>Ils se renforcent en grimpant. Les tendons suivent moins vite que les muscles&nbsp;: pas de poutre à ajouter pendant ces huit semaines.</p></div>
   </div>
 </div></section>
@@ -233,7 +233,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </style>
 <section class="sec" id="secher"><div class="w">
   <h2>Se dessiner sans maigrir</h2>
-  <p class="leg">À un poids déjà normal, perdre quelques kilos n'apporte presque rien en grimpe et fatigue. L'objectif&nbsp;: plus de force au même poids.</p>
+  <p class="leg">À un poids déjà normal, perdre quelques kilos n'apporte presque rien en escalade et fatigue. L'objectif&nbsp;: plus de force au même poids.</p>
   <figure class="barres"><figcaption>Ce qui explique l'écart de niveau entre 44&nbsp;grimpeurs et grimpeuses</figcaption>
     <div><p>Ce qui s'entraîne&nbsp;: force, puissance, endurance <b>59&nbsp;%</b></p><s style="--v:58.9%"></s></div>
     <div><p>Souplesse <b>2&nbsp;%</b></p><s style="--v:1.8%"></s></div>
@@ -242,7 +242,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <ul>
     <li><b>Mange à ta faim.</b> Trop peu manger pour ce que tu dépenses peut faire baisser la force et ralentir la récupération.</li>
     <li><b>1,6 à 2&nbsp;g de protéines par kilo et par jour,</b> en 3 ou 4&nbsp;prises.</li>
-    <li><b>Des féculents</b> avant et après la grimpe.</li>
+    <li><b>Des féculents</b> avant et après l'escalade.</li>
     <li><b>Juge à tes séries et à tes voies,</b> pas à la balance. Les épaules, les bras et les abdos se dessinent en devenant plus forts.</li>
     <li class="stop"><b>À prendre au sérieux&nbsp;:</b> règles irrégulières ou absentes, fatigue qui dure, petites blessures à répétition. Allège et vois un médecin du sport.</li>
   </ul>
@@ -261,7 +261,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <h2>Quand la semaine déborde</h2>
   <dl>
     <div><dt>Jambes lourdes</dt><dd>Coche «&nbsp;Jambes lourdes ce soir&nbsp;» en haut de la page&nbsp;: même séance, mais au sol, à genoux ou assise. Tout revient à la normale le lendemain.</dd></div>
-    <div><dt>Une grimpe déplacée ou en plus</dt><dd>Change les jours en haut de la page. Les séances pas encore faites se replacent dans les jours qui restent.</dd></div>
+    <div><dt>Une séance d'escalade déplacée ou en plus</dt><dd>Change les jours en haut de la page. Les séances pas encore faites se replacent dans les jours qui restent.</dd></div>
     <div><dt>Trop fatiguée</dt><dd>Saute la séance sans la rattraper. Le sommeil fait plus pour la force qu'un soir de plus.</dd></div>
     <div><dt>Deux soirs seulement</dt><dd>Garde la traction, puis les dips.</dd></div>
     <div><dt>Mal au doigt, au coude, à l'épaule</dt><dd>Arrête le mouvement. Si ça dure plus d'une semaine, consulte.</dd></div>
@@ -300,6 +300,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=2a0d8470" defer></script>
+<script src="app.js?v=66034fb2" defer></script>
 </body>
 </html>

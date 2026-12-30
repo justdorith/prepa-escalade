@@ -133,10 +133,10 @@ const MV={
 };
 /* t : secondes par série et sa récup ; plus long quand il faut faire les deux jambes. Un tour dure toujours 3 min */
 const SE=[
- {id:'pompes',n:'Pompes et ischios',r:"Rien ici ne fatigue les doigts, donc ça passe même la veille d'une grimpe. Des ischios forts tiennent mieux les crochets de talon.",x:['pompes','rdl','laterale'],t:[55,70,55]},
- {id:'gainage',n:'Gainage pour le dévers',r:"Des tenues courtes et à fond, pour garder les pieds au mur. Placé de préférence la veille d'une grimpe.",x:['hollow','lsit','longue'],t:[60,60,60]},
- {id:'dips',n:'Dips et épaules',r:"Les muscles qui poussent travaillent pendant que ceux qui tirent récupèrent. Placé de préférence le lendemain d'une grimpe.",x:['dips','ecartes','developpe'],t:[60,60,60]},
- {id:'traction',n:'Traction et jambes',r:'La séance la plus complète, donc placée loin de la grimpe. Les jambes servent à pousser sur un pied haut, les biceps aux blocages et aux prises inversées.',x:['rowing','squat','biceps'],t:[55,70,55]}
+ {id:'pompes',n:'Pompes et ischios',r:"Rien ici ne fatigue les doigts, donc ça passe même la veille de l'escalade. Des ischios forts tiennent mieux les crochets de talon.",x:['pompes','rdl','laterale'],t:[55,70,55]},
+ {id:'gainage',n:'Gainage pour le dévers',r:"Des tenues courtes et à fond, pour garder les pieds au mur. Placé de préférence la veille de l'escalade.",x:['hollow','lsit','longue'],t:[60,60,60]},
+ {id:'dips',n:'Dips et épaules',r:"Les muscles qui poussent travaillent pendant que ceux qui tirent récupèrent. Placé de préférence le lendemain de l'escalade.",x:['dips','ecartes','developpe'],t:[60,60,60]},
+ {id:'traction',n:'Traction et jambes',r:"La séance la plus complète, donc placée loin de l'escalade. Les jambes servent à pousser sur un pied haut, les biceps aux blocages et aux prises inversées.",x:['rowing','squat','biceps'],t:[55,70,55]}
 ];
 /* version au sol, en option, les soirs de jambes lourdes */
 MV.ecartes2={...MV.ecartes,c:"Assise en tailleur, dos droit, bras tendus à hauteur d'épaules. Ouvre jusqu'à toucher la poitrine, reviens en 3&nbsp;s.",v:MV.ecartes.v.map((w,i)=>({...w,f:i?'ecartes4':'ecartes2'}))};
@@ -145,37 +145,26 @@ const ALT={squat:'thrust',rdl:'pontl',ecartes:'ecartes2',developpe:'developpe2'}
 const lourd=()=>et.sol===jour(new Date()),xs=s=>s.x.map(x=>lourd()&&ALT[x]||x);
 const EC=[['genoux','Genoux hauts sur place'],['cercles','Grands cercles de bras'],['squat','Squats souples'],['chien','Planche, puis chien tête en bas']];
 const EC2=[['pedale','Pédalage doux, sur le dos'],['pont','Pont, monte le bassin'],['eventail','Bras en éventail, assise'],['chien','Planche, puis chien tête en bas']];
+/* mobilité : une entrée par minute à la fin de chaque ligne ; les six premiers font 8 minutes */
 const MO=[
- ['squatp','Squat profond','Talons au sol, les coudes écartent les genoux.',['']],
- ['fente','Fente basse',"Genou arrière au sol, fessier serré, bassin vers l'avant.",[', gauche',', droite']],
- ['essuie','Essuie-glaces',"Pieds écartés, laisse tomber les deux genoux d'un côté, puis de l'autre.",['']],
- ['grenouille','Grenouille','Genoux très écartés, avant-bras au sol, recule le bassin.',['','']],
- ['ischios',"Ischios à l'élastique",'Une jambe tendue vers le plafond, l\'autre au sol.',[', gauche',', droite']],
- ['ecart','Écart assis','Dos long, penche-toi depuis les hanches.',['','']],
+ ['avantbras','Avant-bras','À quatre pattes, doigts vers les genoux, recule doucement.',['']],
  ['enfant',"Posture de l'enfant",'Bras loin devant, aisselles vers le sol.',['']],
  ['ouverture','Ouverture du dos',"À quatre pattes, passe le bras dessous, puis ouvre-le vers le plafond.",[', gauche',', droite']],
- ['avantbras','Avant-bras','À quatre pattes, doigts vers les genoux, recule doucement.',['']],
+ ['fente','Fente basse',"Genou arrière au sol, fessier serré, bassin vers l'avant.",[', gauche',', droite']],
+ ['grenouille','Grenouille','Genoux très écartés, avant-bras au sol, recule le bassin.',['']],
+ ['essuie','Essuie-glaces',"Assise, pieds écartés, laisse tomber les deux genoux d'un côté, puis de l'autre.",['']],
+ ['squatp','Squat profond','Talons au sol, les coudes écartent les genoux.',['']],
+ ['ecart','Écart assis','Dos long, penche-toi depuis les hanches.',['','']],
+ ['ischios',"Ischios à l'élastique","Une jambe tendue vers le plafond, l'autre au sol.",[', gauche',', droite']],
+ ['dos','Genoux à la poitrine',"Sur le dos, ramène les deux genoux, le bas du dos s'étale au sol.",['']],
  ['mur','Jambes au mur','Relâche tout, respire par le ventre.',['']]
 ];
-const MO2=[
- ['mur','Jambes au mur','Relâche les jambes, respire par le ventre.',['','']],
- ['dos','Genoux à la poitrine',"Sur le dos, ramène les deux genoux, le bas du dos s'étale au sol.",['']],
- ['fente','Fente basse',"Genou arrière au sol, fessier serré, bassin vers l'avant.",[', gauche',', droite']],
- ['essuie','Essuie-glaces',"Assise, pieds écartés, laisse tomber les deux genoux d'un côté, puis de l'autre.",['']],
- ['grenouille','Grenouille','Genoux très écartés, avant-bras au sol, recule le bassin.',['','']],
- ['ischios',"Ischios et mollets, avec l'élastique","Sur le dos, une jambe vers le plafond, l'élastique sous l'avant du pied.",[', gauche',', droite']],
- ['ecart','Écart assis','Dos long, penche-toi depuis les hanches.',['']],
- ['enfant',"Posture de l'enfant",'Bras loin devant, aisselles vers le sol.',['']],
- ['ouverture','Ouverture du dos',"À quatre pattes, passe le bras dessous, puis ouvre-le vers le plafond.",[', gauche',', droite']],
- ['avantbras','Avant-bras','À quatre pattes, doigts vers les genoux, recule doucement.',['']]
-];
-/* au retour de la grimpe : 8 minutes prises dans la mobilité */
-const MOG=[['avantbras',['']],['enfant',['']],['ouverture',[', gauche',', droite']],['fente',[', gauche',', droite']],['grenouille',['']],['mur',['']]].map(([f,m])=>{const x=MO.find(y=>y[0]===f);return[f,x[1],x[2],m]});
 const FACILES=[1,1,1,2,1,1,1,2]; /* séries légères sur 4 ; semaines 4 et 8 allégées */
 
 /* ---------- mémoire de l'appareil (versions, semaine, jours faits) */
 const CLE='prepa-escalade',et={sol:'',w:{},s0:'2027-01-04',p:{},b:{},d:{},son:1};
 try{Object.assign(et,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch{}
+for(const k in et.d)if(et.d[k]==='retour')et.d[k]='mobilite'; /* ancien nom */
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(et))}catch{}};
 const jour=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),lu=d=>plus(d,-(d.getDay()+6)%7);
@@ -196,8 +185,8 @@ const refait=()=>document.querySelectorAll('[data-x]').forEach(a=>{const h=carte
 
 /* ---------- l'agenda : les séances maison se placent autour des jours de grimpe */
 const JR=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-const NOM={grimpe:'Grimpe',mobilite:'Mobilité',retour:'Mobilité',repos:'Repos',passe:'Passé',...Object.fromEntries(SE.map(s=>[s.id,s.n]))};
-const VAL={traction:6,dips:5,pompes:4.5,gainage:4,mobilite:2.5,souple:2.1,encore:2,repos:0};
+const NOM={grimpe:'Escalade',mobilite:'Mobilité',repos:'Repos',passe:'Passé',...Object.fromEntries(SE.map(s=>[s.id,s.n]))};
+const VAL={traction:16,dips:15,pompes:14.5,gainage:14,gainage2:2.4,traction2:2,pompes2:1.8,dips2:1.6,repos:0},base=x=>x.replace('2','');
 const auj=()=>(new Date().getDay()+6)%7,cle=n=>jour(plus(lu(new Date()),7*n)); /* n : 0 cette semaine, 1 la suivante */
 const grimpes=k=>{const a=Object.keys(et.w).filter(x=>x<=k).sort().pop();return a?et.w[a].g:[]};
 /* la semaine se déduit de trois choses : les jours de grimpe, les séances faites et la date du jour.
@@ -206,20 +195,23 @@ const agence=(n,g)=>{
   const L=lu(new Date()),a=n?-1:auj(),faits=JR.map((_,i)=>i<=a&&NOM[et.d[jour(plus(L,i))]]?et.d[jour(plus(L,i))]:'');
   const tous=[...grimpes(cle(n-1)).map(x=>x-7),...g,...(et.w[cle(n+1)]?.g??g).map(x=>x+7)];
   const p=JR.map((_,i)=>g.includes(i)?'grimpe':faits[i]||(i<a?'passe':'')),libres=p.flatMap((x,i)=>x?[]:[i]);
-  const sac=['traction','dips','pompes','gainage','mobilite'].filter(x=>!p.includes(x)&&!faits.includes(x));
-  if(g.length<2)sac.push('encore');
-  sac.push(g.length?'souple':'repos');while(sac.length<libres.length)sac.push('souple'); /* un soir en trop : mobilité, plutôt qu'une traction collée à la grimpe */
+  const sac=['traction','dips','pompes','gainage'].filter(x=>!p.includes(x)&&!faits.includes(x));
+  /* un soir sans escalade est un soir de renfo : après les quatre séances, on en refait une, le gainage d'abord.
+     Seule une semaine sans aucune escalade garde un soir de repos. */
+  const reste=libres.length-sac.length;
+  if(reste>0)sac.push(...['gainage2','traction2','pompes2','dips2'].slice(0,!g.length?2:libres.length>5?reste+1:4));
+  while(sac.length<libres.length)sac.push('repos');
   const pts=sac.map(x=>libres.map(i=>{ /* A : jours depuis la dernière grimpe, B : jours avant la prochaine */
     const A=Math.min(9,...tous.filter(c=>c<i).map(c=>i-c)),B=Math.min(9,...tous.filter(c=>c>i).map(c=>c-i)),tire=B===1?-7-(A===1?4:0):A===1?-4:2;
-    return VAL[x]+{traction:tire,encore:tire,dips:(A===1?2:0)-(B===1?1:0)+(B>2?.1:0),pompes:B===1?.5:0,gainage:(B===1?2:0)-(A===1?.5:0)+(A<3?.1:0),mobilite:A===1&&B===1?3:A===1?1.5:B===1?.5:0,souple:A===1?1.5:B===1?.5:0,repos:0}[x]}));
+    return VAL[x]+{traction:tire,dips:(A===1?2:0)-(B===1?1:0)+(B>2?.1:0),pompes:B===1?.5:0,gainage:(B===1?2:0)-(A===1?.5:0)+(A<3?.1:0),repos:0}[base(x)]}));
   let top=-1e9,sol=p;const cur=[];
   const essai=(j,pris,s)=>{
-    if(j===libres.length){const q=[...p];cur.forEach((x,i)=>q[libres[i]]=x);
+    if(j===libres.length){const q=[...p];cur.forEach((x,i)=>q[libres[i]]=base(x));
       q.forEach((x,i)=>{const y=q[(i+1)%7];if(x==='dips'&&y==='pompes'||x==='pompes'&&y==='dips')s-=3});
-      const t=q.flatMap((x,i)=>x==='traction'||x==='encore'?[i]:[]);if(t.length>1&&Math.min(t[1]-t[0],7-t[1]+t[0])<3)s-=5;
+      SE.forEach(({id})=>{const t=q.flatMap((x,i)=>x===id?[i]:[]);t.forEach((b,k)=>{if(!k)return;const d=Math.min(b-t[k-1],7-b+t[k-1]);if(d<3)s-=d<2?9:id==='traction'?5:2})}); /* la même séance : trois jours d'écart si possible */
       if(s>top){top=s;sol=q}return}
-    let vu=0;sac.forEach((x,i)=>{if(pris>>i&1||x==='souple'&&vu++)return;cur[j]=x;essai(j+1,pris|1<<i,s+pts[i][j])})};
-  essai(0,0,0);return sol.map(x=>x==='encore'?'traction':x==='souple'||x==='retour'?'mobilite':x)};
+    sac.forEach((x,i)=>{if(pris>>i&1)return;cur[j]=x;essai(j+1,pris|1<<i,s+pts[i][j])})};
+  essai(0,0,0);return sol};
 const sem=n=>{const g=grimpes(cle(n));return{g,p:agence(n,g)}};
 const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);return t.length?[w.g.find(i=>t.every(j=>{const d=Math.abs(i-j);return Math.min(d,7-d)>1}))??w.g[0]]:[w.g[0],w.g[w.g.length-1]]};
 
@@ -230,17 +222,20 @@ let vue=0;
 const mur=()=>{
   const a=vue?-1:auj(),w=sem(vue),tr=tractions(w),L=plus(lu(new Date()),7*vue);
   $('voie').innerHTML=JR.map((j,i)=>{const x=w.p[i],fait=et.d[jour(plus(L,i))],c={grimpe:' vol',mobilite:' mob',repos:' rep',passe:' rep'}[x]||'';
-    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe')}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'?(tr.includes(i)?'Grimpe et tractions':'Grimpe')+'<br>puis mobilité':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
+    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe')}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x==='grimpe'?'mobilite':x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'?(tr.includes(i)?'Escalade et tractions':'Escalade')+'<br>puis mobilité':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
   for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-6,122],[-5,98]]:[[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',courbe([...bas,...P.slice(0,a+1)]))}
   /* ce soir, toujours d'après la semaine en cours */
   const c=vue?sem(0):w,x=c.p[auj()],quand=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}Au retour, 8&nbsp;minutes de mobilité.</p><button class="go" data-go="retour">Lancer, 8&nbsp;min</button>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
+  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité.</p><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
   /* jours cochés, ordre et jours des séances */
   JR.forEach((_,i)=>$('g'+i).checked=w.g.includes(i));
   [0,1].forEach(n=>$('o'+n).setAttribute('aria-pressed',vue===n));
-  const js=id=>w.p.flatMap((y,i)=>y===id?[i]:[]),dit=l=>l.map((i,k)=>k?JR[i].toLowerCase():JR[i]).join(' et ');
+  const js=id=>w.p.flatMap((y,i)=>y===id?[i]:[]),dit=l=>l.map((i,k)=>(k?k<l.length-1?', ':' et ':'')+(k?JR[i].toLowerCase():JR[i])).join('');
   [...SE].sort((p,q)=>(js(p.id)[0]??9)-(js(q.id)[0]??9)).forEach(s=>$('seances').append($(s.id)));
-  document.querySelectorAll('[data-j]').forEach(p=>p.textContent=dit(js(p.dataset.j))||(vue?'Pas la semaine suivante':'Pas cette semaine'));
+  /* pas de place cette semaine : on donne la date suivante */
+  const apres=vue?[]:sem(1).p,lundi=plus(lu(new Date()),7);
+  document.querySelectorAll('[data-j]').forEach(p=>{const i=apres.indexOf(p.dataset.j);p.textContent=dit(js(p.dataset.j))||(i<0?vue?'Pas la semaine suivante':'Pas cette semaine':`Prochaine fois\u00a0: ${JR[i].toLowerCase()} ${jm(plus(lundi,i))}`)});
+  $('je').textContent=dit(w.g)||"Coche tes jours d'escalade en haut de la page";
   const T=w.g.filter(i=>tr.includes(i)),S=w.g.filter(i=>!tr.includes(i)),noms=l=>l.length?'\u00a0: '+l.map(i=>JR[i].toLowerCase()).join(', '):'';
   $('gt').textContent=noms(T);$('gs').textContent=noms(S);
   anime($('voie'));
@@ -254,7 +249,7 @@ $('choix').addEventListener('change',e=>{
 
 /* ---------- séances */
 const cartes=()=>{$('seances').innerHTML=SE.map(s=>`<section class="seance" id="${s.id}"><div class="w"><div class="tete"><div><p class="j" data-j="${s.id}"></p><h2>${s.n}</h2><p class="r">${s.r}</p></div><button class="go" data-go="${s.id}">Lancer, 15&nbsp;min</button></div><div class="mvts">${xs(s).map(x=>`<article data-x="${x}"></article>`).join('')}</div></div></section>`).join('');
-$('post').innerHTML=(lourd()?MO2:MO).map(([f,n,c,m])=>`<div>${figure(f)}<h3>${n}</h3><p><b>${m.length<2?'1&nbsp;min':m[0]?'1&nbsp;min par côté':'2&nbsp;min'}.</b> ${c}</p></div>`).join('');refait()};
+$('post').innerHTML=MO.map(([f,n,c,m])=>`<div>${figure(f)}<h3>${n}</h3><p><b>${m.length<2?'1&nbsp;min':m[0]?'1&nbsp;min par côté':'2&nbsp;min'}.</b> ${c}</p></div>`).join('');refait()};
 cartes();
 $('seances').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.closest('[data-x]'),d=b.dataset.d;regle(a.dataset.x,+d);const c=a.querySelector(`[data-d="${d}"]`);(c.disabled?a.querySelector(`[data-d="${-d}"]`):c).focus()});
 
@@ -267,7 +262,7 @@ $('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- minuteur : une liste d'étapes {k,d,l,n,q,p,f} */
 const etapes=id=>{
-  if(id==='mobilite'||id==='retour')return(id==='retour'?MOG:lourd()?MO2:MO).flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
+  if(id==='mobilite')return MO.flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
   const s=SE.find(s=>s.id===id),fac=FACILES[semaine()-1],E=(lourd()?EC2:EC).map(([f,n])=>({k:'w',d:30,l:'Échauffement',n,f}));
   for(let r=1;r<5;r++)xs(s).forEach((x,j)=>{
     const dur=r>fac,c=cible(x,dur,dur?niv(x):Math.max(1,niv(x)-1)),base={n:c.w.n,ch:c.w.ch,c,fac:!dur,f:c.w.f||x,x,r};
@@ -335,7 +330,7 @@ const tic=()=>{
 setInterval(tic,200);
 const joue=on=>{if(on){ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();M.der=performance.now();veille(1).then(ok=>{if(!ok&&M&&M.i===0&&M.E[0].k==='w')$('tp').textContent="Si l'écran s'éteint, allonge le verrouillage automatique du téléphone."})}else{veille(0);chut()}M.run=on;chiffre()};
 const ouvre=(id,d)=>{const E=etapes(id);M={id,E,i:0,t:0,run:0,dit:{},...d};$('tv').dataset.f='';$('tg').innerHTML='<i></i>'.repeat(total(E)/60);$('ts').textContent=SONS[et.son];if(!$('t').open)$('t').showModal();montre()};
-const ferme=()=>{chut();if(M)M.run=0;veille(0);M=null;if($('t').open)$('t').close()};
+const ferme=()=>{chut();if(M?.id==='mobilite'&&M.i>7){et.d[jour(new Date())]=M.id;garde();mur()}if(M)M.run=0;veille(0);M=null;if($('t').open)$('t').close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ouvre(b.dataset.go);joue(true);sonne(M.E[0],0)}});
 $('ti').addEventListener('click',ev=>{
   const a=+ev.target.dataset.a;if(!a)return;const x=M.E[M.i-1].x,ok=peut(x,a);regle(x,a);
