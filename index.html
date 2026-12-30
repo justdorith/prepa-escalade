@@ -57,7 +57,8 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .troupe a{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;color:inherit;text-decoration:none;text-align:center;font-size:15px;font-weight:500;line-height:1.2}
 .troupe .fig{width:100%;align-self:end;max-width:calc(var(--w)*1.75px)}.troupe b{font-weight:500;padding:6px 2px 2px;text-wrap:balance}
 .troupe a:hover b{text-decoration:underline;text-underline-offset:3px}
-.soir .go{min-height:58px;padding:0 28px;font-size:19px}.soir .note{margin:0 0 12px;font-size:16px;max-width:40ch}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
+.soir .go{min-height:58px;padding:0 28px;font-size:19px}.info{background:#ffffff21;border-radius:14px;padding:14px 16px 16px;margin-bottom:20px;max-width:470px}.info p{font-size:17px;line-height:1.4}.info button{min-height:46px;margin:12px 8px 0 0;padding:0 16px;border:0;border-radius:12px;background:var(--craie);color:var(--nuit);font-size:15px}.info button+button{background:#ffffff26;color:inherit}
+.onglets[hidden]{display:none}.soir .note{margin:0 0 12px;font-size:16px;max-width:40ch}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
 .lourd{position:relative;margin-top:8px;cursor:pointer}.lourd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .lourd span{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.lourd span::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff80}
 .lourd input:checked+span::before{background:var(--soleil);box-shadow:none}.lourd input:checked+span::after{content:"";position:absolute;left:9px;top:14px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
@@ -248,7 +249,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="phases">
     <p><b>S1 à S3</b>Même exercice, une répétition de plus chaque semaine.</p>
     <p><b>S4</b>Semaine légère. Bonne semaine pour essayer une voie dure.</p>
-    <p><b>S5 à S7</b>Passe chaque exercice sur «&nbsp;Plus dur&nbsp;» et repars à 3&nbsp;séries de&nbsp;5.</p>
+    <p><b>S5 à S7</b>Tout passe un cran plus dur, et tu repars à 3&nbsp;séries de&nbsp;5.</p>
     <p><b>S8</b>Semaine légère, puis refais les <a href="#progres">tests de la semaine&nbsp;1</a>.</p>
   </div>
 </div></section>
@@ -353,7 +354,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 [data-k=fin] .ctl{grid-template-columns:1fr}[data-k=fin] :is(#ta,#tz,#tc,#tl,.seg){display:none}[data-k=fin] #te{font-size:42px}[data-k=fin] #tq{margin-top:8px}[data-k=fin] #tp{min-height:0;padding-bottom:14px}.arr .ici b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:1px 9px}#t[data-k=fin] .ctl #tb{background:var(--soleil);color:var(--nuit)}
 .arr{position:relative}.arr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arr path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .arr>span{position:absolute;display:grid;justify-items:center;width:58px;margin:-25px 0 0 -29px;font-size:15px}.arr .prise-c{transform:scale(.72);transform-origin:50% 60%}.arr .av .prise-c{opacity:.45}
-#t .arr .fig{--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fo:var(--mur)}.arr .grimpeuse{left:-60px;top:-16px;width:104px}
+#t[data-k=fin] .fig{--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fo:#10546b}.arr .grimpeuse{left:-60px;top:-16px;width:104px}
 @media(max-height:620px){#tl{font-size:19px}#tc{font-size:66px}#tc small{font-size:24px}#te{font-size:23px}#te small{display:inline;margin-right:.35em}#tq{font-size:16px;margin-top:2px}#tp{font-size:15px;min-height:0;margin-top:2px}.avis{font-size:14px}.avis:not(:empty){min-height:0;margin-top:4px}.avis button{min-height:40px}.avis span{flex:none}.ctl button{min-height:50px}.vue{padding-bottom:4px}}
 @media(orientation:landscape) and (max-height:385px){#tl{display:none}#tc{font-size:46px}#tc small{font-size:20px}#te{font-size:20px}}
 @media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4;overflow:hidden}.ctl{align-self:end}.ctl button{min-height:46px}}
@@ -366,6 +367,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=30dcdf20" defer></script>
+<script src="app.js?v=23aa3578" defer></script>
 </body>
 </html>
