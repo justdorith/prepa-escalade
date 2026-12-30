@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i);
 
 /* ---------- silhouettes : hanche p, angle du tronc t, de la tête h, mains a, chevilles l, pieds f ; coudes et genoux calculés */
 const barre=x=>`M${x},122V91Q${x},81 ${x+10},81H${x+29}Q${x+39},81 ${x+39},91V122`;
-const SOL='<path class="sol" d="M16,125.5H184"/>';
+const SOL='<path class="sol" d="M-300,125.5H500"/>'; /* le sol traverse tout le cadre */
 const BARD=x=>`${SOL}<path class="eq2" d="${barre(x+6)}" transform="translate(0,-4)"/>`, BARF=x=>`<path class="eq" d="${barre(x)}"/>`;
 const SOFA='<path class="sofa" d="M24,124V104Q24,99 29,99H57Q62,99 62,104V124Z"/>',CH=x=>`<path class="chaise" d="M${x},100H${x+32}M${x+4},100V123M${x+28},100V123"/>`;
 const F={
@@ -43,7 +43,7 @@ const F={
  enfant:{m:'h',ms:5000,k:[{p:[82,106],t:-13,h:-8,a1:[141,121],K1:[95,120],l1:[70,121],f1:180},{p:[78,107],t:-13,h:-8,a1:[138,121],K1:[95,120],l1:[70,121],f1:180}]},
  ouverture:{m:'p',ms:5200,st:1,k:[{p:[80,97],t:13.6,h:-14,a1:[92,113],a2:[110,121],K1:[80,121],l1:[57,121],f1:180},{p:[80,97],t:13.6,h:32,a1:[113,59],a2:[110,121],K1:[80,121],l1:[57,121],f1:180}]},
  avantbras:{m:'h',ms:5000,st:1,o:'<path class="el" d="M112,122.5H102"/>',k:[{p:[82,97],t:13.6,h:-6,a1:[112,121],K1:[80,121],l1:[57,121],f1:180},{p:[73,100],t:13.6,h:-6,a1:[112,121],K1:[80,121],l1:[57,121],f1:180}]},
- mur:{m:'h',sl:1,e:-1,b:SOL+'<path class="sol" d="M153,20V125"/>',k:[{p:[141,117],t:180,h:178,a1:[139,121],l1:[145,69],f1:160},{p:[141,117],t:180,h:178,a1:[139,121],l1:[145,69],f1:150}]},
+ mur:{m:'h',sl:1,e:-1,b:SOL+'<path class="sol" d="M153,56V125"/>',k:[{p:[141,117],t:180,h:178,a1:[139,121],l1:[145,69],f1:160},{p:[141,117],t:180,h:178,a1:[139,121],l1:[145,69],f1:150}]},
  grimpe:{m:'h',ms:4200,v:'f',e:1,e2:-1,sol:'',k:[{p:[97,92],t:82,h:80,a1:[118,33],a2:[74,49],l1:[124,111],l2:[84,138],f1:20,f2:200},{p:[99,93],t:85,h:84,a1:[118,33],a2:[74,49],l1:[124,111],l2:[84,138],f1:20,f2:200}]}
 };
 /* une silhouette par version : on repart d'une base et on change ce qui change vraiment */
@@ -83,7 +83,10 @@ const mix=(a,b,t)=>{const o={};for(const c in a){const u=a[c],v=b[c]??u;o[c]=Arr
 const ik=(a,b,l,m,s)=>{const X=b[0]-a[0],Y=b[1]-a[1],D=Math.hypot(X,Y)||.01,u=X/D,w=Y/D,d=Math.max(Math.abs(l-m)+.1,Math.min(D,l+m-.05)),x=(l*l-m*m+d*d)/(2*d),h=Math.sqrt(Math.max(0,l*l-x*x));return[[a[0]+u*x-s*w*h,a[1]+w*x+s*u*h],[a[0]+u*d,a[1]+w*d]]};
 const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const halt=(q,a,k=1)=>`<g transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) rotate(${a}) scale(${k},1)"><path class="eq" style="stroke-width:3" d="M-8,0H8"/><path class="eq" style="stroke-width:5.5" d="M-7.5,-4V4M7.5,-4V4"/></g>`;
-const figure=(id,c='')=>`<svg class="fig ${F[id].v==='f'?'face ':''}${c}" data-f="${id}" viewBox="14 4 172 126" aria-hidden="true">${F[id].b??F[id].sol??SOL}<polyline class="far l"/><polyline class="far a"/><path class="torse"/><polyline class="q"/><circle r="7.4"/><polyline class="h l"/><polyline class="n l"/><polyline class="h a"/><polyline class="n a"/><g class="dyn"></g>${F[id].o||''}${(F[id].ar||[]).map(fleche).join('')}</svg>`;
+/* place réelle de chaque mouvement (gauche, haut, droite) : le dessin remplit son cadre au lieu de flotter dedans */
+const CADRE={genoux:[82,24,130],pedale:[63,59,143],cercles:[57,7,145],eventail:[57,47,145],squat:[72,24,128],pont:[38,91,125],chien:[54,71,151],pompes:[46,76,162],pontl:[38,73,139],laterale:[56,71,163],hollow:[42,93,164],lsit:[76,31,154],longue:[44,87,155],dips:[65,31,143],ecartes:[57,19,145],ecartes2:[57,59,145],developpe:[72,6,143],developpe2:[60,30,131],rowing:[39,75,154],squat2:[73,24,135],bulgare:[24,28,137],pistol:[74,24,136],rdl2:[80,24,148],rdl:[33,24,148],thrust:[24,57,144],biceps:[86,24,130],squatp:[67,51,135],dos:[54,86,138],fente:[39,49,127],essuie:[51,59,151],grenouille:[43,11,157],ischios:[47,62,148],ecart:[45,61,157],enfant:[57,100,146],ouverture:[44,54,129],avantbras:[44,77,130],mur:[92,60,151],pompes1:[46,34,148],pompes3:[24,76,162],rdlb:[33,24,173],lat1:[56,70,163],lat3:[55,71,172],hollow1:[57,88,146],hollow3:[28,81,167],lsit1:[76,31,126],lsit3:[76,31,155],longue1:[46,75,145],longue2:[44,81,149],longue3:[43,81,149],dips1:[78,31,143],dips3:[65,31,143],ecartes3:[57,19,145],ecartes4:[57,59,145],dev1:[72,6,143],row1:[39,75,135],row3:[39,75,168],pistolb:[57,24,167],thrust1:[38,73,135],thrust3:[24,53,144],pontl2:[38,73,139],row4:[39,75,168],pontl3:[38,63,139],pompes4:[24,74,162]};
+const cadre=id=>{if(id==='grimpe')return[62,20,80,130];const[a,b,c]=CADRE[id];return[a-6,b-6,c-a+12,138-b]};
+const figure=(id,c='',v=cadre(id))=>`<svg class="fig ${F[id].v==='f'?'face ':''}${c}" style="--w:${v[2]};--h:${v[3]}" data-f="${id}" viewBox="${v.join(' ')}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${F[id].b??F[id].sol??SOL}<polyline class="far l"/><polyline class="far a"/><path class="torse"/><polyline class="q"/><circle r="7.4"/><polyline class="h l"/><polyline class="n l"/><polyline class="h a"/><polyline class="n a"/><g class="dyn"></g>${F[id].o||''}${(F[id].ar||[]).map(fleche).join('')}</svg>`;
 const dessine=(svg,t)=>{
   const f=F[svg.dataset.f],n=f.k.length-1,i=Math.min(n-1,Math.floor(t*n)),P=mix(f.k[i],f.k[i+1],t*n-i),face=f.v==='f';
   const H=P.p,S=pol(H,P.t,P.tl??30),C=pol(S,P.h,P.hl??12),side=(o,w,s)=>face?pol(o,P.t-90*s,w):o;
@@ -181,7 +184,7 @@ const series=()=>4-FACILES[semaine()-1];
 const peut=(x,a)=>{const w=niv(x)+a,b=(et.b[cl(x)]||0)+a*cible(x).u.pas;return w>0&&w<=MV[x].v.length||Math.abs(b)<=2*cible(x).u.pas};
 const regle=(x,a)=>{const k=cl(x),w=niv(x)+a;if(!peut(x,a))return;if(w>0&&w<=MV[x].v.length){et.p[k]=w;et.b[k]=0}else et.b[k]=(et.b[k]||0)+a*cible(x).u.pas;garde();refait()};
 const min=t=>t[0].toLowerCase()+t.slice(1);
-const carte=x=>{const c=cible(x),l=4-series(),v=Math.max(1,niv(x)-1),z=cible(x,0,v);return`<figure>${figure(c.w.f||x)}</figure><h3>${c.w.n}</h3><p class="ch">${c.w.ch}</p><p class="but"><b>${series()}&nbsp;séries de&nbsp;${c.n}</b> ${c.u.m}</p><p class="lg">D'abord ${l}&nbsp;série${l>1?'s':''} légère${l>1?'s':''}&nbsp;: ${v===niv(x)?z.t+', sans forcer':(z.w.n===c.w.n?'':min(z.w.n)+', ')+min(z.w.ch)+', '+z.t}.</p><p class="c">${MV[x].c}</p><div class="pm"><button data-d="-1" ${peut(x,-1)?'':'disabled'}>Plus facile</button><button data-d="1" ${peut(x,1)?'':'disabled'}>Plus dur</button></div>`};
+const carte=x=>{const c=cible(x),l=4-series(),v=Math.max(1,niv(x)-1),z=cible(x,0,v);return`<figure>${figure(c.w.f||x)}</figure><h3>${c.w.n}</h3><p class="ch">${c.w.ch}</p><p class="ser" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i>l?'':'f'}"></i>`).join('')}</p><p class="but"><b>${series()}&nbsp;séries de&nbsp;${c.n}</b> ${c.u.m}</p><p class="lg">D'abord ${l}&nbsp;série${l>1?'s':''} légère${l>1?'s':''}&nbsp;: ${v===niv(x)?z.t+', sans forcer':(z.w.n===c.w.n?'':min(z.w.n)+', ')+min(z.w.ch)+', '+z.t}.</p><p class="c">${MV[x].c}</p><div class="pm"><button data-d="-1" ${peut(x,-1)?'':'disabled'}>Plus facile</button><button data-d="1" ${peut(x,1)?'':'disabled'}>Plus dur</button></div>`};
 const refait=()=>document.querySelectorAll('[data-x]').forEach(a=>{const h=carte(a.dataset.x);if(a.h!==h){a.h=h;a.innerHTML=h;anime(a)}});
 
 /* ---------- l'agenda : les séances maison se placent autour des jours de grimpe */
@@ -220,14 +223,19 @@ const tractions=w=>{const t=w.p.flatMap((x,i)=>x==='traction'?[i]:[]);return t.l
 const PL=[[8,84],[21,77],[35,64],[49,57],[63,41],[77,32],[91,14]],PP=[[15,91],[33,78],[17,64.5],[35,51.5],[18,38],[34,25],[16,11.5]];
 const courbe=a=>a.length<2?'':a.reduce((s,p,i)=>{if(!i)return`M${p}`;const o=a[i-2]||a[i-1],q=a[i-1],z=a[i+1]||p,k=.17;return`${s}C${q[0]+(p[0]-o[0])*k},${q[1]+(p[1]-o[1])*k} ${p[0]-(z[0]-q[0])*k},${p[1]-(z[1]-q[1])*k} ${p}`},'');
 let vue=0;
+/* « Soulevé de terre roumain, une jambe » devient « Soulevé de terre » sous un petit dessin */
+const court=n=>n.replace(/ \(.*| roumain|, une jambe| aux barres| sous les barres| haltères| marteau avec rotation| à l'élastique| bras longs/g,'');
+const troupe=x=>{
+  const s=SE.find(s=>s.id===x),l=s?xs(s).map(k=>{const w=MV[k].v[niv(k)-1];return[w.f||k,court(w.n),x]}):x==='grimpe'?[['grimpe','À la salle','grimpe'],['ouverture','Dos','mobilite'],['grenouille','Hanches','mobilite']]:x==='mobilite'?MO.slice(2,5).map(m=>[m[0],m[1],x]):[];
+  return l.length?`<div class="troupe" style="grid-template-columns:${l.map(([f])=>`minmax(0,${cadre(f)[2]}fr)`).join(' ')}">${l.map(([f,n,id])=>`<a href="#${id}">${figure(f)}<b>${n}</b></a>`).join('')}</div>`:''};
 const mur=()=>{
   const a=vue?-1:auj(),w=sem(vue),tr=tractions(w),L=plus(lu(new Date()),7*vue);
   $('voie').innerHTML=JR.map((j,i)=>{const x=w.p[i],fait=et.d[jour(plus(L,i))],c={grimpe:' vol',mobilite:' mob',repos:' rep',passe:' rep'}[x]||'';
-    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe')}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x==='grimpe'?'mobilite':x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'?(tr.includes(i)?'Escalade et tractions':'Escalade')+'<br>puis mobilité':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
-  for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-6,122],[-5,98]]:[[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',courbe([...bas,...P.slice(0,a+1)]))}
+    return`<li class="${i===a?'now ':''}${fait?'fait':''}" style="--x:${PL[i][0]}%;--y:${PL[i][1]}%;--mx:${PP[i][0]}%;--my:${PP[i][1]}%">${i===a?`<div class="grimpeuse">${figure('grimpe','',[14,4,172,126])}</div>`:''}<a${x==='repos'||x==='passe'?'':` href="#${x==='grimpe'?'mobilite':x}"`}${i===a?' aria-current="date"':''}><span class="prise-c"><i class="prise${c}"></i></span><span><b>${j}</b>${x==='grimpe'?(tr.includes(i)?'Escalade et tractions':'Escalade')+'<br>puis mobilité':NOM[x]}${fait?', fait':''}</span></a></li>`}).join('');
+  for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-4,150],[-3.5,98]]:[[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',courbe([...bas,...P.slice(0,a+1)]))}
   /* ce soir, toujours d'après la semaine en cours */
   const c=vue?sem(0):w,x=c.p[auj()],quand=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
+  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>${troupe(x)}`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
   const m=manque(),ici=x==='grimpe'?m.includes('tractions')&&'note ton maximum de tractions':x!=='repos'&&m.some(k=>k!=='tractions')&&(semaine()>4?'refais tes tests':'fais tes tests de départ');
   if(ici)$('soir').insertAdjacentHTML('beforeend',`<a class="rap" href="#progres">Semaine ${semaine()}&nbsp;: ${ici}</a>`);
   /* jours cochés, ordre et jours des séances */
@@ -243,7 +251,7 @@ const mur=()=>{
   document.querySelectorAll('.je').forEach(e=>e.textContent=dit(w.g)||"Coche tes jours d'escalade en haut de la page");
   const T=w.g.filter(i=>tr.includes(i)),S=w.g.filter(i=>!tr.includes(i)),noms=l=>l.length?'\u00a0: '+l.map(i=>JR[i].toLowerCase()).join(', '):'';
   $('gt').textContent=noms(T);$('gs').textContent=noms(S);
-  anime($('voie'));plis();
+  anime($('voie'));anime($('soir'));plis();
 };
 $('choix').insertAdjacentHTML('beforeend',JR.map((j,i)=>`<label><input type="checkbox" id="g${i}" value="${i}" aria-label="${j}"><span aria-hidden="true">${j.slice(0,3)}</span></label>`).join(''));
 $('soir').addEventListener('change',e=>{if(e.target.id!=='jl')return;et.sol=e.target.checked?jour(new Date()):'';garde();cartes();mur();anime(document);$('jl').focus()});
@@ -354,7 +362,8 @@ const montre=()=>{
 };
 const chiffre=()=>{
   const e=M.E[M.i],r=Math.ceil(e.d-M.t);
-  if(!M.fin){if(e.k==='e'&&!e.c.h){$('tc').innerHTML=`${e.c.n}<small>${e.c.u.b}</small>`;$('tp').textContent=`Fini avant ? Touche « J'ai fini » et repose-toi. Sinon, récup dans ${r} s.`}else{$('tc').innerHTML=`${r}<small>s</small>`;const z=M.E[M.i+1];if((e.k==='w'||e.k==='m')&&z&&r<=10&&z.n!==e.n)$('tp').innerHTML=`Ensuite&nbsp;: ${z.n}`}}
+  if(!M.fin){if(e.k==='e'&&!e.c.h){$('tc').innerHTML=`${e.c.n}<small>${e.c.u.b}</small>`;$('tp').textContent=`Récup dans ${r}\u00a0s`}else{$('tc').innerHTML=`${r}<small>s</small>`;const z=M.E[M.i+1];if((e.k==='w'||e.k==='m')&&z&&r<=10&&z.n!==e.n)$('tp').innerHTML=`Ensuite&nbsp;: ${z.n}`}}
+  $('t').style.setProperty('--p',M.fin?0:Math.min(1,Math.max(0,M.t)/e.d).toFixed(3));
   const fait=M.E.slice(0,M.i).reduce((a,x)=>a+x.d,0)+M.t;
   [...$('tg').children].forEach((x,i)=>x.style.setProperty('--v',Math.max(0,Math.min(1,fait/60-i))*100+'%'));
   $('tb').textContent=M.fin?'Terminer':M.run?'Pause':M.t||M.i?'Reprendre':'Démarrer';
@@ -364,8 +373,14 @@ const sonne=(e,dans=380)=>{
   else if(e.k==='r'){bip(523,.12);bip(523,.2,.17);vibre([70,60,70]);parle(e.suite?`Récup. Ensuite : ${presente(M.E[M.i+1])}`:e.l,dans)}
   else{bip(740,.25);vibre(90);const pareil=e.k==='m'&&M.E[M.i-1]?.n===e.n;
     parle(pareil?'Deuxième minute, un peu plus loin.':`${M.i?e.k==='c'?'Retour au calme. ':'':e.k==='w'?"C'est parti. Échauffement : ":"C'est parti. "}${e.n}. ${e.q||''}`,dans)}};
+/* fin : les sept soirs de la semaine en voie, la corde jusqu'à ce soir, et la suite */
+const arrivee=()=>{
+  const a=auj(),w=sem(0),L=lu(new Date()),pt=i=>[23+i*11.4,90-i*12.6],f=JR.map((_,i)=>!!et.d[jour(plus(L,i))]),n=f.filter(Boolean).length,p=a<6?w.p[a+1]:sem(1).p[0],l=JR.map((_,i)=>pt(i));
+  $('t').dataset.k='fin';$('tn').textContent='';$('tl').textContent='';$('tc').textContent='';$('ti').innerHTML='';
+  $('te').textContent='Séance faite';$('tq').textContent=`${n} soir${n>1?'s':''} fait${n>1?'s':''} cette semaine`;$('tp').textContent=`Demain : ${p==='grimpe'?'escalade, puis mobilité':min(NOM[p])}`;
+  $('tv').dataset.f='';$('tv').innerHTML=`<div class="arr"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="topo" d="${courbe([[-12,97],[5,95],...l])}"/><path class="corde" d="${courbe([[-12,97],[5,95],...l.slice(0,a+1)])}"/></svg>${l.map(([x,y],i)=>`<span class="${f[i]?'fait':''}${i===a?' ici':''}${i>a?' av':''}" style="left:${x}%;top:${y}%">${i===a?`<span class="grimpeuse">${figure('grimpe','',[14,4,172,126])}</span>`:''}<span class="prise-c"><i class="prise${w.p[i]==='grimpe'?' vol':!f[i]&&i<a?' rep':''}"></i></span><b>${JR[i][0]}</b></span>`).join('')}</div>`;anime($('tv'))};
 const va=(i,son=1)=>{
-  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id.replace('8','');garde();bilan();montre();$('tl').textContent='Séance faite';$('tc').innerHTML=`${total(M.E)/60}<small>min</small>`;$('te').textContent='À demain';$('tq').textContent='';$('tz').textContent='Passer';[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
+  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id.replace('8','');garde();bilan();montre();arrivee();[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
   M.fin=0;M.i=Math.max(0,i);M.t=0;if(son)sonne(M.E[M.i]);montre();
 };
 const tic=()=>{

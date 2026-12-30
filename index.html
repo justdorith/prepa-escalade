@@ -32,7 +32,7 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 /* sur téléphone, chaque partie se replie en une ligne ; celle du soir est ouverte */
 .plih{display:none}
 @media(max-width:600px){
-.plih{display:block}.plih button{width:100%;min-height:66px;padding:10px 18px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:none;text-align:start;font-size:20px;line-height:1.2}
+.plih{display:block}.plih button{width:100%;min-height:66px;padding:10px max(16px,4vw);display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:none;text-align:start;font-size:20px;line-height:1.2}
 .plih small{display:block;font-size:15px;font-weight:500;margin-bottom:1px;opacity:.8}.plih small:empty{display:none}
 .plih button::after{content:"";flex:none;width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
 .plih [aria-expanded=true]::after{transform:translateY(3px) rotate(225deg)}
@@ -47,11 +47,17 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 <style>
 .mur{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px,linear-gradient(101deg,var(--mur) 0 66%,var(--mur2) 66.1%);color:var(--craie)}
 .mur{position:relative;overflow:clip;padding-top:env(safe-area-inset-top)}.mur>.w{position:relative}.autres{position:absolute;inset:0;width:100%;height:100%;fill:light-dark(#1b6780,#114b5e);opacity:.75}.mur>.w{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px;padding-block:clamp(26px,3.4vw,46px) clamp(26px,3vw,40px);align-items:center}
-.intro p{margin-top:12px;font-size:17px;max-width:38ch}
-.soir{margin-top:24px;display:grid;gap:4px;justify-items:start}
-.soir .quoi{font-size:25px;line-height:1.15;font-weight:700;margin:0 0 12px}
-.soir .quand{margin:0;font-size:16px}
-.soir .note{margin:0 0 8px;font-size:16px}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
+.intro h1{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.2;font-weight:700}
+.intro h1 .prise{flex:none;width:28px;height:24px;box-shadow:inset -4px -4px 0 #cf3a1b}.intro h1 .prise::after{width:5px;height:5px}
+.soir{margin-top:26px;display:grid;justify-items:start}
+.soir .quand{font-size:17px}
+.soir .quoi{font-size:clamp(36px,4.6vw,54px);line-height:1;font-weight:800;letter-spacing:-.01em;text-wrap:balance;margin:4px 0 14px}
+/* les trois mouvements du soir, à la même échelle, sur le même sol */
+.troupe{display:grid;column-gap:6px;justify-content:start;width:100%;max-width:470px;overflow:hidden;margin-bottom:18px}
+.troupe a{display:grid;grid-row:span 2;grid-template-rows:subgrid;justify-items:center;color:inherit;text-decoration:none;text-align:center;font-size:15px;font-weight:500;line-height:1.2}
+.troupe .fig{width:100%;align-self:end;max-width:calc(var(--w)*1.75px)}.troupe b{font-weight:500;padding:6px 2px 2px;text-wrap:balance}
+.troupe a:hover b{text-decoration:underline;text-underline-offset:3px}
+.soir .go{min-height:58px;padding:0 28px;font-size:19px}.soir .note{margin:0 0 12px;font-size:16px;max-width:40ch}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
 .lourd{position:relative;margin-top:8px;cursor:pointer}.lourd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .lourd span{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.lourd span::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff80}
 .lourd input:checked+span::before{background:var(--soleil);box-shadow:none}.lourd input:checked+span::after{content:"";position:absolute;left:9px;top:14px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
@@ -92,7 +98,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .now a{align-content:end;top:auto;bottom:-28px}
 .now .prise-c{order:2}
 .now b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:3px 9px;justify-self:center;margin:0 auto 3px;width:max-content}
-.grimpeuse{position:absolute;z-index:1;left:-115px;top:-23px;width:150px;pointer-events:none}
+.grimpeuse{position:absolute;z-index:1;left:-115px;top:-23px;width:150px;pointer-events:none}.grimpeuse .fig{width:100%}
 @media(max-width:860px){.mur>.w{grid-template-columns:minmax(0,1fr)}.paroi{height:430px}}
 @media(max-width:600px){
 .large,.autres{display:none}.petit{display:block}.paroi{height:480px;margin-top:4px}
@@ -102,7 +108,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .grimpeuse{left:-87px;top:-15px;width:104px}.voie li:nth-child(even) .grimpeuse{top:-41px} /* un jour sur deux, plus haut : sinon elle cache le nom du jour d'en dessous */
 }
 /* silhouettes */
-.fig{display:block;width:100%;overflow:visible;--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fp:var(--soleil);--fo:var(--mur)}
+.fig{display:block;width:calc(var(--w)*var(--z,1.4)*1px);max-width:100%;height:auto;aspect-ratio:var(--w)/var(--h);overflow:visible;--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fp:var(--soleil);--fo:var(--mur)}
 .fig polyline,.fig path,.fig line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fig .l{stroke-width:8.6}.fig .a{stroke-width:6.6}
 .fig .n{stroke:var(--fl)}.fig .far{stroke:var(--ff)}.fig.face .far{stroke:var(--fl)}
@@ -114,13 +120,12 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </style>
 <header class="mur"><svg class="autres" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g><path d="M560 70c34-22 80-14 88 18s-24 54-58 50-60-48-30-68z"/><path d="M742 176c20-14 48-6 50 14s-18 32-38 28-30-30-12-42z"/><path d="M470 250l58-34 34 56-60 26z"/><path d="M612 262c24-18 62-10 66 16s-20 44-48 38-42-38-18-54z"/><path d="M842 60l74-30 22 66-62 24z"/><path d="M1010 330c26-18 66-8 68 20s-26 42-54 36-40-38-14-56z"/><path d="M880 500c30-22 78-12 82 18s-28 50-62 44-48-44-20-62z"/><path d="M1090 520l64-22 14 58-58 14z"/><path d="M30 560c18-14 46-8 48 12s-16 32-36 28-28-28-12-40z"/></g></svg><div class="w">
   <div class="intro">
-    <h1>Renfo maison escalade</h1>
-    <p>15&nbsp;minutes par soir&nbsp;: du renfo, ou de la mobilité les jours d'escalade.</p>
+    <h1><i class="prise" aria-hidden="true"></i>Renfo maison escalade</h1>
     <div class="soir" id="soir"></div>
     <div class="agenda">
       <div class="onglets"><button id="o0" aria-pressed="true">Cette semaine</button><button id="o1" aria-pressed="false">Semaine suivante</button></div>
       <fieldset class="choix" id="choix"><legend>Tes jours d'escalade</legend></fieldset>
-      <p>Tous les autres soirs, c'est renfo. Tout reste dans ce téléphone, rien n'est envoyé.</p>
+      <p>Ces jours-là, mobilité. Les autres soirs, renfo. Tout reste dans ce téléphone, rien n'est envoyé.</p>
     </div>
   </div>
   <nav class="paroi" aria-label="La semaine, de lundi en bas à dimanche en haut">
@@ -176,17 +181,18 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .tete p.r{margin-top:8px;max-width:58ch;color:var(--doux)}
 .seance .go,.mobi .go{background:light-dark(#10546b,#1f6a82);color:var(--craie)}
 .mvts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
-.mvts figure{background:radial-gradient(circle,var(--mur2) 2.4px,transparent 3px) 0 0/32px 32px var(--mur);border-radius:16px;padding:10px 6px 8px;margin-bottom:14px}
-.mvts .fig{max-width:300px;margin:auto}
-@media(min-width:601px){.mvts article{display:flex;flex-direction:column}.mvts .pm{margin-top:auto}}
+.mvts figure{--z:1.75;display:grid;place-items:end center;min-height:132px;overflow:hidden;background:radial-gradient(circle,var(--mur2) 2.4px,transparent 3px) 0 0/32px 32px var(--mur);border-radius:16px;padding:14px 8px 6px;margin-bottom:14px}
+@media(min-width:601px){.mvts{row-gap:0}.mvts article{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0}}
+@media(min-width:601px) and (max-width:1000px){.mvts figure{--z:1.3}}
+.ser{display:flex;gap:4px;margin-top:12px}.ser i{width:30px;height:9px;border-radius:5px;background:var(--prise)}.ser i.f{background:light-dark(#ffc6b8,#74392a)}
 .mvts .ch{line-height:1.35}
-.mvts .but{margin-top:10px;font-weight:500}.mvts .but b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap}@media(min-width:601px) and (max-width:1000px){.mvts .but b{font-size:20px}}
+.mvts .but{margin-top:7px;font-weight:500}.mvts .but b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap}@media(min-width:601px) and (max-width:1000px){.mvts .but b{font-size:20px}}
 .mvts .lg{font-size:15px;color:var(--doux);margin-top:4px}
 .mvts p.c{margin:10px 0 14px}
-.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pm button{min-height:46px;border:0;border-radius:12px;background:light-dark(#e2eef1,#133f4d);font-size:15px;font-weight:500}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:12px;overflow:hidden;align-self:end}
+.pm button{min-height:46px;border:0;background:light-dark(#e2eef1,#133f4d);font-size:15px;font-weight:500}.pm button:focus-visible{outline-offset:-4px;border-radius:12px}
 .pm button:disabled{opacity:.4;cursor:default}
-@media(max-width:600px){.mvts{grid-template-columns:minmax(0,1fr);gap:32px}.mvts .fig{max-width:236px}.tete .go{width:100%;justify-content:center}}
+@media(max-width:600px){.mvts{grid-template-columns:minmax(0,1fr);gap:36px}.tete .go{width:100%;justify-content:center}}
 </style>
 <main>
 <div id="seances"></div>
@@ -196,9 +202,10 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-width:600px){.tete .duo{width:100%}}
 .mobi{background:var(--ciel)}.mobi .tete p.j{color:inherit}.mobi .tete p.r{color:inherit}
 .post{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px}
-.post .fig{--fl:light-dark(#0b2a35,#f6faf9);--ff:light-dark(#5c97a6,#5e97a6);--fo:var(--ciel);--fp:light-dark(#fff,#ffd23e);max-width:220px}
+.post .fig{--fl:light-dark(#0b2a35,#f6faf9);--ff:light-dark(#5c97a6,#5e97a6);--fo:var(--ciel);--fp:light-dark(#fff,#ffd23e);--z:1.25;margin:0 auto}
+.post>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-items:end;overflow:hidden}.post h3,.post p{align-self:start}
 .post h3{font-size:17px;margin-top:4px}.post p{font-size:15px;line-height:1.4}.post b{font-weight:500}
-@media(max-width:1000px){.post{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}.post>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:end}.post .fig{grid-row:1/3}.post h3{margin:0;align-self:end}.post p{align-self:start}}
+@media(max-width:1000px){.post{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}.post>div{grid-row:auto;grid-template:auto auto/144px minmax(0,1fr);column-gap:16px}.post .fig{grid-row:1/3;--z:1.12}.post h3{margin:0;align-self:end}.post p{align-self:start}}
 @media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
 <section class="mobi pli" id="mobilite"><h2 class="plih"><button type="button" aria-expanded="false"><span><small class="je"></small>Mobilité</span></button></h2><div class="w">
@@ -328,18 +335,26 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .tt header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}
 .tt header span{font-size:15px;line-height:1.25}
 .tt header button{min-width:76px;min-height:44px;border:0;border-radius:12px;background:#0002;font-size:15px}
-.vue{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:center;min-height:0;overflow:hidden}.vue .fig{width:100%;height:100%;max-height:330px}
+.vue{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);min-height:0;padding-bottom:10px}.vue .fig{width:100%;height:100%;max-width:none;aspect-ratio:auto}
+#t::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;opacity:.42;mix-blend-mode:overlay;clip-path:polygon(0 0,calc(var(--p,0)*124%) 0,calc(var(--p,0)*124% - 24%) 100%,0 100%);transition:clip-path .25s linear}
+#t[data-k=r]::after{background:#000;opacity:.36}#t[data-k=fin]::after{display:none}
 .vue .mir{transform:scaleX(-1)}
 #tl{font-size:23px;font-weight:700;line-height:1.1}
-#tc{font-size:clamp(92px,27vw,168px);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}#tc small{font-size:.27em;font-weight:700;margin-left:.2em}
-#te{font-size:27px;line-height:1.1}#te small{display:block;font-size:17px;font-weight:500;margin-top:4px}#tq{font-size:19px;font-weight:500;margin-top:4px}#tp{font-size:17px;min-height:3em;margin-top:2px}
+#tc{font-size:clamp(104px,31vw,190px);font-weight:800;line-height:.92;font-variant-numeric:tabular-nums;letter-spacing:-.02em}#tc small{font-size:clamp(25px,6.8vw,40px);font-weight:700;margin-left:.3em;letter-spacing:0}
+#te{font-size:29px;line-height:1.08}#te small{display:block;font-size:17px;font-weight:500;margin-top:4px}#tq{font-size:19px;font-weight:500;margin-top:4px}#tp{font-size:17px;min-height:3em;margin-top:2px}
 .avis{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;font-size:15px}.avis:not(:empty){min-height:52px;margin-top:8px}.avis span{flex:0 0 100%}#tp:has(+.avis:not(:empty)){min-height:0}
 .avis button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#ffffff2b;font-size:15px}
 .ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
-.ctl button{min-height:58px;border:0;border-radius:16px;background:#0002}.ctl #tb,[data-k=e] .ctl #tz{background:var(--tc);color:var(--tb)}[data-k=e] .ctl #tb{background:#0002;color:inherit}[data-k=e] .ctl{grid-template-columns:1fr 1fr 1.5fr}
+.ctl button{min-height:58px;border:0;border-radius:16px;background:#0002}.ctl #tb,[data-k=e] .ctl #tz{background:var(--tc);color:var(--tb)}[data-k=e] .ctl #tb{background:#0002;color:inherit}[data-k=e] .ctl{grid-template-columns:1fr 1.2fr 1.4fr}.ctl button{padding:0 4px;font-size:clamp(15px,4.4vw,17px)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding-top:4px}.seg i{height:9px;border-radius:4px;background:linear-gradient(currentColor,currentColor) 0 0/var(--v,0%) 100% no-repeat #0002}
-@media(max-height:620px){#tp{min-height:0}#tc{font-size:72px}.vue .fig{max-height:200px}}
-@media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4}.ctl{align-self:end}}
+#t[data-k=fin]{--tb:#10546b;--tc:#f6faf9;background:radial-gradient(circle,#0b4458 2.6px,transparent 3.2px) 0 0/36px 36px,#10546b}
+[data-k=fin] .ctl{grid-template-columns:1fr}[data-k=fin] :is(#ta,#tz,#tc,#tl,.seg){display:none}[data-k=fin] #te{font-size:42px}[data-k=fin] #tq{margin-top:8px}[data-k=fin] #tp{min-height:0;padding-bottom:14px}.arr .ici b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:1px 9px}#t[data-k=fin] .ctl #tb{background:var(--soleil);color:var(--nuit)}
+.arr{position:relative}.arr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.arr path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.arr>span{position:absolute;display:grid;justify-items:center;width:58px;margin:-25px 0 0 -29px;font-size:15px}.arr .prise-c{transform:scale(.72);transform-origin:50% 60%}.arr .av .prise-c{opacity:.45}
+#t .arr .fig{--fl:var(--craie);--ff:#7fb1be;--fb:var(--prise);--fo:var(--mur)}.arr .grimpeuse{left:-60px;top:-16px;width:104px}
+@media(max-height:620px){#tl{font-size:19px}#tc{font-size:66px}#tc small{font-size:24px}#te{font-size:23px}#te small{display:inline;margin-right:.35em}#tq{font-size:16px;margin-top:2px}#tp{font-size:15px;min-height:0;margin-top:2px}.avis{font-size:14px}.avis:not(:empty){min-height:0;margin-top:4px}.avis button{min-height:40px}.avis span{flex:none}.ctl button{min-height:50px}.vue{padding-bottom:4px}}
+@media(orientation:landscape) and (max-height:385px){#tl{display:none}#tc{font-size:46px}#tc small{font-size:20px}#te{font-size:20px}}
+@media(orientation:landscape) and (max-height:520px){.tt{max-width:none;grid-template:auto 1fr auto auto/1fr 1fr;column-gap:20px}.tt header,.seg{grid-column:1/-1}.vue{grid-row:2/4;overflow:hidden}.ctl{align-self:end}.ctl button{min-height:46px}}
 </style>
 <dialog id="t" aria-labelledby="te"><div class="tt">
   <header><button id="tx">Fermer</button><span id="tn"></span><button id="ts" aria-label="Changer le son">Voix</button></header>
@@ -349,6 +364,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=cd206fa7" defer></script>
+<script src="app.js?v=32fb0e56" defer></script>
 </body>
 </html>
