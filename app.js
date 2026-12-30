@@ -74,7 +74,8 @@ Object.assign(F,{
 F.row4={...F.row3,tn:3000};F.pontl3={...F.pontl2,dh:1};
 /* flèches : aller et retour du mouvement [x1,y1,x2,y2,courbure] */
 const FL={v1:[[157,92,157,114]],hanche:[[86,94,86,74]],rdl:[[114,28,146,60,-8]],tire:[[44,113,44,92]],bras:[[138,38,138,14]],dips:[[138,44,138,64]],large:[[118,30,142,30],[82,30,58,30]]};
-Object.entries({pompes:'v1',pompes3:'v1',rdl:'rdl',rdl2:'rdl',rdlb:'rdl',rowing:'tire',row1:'tire',row3:'tire',row4:'tire',developpe:'bras',dev1:'bras',dips:'dips',dips1:'dips',dips3:'dips',ecartes:'large',ecartes3:'large',thrust1:'hanche',pontl:'hanche',pontl2:'hanche',pontl3:'hanche'}).forEach(([x,f])=>F[x].ar=FL[f]);
+F.pompes4={...F.pompes3,sac:1};
+Object.entries({pompes:'v1',pompes3:'v1',pompes4:'v1',rdl:'rdl',rdl2:'rdl',rdlb:'rdl',rowing:'tire',row1:'tire',row3:'tire',row4:'tire',developpe:'bras',dev1:'bras',dips:'dips',dips1:'dips',dips3:'dips',ecartes:'large',ecartes3:'large',thrust1:'hanche',pontl:'hanche',pontl2:'hanche',pontl3:'hanche'}).forEach(([x,f])=>F[x].ar=FL[f]);
 Object.entries({pompes1:[[130,36,146,55,-3]],squat2:[[130,42,130,72]],bulgare:[[132,48,132,70]],pistolb:[[62,74,62,106]],thrust:[[96,78,96,58]],thrust3:[[96,74,96,54]],pontl3:[[88,84,88,64]],developpe2:[[126,64,126,38]],ecartes2:[[118,70,142,70],[82,70,58,70]],ecartes4:[[118,70,142,70],[82,70,58,70]]}).forEach(([x,a])=>F[x].ar=a);
 const fleche=([a,b,c,d,k=0])=>{const L=Math.hypot(c-a,d-b),x=(a+c)/2-k*(d-b)/L,y=(b+d)/2+k*(c-a)/L,t=(X,Y)=>[-2.55,2.55].map(w=>{const A=Math.atan2(Y-y,X-x)+w;return`M${X},${Y}L${(X+6.5*Math.cos(A)).toFixed(1)},${(Y+6.5*Math.sin(A)).toFixed(1)}`}).join('');return`<path class="fle" d="M${a},${b}Q${x.toFixed(1)},${y.toFixed(1)} ${c},${d}${t(a,b)}${t(c,d)}"/>`};
 const pol=(o,a,r)=>[o[0]+r*Math.cos(a*Math.PI/180),o[1]-r*Math.sin(a*Math.PI/180)];
@@ -116,7 +117,7 @@ const anime=r=>r.querySelectorAll('.fig:not([data-ok])').forEach(s=>{s.dataset.o
 /* ---------- programme : chaque exercice a 2 à 4 versions, de la plus facile à la plus dure ; la page n'en montre qu'une.
    d : version de départ, à ajuster avec « Plus facile » et « Plus dur ». u : unité (rep, lg = série longue, jam = par jambe, len = lentes, ten, lsi, cot = tenues) */
 const MV={
- pompes:{d:2,c:'Corps en planche, coudes à 45°. Poitrine près du sol, puis repousse fort.',v:[{n:'Pompes',ch:'Mains sur les barres',f:'pompes1'},{n:'Pompes',ch:'Au sol',f:'pompes'},{n:'Pompes',ch:'Pieds sur le canapé',f:'pompes3'}]},
+ pompes:{d:2,c:'Corps en planche, coudes à 45°. Poitrine près du sol, puis repousse fort.',v:[{n:'Pompes',ch:'Mains sur les barres',f:'pompes1'},{n:'Pompes',ch:'Au sol',f:'pompes'},{n:'Pompes',ch:'Pieds sur le canapé',f:'pompes3'},{n:'Pompes',ch:'Pieds sur le canapé, sac à dos de 8&nbsp;kg bien serré',f:'pompes4'}]},
  rdl:{d:2,c:"Dos plat, genou à peine plié. Recule les fesses et descends la charge le long de la jambe, jusqu'à sentir tirer derrière la cuisse.",v:[{n:'Soulevé de terre roumain',ch:'Deux jambes, deux haltères de 10&nbsp;kg',u:'lg',f:'rdl2'},{n:'Soulevé de terre roumain, une jambe',ch:"Un haltère de 10&nbsp;kg, l'autre main sur la barre",u:'jam',f:'rdlb'},{n:'Soulevé de terre roumain, une jambe',ch:'Deux haltères de 10&nbsp;kg',u:'jam',f:'rdl'}]},
  pontl:{d:2,c:'Sur le dos, talons loin des fesses, jambes presque tendues. Monte le bassin en tirant dans les talons, pause 1&nbsp;s.',v:[{n:'Pont talons loin',ch:'Deux jambes',u:'lg',f:'pontl'},{n:'Pont talons loin',ch:'Une jambe',u:'jam',f:'pontl2'},{n:'Pont talons loin',ch:'Une jambe, un haltère de 10&nbsp;kg posé sur le bassin',u:'jam',f:'pontl3'}]},
  laterale:{d:2,u:'cot',c:"Coude sous l'épaule, bassin haut, corps aligné.",v:[{n:'Planche latérale',ch:"Pieds l'un sur l'autre",f:'lat1'},{n:'Planche latérale',ch:'Jambe du dessus levée',f:'laterale'},{n:'Planche latérale',ch:'Pied du dessus sur une chaise',f:'lat3'}]},
@@ -162,7 +163,7 @@ const MO=[
 const FACILES=[1,1,1,2,1,1,1,2]; /* séries légères sur 4 ; semaines 4 et 8 allégées */
 
 /* ---------- mémoire de l'appareil (versions, semaine, jours faits) */
-const CLE='prepa-escalade',et={sol:'',w:{},s0:'2027-01-04',p:{},b:{},d:{},son:1};
+const CLE='prepa-escalade',et={sol:'',w:{},s0:'2027-01-04',p:{},b:{},d:{},t:{},son:1};
 try{Object.assign(et,JSON.parse(localStorage.getItem(CLE)||'{}'))}catch{}
 for(const k in et.d)if(et.d[k]==='retour')et.d[k]='mobilite'; /* ancien nom */
 const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify(et))}catch{}};
@@ -227,18 +228,22 @@ const mur=()=>{
   /* ce soir, toujours d'après la semaine en cours */
   const c=vue?sem(0):w,x=c.p[auj()],quand=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
+  const m=manque(),ici=x==='grimpe'?m.includes('tractions')&&'note ton maximum de tractions':x!=='repos'&&m.some(k=>k!=='tractions')&&(semaine()>4?'refais tes tests':'fais tes tests de départ');
+  if(ici)$('soir').insertAdjacentHTML('beforeend',`<a class="rap" href="#progres">Semaine ${semaine()}&nbsp;: ${ici}</a>`);
   /* jours cochés, ordre et jours des séances */
   JR.forEach((_,i)=>$('g'+i).checked=w.g.includes(i));
   [0,1].forEach(n=>$('o'+n).setAttribute('aria-pressed',vue===n));
   const js=id=>w.p.flatMap((y,i)=>y===id?[i]:[]),dit=l=>l.map((i,k)=>(k?k<l.length-1?', ':' et ':'')+(k?JR[i].toLowerCase():JR[i])).join('');
-  [...SE].sort((p,q)=>(js(p.id)[0]??9)-(js(q.id)[0]??9)).forEach(s=>$('seances').append($(s.id)));
+  const rang=id=>{const l=js(id);return l.find(i=>i>=a)??(l.length?l[0]+7:99)};
+  [...SE].sort((p,q)=>rang(p.id)-rang(q.id)).forEach(s=>$('seances').append($(s.id)));
+  const avant=x==='grimpe',mb=$('mobilite');if(avant!==!!(mb.compareDocumentPosition($('seances'))&4))avant?$('seances').before(mb):$('seances').after(mb);
   /* pas de place cette semaine : on donne la date suivante */
   const apres=vue?[]:sem(1).p,lundi=plus(lu(new Date()),7);
   document.querySelectorAll('[data-j]').forEach(p=>{const i=apres.indexOf(p.dataset.j);p.textContent=dit(js(p.dataset.j))||(i<0?vue?'Pas la semaine suivante':'Pas cette semaine':`Prochaine fois\u00a0: ${JR[i].toLowerCase()} ${jm(plus(lundi,i))}`)});
-  $('je').textContent=dit(w.g)||"Coche tes jours d'escalade en haut de la page";
+  document.querySelectorAll('.je').forEach(e=>e.textContent=dit(w.g)||"Coche tes jours d'escalade en haut de la page");
   const T=w.g.filter(i=>tr.includes(i)),S=w.g.filter(i=>!tr.includes(i)),noms=l=>l.length?'\u00a0: '+l.map(i=>JR[i].toLowerCase()).join(', '):'';
   $('gt').textContent=noms(T);$('gs').textContent=noms(S);
-  anime($('voie'));
+  anime($('voie'));plis();
 };
 $('choix').insertAdjacentHTML('beforeend',JR.map((j,i)=>`<label><input type="checkbox" id="g${i}" value="${i}" aria-label="${j}"><span aria-hidden="true">${j.slice(0,3)}</span></label>`).join(''));
 $('soir').addEventListener('change',e=>{if(e.target.id!=='jl')return;et.sol=e.target.checked?jour(new Date()):'';garde();cartes();mur();anime(document);$('jl').focus()});
@@ -247,8 +252,19 @@ $('choix').addEventListener('change',e=>{
   garde();mur()});
 [0,1].forEach(n=>$('o'+n).onclick=()=>{vue=n;mur()});
 
+/* ---------- sur téléphone : la partie du soir s'ouvre toute seule, un appui ouvre ou replie les autres */
+const ouverts=new Set();let duSoir='';
+const plis=()=>{
+  const x=sem(0).p[auj()],id=x==='grimpe'?'mobilite':x;
+  if(id!==duSoir){ouverts.delete(duSoir);ouverts.add(duSoir=id)}
+  document.querySelectorAll('.pli').forEach(s=>{const o=ouverts.has(s.id);s.classList.toggle('plie',!o);s.querySelector('.plih button').setAttribute('aria-expanded',o)})};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.plih button'),a=e.target.closest('a[href^="#"]');
+  if(b){const id=b.closest('section').id;if(!ouverts.delete(id))ouverts.add(id);plis()}
+  else if(a){ouverts.add(a.hash.slice(1));plis()}});
+
 /* ---------- séances */
-const cartes=()=>{$('seances').innerHTML=SE.map(s=>`<section class="seance" id="${s.id}"><div class="w"><div class="tete"><div><p class="j" data-j="${s.id}"></p><h2>${s.n}</h2><p class="r">${s.r}</p></div><button class="go" data-go="${s.id}">Lancer, 15&nbsp;min</button></div><div class="mvts">${xs(s).map(x=>`<article data-x="${x}"></article>`).join('')}</div></div></section>`).join('');
+const cartes=()=>{$('seances').innerHTML=SE.map(s=>`<section class="seance pli" id="${s.id}"><h2 class="plih"><button type="button" aria-expanded="false"><span><small data-j="${s.id}"></small>${s.n}</span></button></h2><div class="w"><div class="tete"><div><p class="j" data-j="${s.id}"></p><h2>${s.n}</h2><p class="r">${s.r}</p></div><button class="go" data-go="${s.id}">Lancer, 15&nbsp;min</button></div><div class="mvts">${xs(s).map(x=>`<article data-x="${x}"></article>`).join('')}</div></div></section>`).join('');
 $('post').innerHTML=MO.map(([f,n,c,m])=>`<div>${figure(f)}<h3>${n}</h3><p><b>${m.length<2?'1&nbsp;min':m[0]?'2&nbsp;min, 1&nbsp;par côté':'2&nbsp;min'}.</b> ${c}</p></div>`).join('');refait()};
 cartes();
 $('seances').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.closest('[data-x]'),d=b.dataset.d;regle(a.dataset.x,+d);const c=a.querySelector(`[data-d="${d}"]`);(c.disabled?a.querySelector(`[data-d="${-d}"]`):c).focus()});
@@ -256,9 +272,41 @@ $('seances').addEventListener('click',e=>{const b=e.target.closest('[data-d]');i
 /* ---------- huit semaines */
 const jm=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(' ','\u00a0');
 const semaines=()=>{const w=semaine(),d=date(et.s0);
-  $('dates').textContent=`Huit semaines, du ${jm(d)} au ${jm(plus(d,55))}`;
+  $('ws').textContent=`Semaine ${w} sur 8`;$('dates').textContent=`Huit semaines, du ${jm(d)} au ${jm(plus(d,55))}`;
   $('sem').innerHTML=FACILES.map((f,i)=>`<button data-w="${i+1}" aria-pressed="${w===i+1}" aria-label="Semaine ${i+1}, ${4-f} séries de ${U.rep.s[i]}">${[0,1,2].map(k=>`<i class="${k<4-f?'':'f'}"></i>`).join('')}S${i+1}<small>${4-f} séries<br>de ${U.rep.s[i]}</small></button>`).join('')};
-$('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;et.s0=jour(plus(lu(new Date()),-7*(b.dataset.w-1)));garde();semaines();refait()});
+$('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;et.s0=jour(plus(lu(new Date()),-7*(b.dataset.w-1)));garde();semaines();refait();bilan();mur()});
+
+/* ---------- progrès : mêmes tests en semaine 1 et en semaine 8, gardés dans l'appareil.
+   En début de programme, le résultat choisit aussi la version de départ (seuils estimés). */
+const TESTS=[
+ ['pompes','Pompes au sol',"Le plus possible d'affilée",n=>n<6?1:n<12?2:n<20?3:4],
+ ['hollow','Gainage creux','Jambes tendues, le plus longtemps possible',n=>n<12?1:n<36?2:3,1],
+ ['lsit','L-sit aux barres','Genoux pliés, le plus longtemps possible',n=>n<20?1:n<40?2:3,1],
+ ['tractions','Tractions',"À la salle après l'échauffement, le plus possible d'affilée"]
+];
+const note=(k,s)=>et.t[s]?.[k],colonne=()=>semaine()>4?8:1;
+const manque=()=>{const w=semaine();return w===1||w===8?TESTS.map(t=>t[0]).filter(k=>note(k,w)==null):[]};
+const bilan=()=>{
+  $('tests').innerHTML=TESTS.map(([k,n,q,reg,h])=>{const[a,b]=[note(k,1),note(k,8)],d=b-a;
+    return`<tr><th scope="row">${n}<small>${q}${h?', en secondes':''}</small>${reg&&a!=null&&et.r?.[k]&&semaine()<5?`<small class="reg">Départ réglé&nbsp;: ${min(MV[k].v[et.r[k]-1].ch)}</small>`:''}${h?`<button type="button" data-c="${k}">Chrono</button>`:''}</th>${[1,8].map(s=>`<td><input type="number" inputmode="numeric" min="0" max="999" data-t="${k}" data-s="${s}" value="${note(k,s)??''}" aria-label="${n}, semaine ${s}${h?', en secondes':''}"></td>`).join('')}<td class="g">${a==null||b==null?'':(d>0?'+':'')+d}</td></tr>`}).join('');
+  const f=Object.keys(et.d).length,m=manque().length;
+  $('ps').textContent=m?`Semaine ${semaine()} : ${m} test${m>1?'s':''} à faire`:f?`${f} soir${f>1?'s':''} fait${f>1?'s':''}`:'';
+  $('faits').textContent=f?`Soirs faits depuis le début\u00a0: ${f}.`:'Chaque soir terminé avec le minuteur sera compté ici.'};
+const inscris=(k,s,v)=>{
+  const n=v===''||!(+v>=0)?null:Math.min(999,Math.round(+v)),t=TESTS.find(t=>t[0]===k);(et.t[s]??={})[k]=n;
+  if(s===1&&n!=null&&t[3]&&semaine()<3){et.p[k]=t[3](n);et.b[k]=0;(et.r??={})[k]=et.p[k];refait()}
+  garde();bilan();mur()};
+$('tests').addEventListener('change',e=>{const i=e.target;if(i.dataset.t)inscris(i.dataset.t,+i.dataset.s,i.value)});
+/* chrono : trois bips, puis le temps monte jusqu'à l'appui suivant */
+let chr=null;
+$('tests').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
+  if(chr){const c=chr;clearInterval(c.i);chr=null;veille(0);const t=Math.floor((performance.now()-c.t0)/1e3);b.classList.remove('on');b.textContent='Chrono';
+    if(t>0&&c.k===b.dataset.c){bip(523,.12);bip(523,.2,.17);inscris(c.k,colonne(),t)}return}
+  ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.();veille(1);
+  let vu=-1;const c=chr={k:b.dataset.c,t0:performance.now()+5000};b.classList.add('on');
+  const pas=()=>{const t=Math.floor((performance.now()-c.t0)/1e3);if(t===vu)return;vu=t;
+    if(t<0){b.textContent=`En place\u00a0: ${-t}`;if(t>-4)bip(880,.13)}else{b.textContent=`Stop, ${t}\u00a0s`;if(!t){bip(1175,.42);parle('Tiens',300)}else if(t%10===0)parle(`${t} secondes`)}};
+  pas();c.i=setInterval(pas,100)});
 
 /* ---------- minuteur : une liste d'étapes {k,d,l,n,q,p,f} */
 const etapes=id=>{
@@ -317,7 +365,7 @@ const sonne=(e,dans=380)=>{
   else{bip(740,.25);vibre(90);const pareil=e.k==='m'&&M.E[M.i-1]?.n===e.n;
     parle(pareil?'Deuxième minute, un peu plus loin.':`${M.i?e.k==='c'?'Retour au calme. ':'':e.k==='w'?"C'est parti. Échauffement : ":"C'est parti. "}${e.n}. ${e.q||''}`,dans)}};
 const va=(i,son=1)=>{
-  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id.replace('8','');garde();montre();$('tl').textContent='Séance faite';$('tc').innerHTML=`${total(M.E)/60}<small>min</small>`;$('te').textContent='À demain';$('tq').textContent='';$('tz').textContent='Passer';[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
+  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id.replace('8','');garde();bilan();montre();$('tl').textContent='Séance faite';$('tc').innerHTML=`${total(M.E)/60}<small>min</small>`;$('te').textContent='À demain';$('tq').textContent='';$('tz').textContent='Passer';[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
   M.fin=0;M.i=Math.max(0,i);M.t=0;if(son)sonne(M.E[M.i]);montre();
 };
 const tic=()=>{
@@ -345,7 +393,10 @@ $('t').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('tz').click();el
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&M?.run){verrou=null;veille(1);tic()}});
 
 /* ---------- départ */
-const demarre=()=>{$('o1').textContent=`Semaine du ${jm(plus(lu(new Date()),7))}`;mur();semaines();refait();anime(document);
+const demarre=()=>{$('o1').textContent=`Semaine du ${jm(plus(lu(new Date()),7))}`;mur();semaines();bilan();refait();anime(document);
   if(!fixe){let der=0;const boucle=ts=>{if(ts-der>32){der=ts;const o=$('t').open;vus.forEach(s=>{if(!o||$('t').contains(s))dessine(s,phase(F[s.dataset.f],ts))})}requestAnimationFrame(boucle)};requestAnimationFrame(boucle)}};
 demarre();
+/* ---------- l'appli : copie hors connexion, et résultats que le téléphone n'efface pas */
+if('serviceWorker'in navigator&&/^https|localhost/.test(location.protocol+location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
 }

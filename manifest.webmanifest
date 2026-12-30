@@ -1,0 +1,38 @@
+{
+ "name": "Renfo maison escalade",
+ "short_name": "Renfo",
+ "description": "15 minutes par soir : renfo, ou mobilité les jours d'escalade.",
+ "lang": "fr",
+ "id": "/prepa-escalade/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#10546b",
+ "theme_color": "#10546b",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

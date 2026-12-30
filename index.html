@@ -2,13 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#10546b">
-<link rel="icon" href="icone.png">
-<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Renfo">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <title>Renfo maison escalade</title>
 <style>
 @font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(polices/rubik.woff2) format('woff2')}
@@ -27,6 +29,16 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .go{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--soleil);color:var(--nuit)}
 .go::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:currentColor}
 :focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:10px}
+/* sur téléphone, chaque partie se replie en une ligne ; celle du soir est ouverte */
+.plih{display:none}
+@media(max-width:600px){
+.plih{display:block}.plih button{width:100%;min-height:66px;padding:10px 18px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:none;text-align:start;font-size:20px;line-height:1.2}
+.plih small{display:block;font-size:15px;font-weight:500;margin-bottom:1px;opacity:.8}.plih small:empty{display:none}
+.plih button::after{content:"";flex:none;width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.plih [aria-expanded=true]::after{transform:translateY(3px) rotate(225deg)}
+.pli{border-top:1px solid var(--trait)}.pli.plie>.w{display:none}
+.pli>.w,.seance+.seance>.w,.sec>.w{padding-top:4px}.pli .tete h2,.pli .tete .j,.pli:not(.garde)>.w>h2{display:none}.pli .tete p.r{margin-top:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,12 +46,12 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 
 <style>
 .mur{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px,linear-gradient(101deg,var(--mur) 0 66%,var(--mur2) 66.1%);color:var(--craie)}
-.mur{position:relative;overflow:clip}.mur>.w{position:relative}.autres{position:absolute;inset:0;width:100%;height:100%;fill:light-dark(#1b6780,#114b5e);opacity:.75}.mur>.w{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px;padding-block:clamp(26px,3.4vw,46px) clamp(26px,3vw,40px);align-items:center}
+.mur{position:relative;overflow:clip;padding-top:env(safe-area-inset-top)}.mur>.w{position:relative}.autres{position:absolute;inset:0;width:100%;height:100%;fill:light-dark(#1b6780,#114b5e);opacity:.75}.mur>.w{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:24px;padding-block:clamp(26px,3.4vw,46px) clamp(26px,3vw,40px);align-items:center}
 .intro p{margin-top:12px;font-size:17px;max-width:38ch}
 .soir{margin-top:24px;display:grid;gap:4px;justify-items:start}
 .soir .quoi{font-size:25px;line-height:1.15;font-weight:700;margin:0 0 12px}
 .soir .quand{margin:0;font-size:16px}
-.soir .note{margin:0 0 8px;font-size:16px}
+.soir .note{margin:0 0 8px;font-size:16px}.soir .rap{color:inherit;font-weight:500;font-size:16px;text-underline-offset:4px;padding:8px 0}
 .lourd{position:relative;margin-top:8px;cursor:pointer}.lourd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .lourd span{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.lourd span::before{content:"";flex:none;width:24px;height:24px;border-radius:7px;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff80}
 .lourd input:checked+span::before{background:var(--soleil);box-shadow:none}.lourd input:checked+span::after{content:"";position:absolute;left:9px;top:14px;width:6px;height:11px;border:solid var(--nuit);border-width:0 3px 3px 0;transform:rotate(45deg)}
@@ -118,6 +130,18 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></header>
 
 <style>
+.appli{display:none}.appli p+p{margin-top:12px}
+@media(max-width:600px){.appli{display:block}}
+@media(display-mode:standalone){.appli{display:none}}
+</style>
+<section class="appli pli" id="appli"><h2 class="plih"><button type="button" aria-expanded="false"><span><small>À faire en premier</small>Installer sur le téléphone</span></button></h2><div class="w">
+  <h2>Installer sur le téléphone</h2>
+  <p><b>iPhone.</b> Dans Safari, touche Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;».</p>
+  <p><b>Android.</b> Dans Chrome, touche le menu ⋮, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+  <p>Ouvre ensuite l'icône et coche tes jours d'escalade dedans. Tu as le plein écran, ça marche sans réseau, et tes résultats y restent.</p>
+</div></section>
+
+<style>
 .regle{background:var(--bande)}
 .regle p.lead{margin-top:12px;max-width:62ch;font-size:17px}
 .mins{display:grid;grid-template-columns:2fr 3fr 3fr 3fr 3fr 1fr;gap:4px;margin:26px 0 30px}
@@ -130,7 +154,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .pq{margin-top:26px;max-width:70ch;font-size:15px}
 @media(max-width:600px){.trois{grid-template-columns:minmax(0,1fr);gap:18px}}
 </style>
-<section class="regle"><div class="w">
+<section class="regle pli garde" id="regle"><h2 class="plih"><button type="button" aria-expanded="false"><span>Comment ça marche</span></button></h2><div class="w">
   <h2>3 exercices, 4 séries chacun</h2>
   <p class="lead">Les exercices alternent&nbsp;: une série de chaque, puis on recommence, quatre fois. La première série est légère, les trois autres sont dures. Une voix annonce la suite, pas besoin de regarder l'écran.</p>
   <ol class="mins" aria-label="Les 15 minutes d'une séance de force">
@@ -176,8 +200,8 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-width:1000px){.post{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}.post>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:end}.post .fig{grid-row:1/3}.post h3{margin:0;align-self:end}.post p{align-self:start}}
 @media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
-<section class="mobi" id="mobilite"><div class="w">
-  <div class="tete"><div><p class="j" id="je"></p><h2>Mobilité</h2><p class="r">Les jours d'escalade, en rentrant&nbsp;: des étirements doux, à tenir en respirant. La version de 8&nbsp;minutes fait les 6&nbsp;premiers. Garde-les pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div></div>
+<section class="mobi pli" id="mobilite"><h2 class="plih"><button type="button" aria-expanded="false"><span><small class="je"></small>Mobilité</span></button></h2><div class="w">
+  <div class="tete"><div><p class="j je"></p><h2>Mobilité</h2><p class="r">Les jours d'escalade, en rentrant&nbsp;: des étirements doux, à tenir en respirant. La version de 8&nbsp;minutes fait les 6&nbsp;premiers. Garde-les pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div></div>
   <div class="post" id="post"></div>
 </div></section>
 
@@ -185,7 +209,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .grimpe{background:radial-gradient(circle,var(--mur2) 2.6px,transparent 3.2px) 0 0/36px 36px var(--mur);color:var(--craie)}
 .grimpe .trois{margin-top:28px}.grimpe .trois b{font-size:21px}
 </style>
-<section class="grimpe" id="grimpe"><div class="w">
+<section class="grimpe pli" id="grimpe"><h2 class="plih"><button type="button" aria-expanded="false"><span><small class="je"></small>À la salle d'escalade</span></button></h2><div class="w">
   <h2>À la salle d'escalade</h2>
   <div class="trois">
     <div><b>Avec tractions<span id="gt"></span></b><p>Juste après l'échauffement&nbsp;: 4&nbsp;séries de 3&nbsp;tractions dures, 2&nbsp;min&nbsp;30 de repos. Trop facile&nbsp;? Ajoute du poids. Trop dur&nbsp;? Prends un élastique.</p></div>
@@ -207,7 +231,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-width:860px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.phases{grid-template-columns:minmax(0,1fr);gap:12px}.sem button{padding:5px 3px}.sem i{height:22px}}
 </style>
-<section><div class="w">
+<section class="pli" id="semaines"><h2 class="plih"><button type="button" aria-expanded="false"><span><small id="ws"></small>Huit semaines</span></button></h2><div class="w">
   <h2 id="dates">Huit semaines</h2>
   <p class="leg">Touche la semaine où tu en es, la page et le minuteur s'y adaptent. Sur une jambe, compte une répétition de moins, de chaque côté.</p>
   <div class="sem" id="sem"></div>
@@ -215,8 +239,30 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <p><b>S1 à S3</b>Même exercice, une répétition de plus chaque semaine.</p>
     <p><b>S4</b>Semaine légère. Bonne semaine pour essayer une voie dure.</p>
     <p><b>S5 à S7</b>Passe chaque exercice sur «&nbsp;Plus dur&nbsp;» et repars à 3&nbsp;séries de&nbsp;5.</p>
-    <p><b>S8</b>Semaine légère, puis bilan&nbsp;: compare avec la semaine&nbsp;1.</p>
+    <p><b>S8</b>Semaine légère, puis refais les <a href="#progres">tests de la semaine&nbsp;1</a>.</p>
   </div>
+</div></section>
+
+<style>
+.phases a,.leg a{color:inherit;text-underline-offset:3px}
+.pro .w{padding-top:0}
+.tests{width:100%;max-width:820px;border-collapse:collapse;margin-top:18px;table-layout:fixed}
+.tests th,.tests td{padding:12px 5px;border-top:1px solid var(--trait);vertical-align:middle;text-align:center}
+.tests thead th{border:0;padding-block:0 6px;font-size:15px}.tests th:first-child{text-align:start;padding-left:0;width:auto}
+.tests th:nth-child(2),.tests th:nth-child(3){width:78px}.tests th:nth-child(4){width:64px}
+.tests tbody th{font-size:17px;line-height:1.25}.tests small{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--doux);margin-top:2px}
+.tests .reg{color:light-dark(#0d6b4f,#7fd6b4);font-weight:500}
+.tests input{width:100%;height:50px;border:2px solid light-dark(#8fb0ba,#3f7687);border-radius:12px;background:var(--sol);color:inherit;font:700 20px Rubik,system-ui,sans-serif;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.tests input::-webkit-inner-spin-button{appearance:none}.tests .g{font-weight:800;font-size:18px}
+.tests button{margin-top:8px;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:light-dark(#10546b,#1f6a82);color:var(--craie);font-size:15px}
+.tests button.on{background:var(--prise);color:var(--nuit);font-size:19px;min-height:64px;width:100%}
+@media(max-width:600px){.tests th:nth-child(2),.tests th:nth-child(3){width:66px}.tests th:nth-child(4){width:46px}.tests th,.tests td{padding-inline:4px}.tests td:last-child,.tests thead th:last-child{padding-right:0}}
+</style>
+<section class="pro pli" id="progres"><h2 class="plih"><button type="button" aria-expanded="false"><span><small id="ps"></small>Tes progrès</span></button></h2><div class="w">
+  <h2>Tes progrès</h2>
+  <p class="leg">Quatre tests en semaine&nbsp;1, les mêmes en semaine&nbsp;8. Fais les trois premiers un soir de renfo, à la place de la séance&nbsp;: 5&nbsp;minutes d'échauffement, puis 3&nbsp;minutes de repos entre deux tests. Arrête dès que la position se dégrade.</p>
+  <table class="tests"><thead><tr><th scope="col">Test</th><th scope="col">S1</th><th scope="col">S8</th><th scope="col">Gain</th></tr></thead><tbody id="tests"></tbody></table>
+  <p class="leg" id="faits"></p>
 </div></section>
 
 <style>
@@ -233,7 +279,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .stop{background:light-dark(#ffe3da,#4a2016);border-radius:14px;padding:14px 16px}
 @media(max-width:760px){.sec .w{grid-template-columns:minmax(0,1fr)}.sec h2{margin-bottom:-12px}}
 </style>
-<section class="sec" id="secher"><div class="w">
+<section class="sec pli" id="secher"><h2 class="plih"><button type="button" aria-expanded="false"><span>Se dessiner sans maigrir</span></button></h2><div class="w">
   <h2>Se dessiner sans maigrir</h2>
   <p class="leg">À un poids déjà normal, perdre quelques kilos n'apporte presque rien en escalade et fatigue. L'objectif&nbsp;: plus de force au même poids.</p>
   <figure class="barres"><figcaption>Ce qui explique l'écart de niveau entre 44&nbsp;grimpeurs et grimpeuses</figcaption>
@@ -259,7 +305,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-width:860px){.aju dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.aju dl{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
-<section class="aju"><div class="w">
+<section class="aju pli" id="aju"><h2 class="plih"><button type="button" aria-expanded="false"><span>Quand la semaine déborde</span></button></h2><div class="w">
   <h2>Quand la semaine déborde</h2>
   <dl>
     <div><dt>Jambes lourdes</dt><dd>Coche «&nbsp;Jambes lourdes ce soir&nbsp;» en haut de la page&nbsp;: même séance, mais au sol, à genoux ou assise. Tout revient à la normale le lendemain.</dd></div>
@@ -277,7 +323,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 #t{--tb:#a9dbe4;--tc:#0b2a35}#t[data-k=e]{--tb:#ff5a36}#t[data-k=r]{--tb:#10546b;--tc:#f6faf9}
 #t .fig{--fl:#0b2a35;--ff:#5c97a6;--fb:#ff5a36;--fp:#fff;--fo:var(--tb)}
 #t[data-k=e] .fig{--ff:#b23a1c;--fb:#fff;--fp:#ffd23e}#t[data-k=r] .fig{--fl:#f6faf9;--ff:#5f98a8;--fp:#ffd23e}
-.tt{height:100%;max-width:620px;margin:auto;padding:10px 16px 16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;text-align:center}
+.tt{height:100%;max-width:620px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;text-align:center}
 .tt header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:500}
 .tt header span{font-size:15px;line-height:1.25}
 .tt header button{min-width:76px;min-height:44px;border:0;border-radius:12px;background:#0002;font-size:15px}
@@ -302,6 +348,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=2cb87e6a" defer></script>
+<script src="app.js?v=97c13323" defer></script>
 </body>
 </html>
