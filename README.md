@@ -7,6 +7,8 @@ Renfo à la maison pour grimper plus fort : 15 minutes par soir pendant huit sem
 ## Ce que le site sait
 Rien sur personne. Les jours d'escalade, les séances faites, les notes et les réglages restent dans le téléphone qui ouvre le site (stockage local du navigateur). Rien n'est envoyé, il n'y a ni compte, ni statistiques, ni service extérieur : la police est servie par le site lui-même.
 
+Deux liens ouvrent un autre site, seulement quand on les touche : « Voir en vidéo » (démonstration du mouvement) et « Rappel du soir » (Google Agenda, qui reçoit l'heure choisie, le fuseau horaire, le titre « Séance du soir, 15 min » et l'adresse du site).
+
 Le bouton « Sauvegarder » met ce suivi dans un lien, à garder pour soi. Tout y est écrit après le `#`, la partie d'une adresse que le navigateur n'envoie pas au site.
 
 Ce dépôt et le site sont publics : ne rien y écrire de personnel.

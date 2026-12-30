@@ -75,8 +75,9 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .nav{display:flex;gap:6px}.nav button{min-height:46px;border:0;border-radius:12px;background:#ffffff26;font-size:15px;font-weight:500;padding:0 12px}.nav button:disabled{opacity:.35;cursor:default}
 .nav .fl{width:46px;padding:0;display:grid;place-items:center}.fl::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateX(2px) rotate(45deg)}.fl.d::before{transform:translateX(-2px) rotate(225deg)}
 .titre{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:23px;font-weight:700;line-height:1.15;margin:14px 0 10px}#cr{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:#ffffff26;font-size:15px;font-weight:500}#cr[hidden]{display:none}.titre small{display:block;font-size:15px;font-weight:500;margin-top:3px}
-.sauve{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:15px;line-height:1.35}.sauve button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#ffffff26;font-size:16px;font-weight:700}.sauve p{max-width:52ch}
-@media(max-width:600px){#vs:not([hidden])~.sauve{margin-left:74px;flex-wrap:wrap}.sauve{gap:10px;margin-top:10px}} /* la corde passe à gauche */
+.sauve{margin-top:22px;font-size:15px;line-height:1.4}.sauve p{max-width:52ch;margin-top:9px}.sauve [hidden]{display:none}.outils{display:flex;flex-wrap:wrap;gap:8px}.outils button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#ffffff26;font-size:16px;font-weight:700}.outils [aria-expanded=true]{background:var(--craie);color:var(--nuit)}
+.rb{display:grid;gap:12px;justify-items:start;margin-top:14px}.rb p{margin:0}.rb a:not(.go){color:inherit;text-underline-offset:3px}.rb label{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}.rb input{min-height:48px;padding:0 12px;border:0;border-radius:12px;background:#ffffff26;color:inherit;font:700 19px Rubik,system-ui,sans-serif;color-scheme:dark}
+@media(max-width:600px){#vs:not([hidden])~.sauve{margin-left:74px}.sauve{margin-top:10px}} /* la corde passe à gauche */
 /* le mois : rond corail pour un renfo, carré jaune pour l'escalade ; plein quand c'est fait */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mois{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
@@ -92,6 +93,7 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .lgd{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:15px;margin-top:12px}.lgd span{display:flex;align-items:center;gap:6px}.lgd .pt{width:24px;height:24px;font-size:13px}
 @media(max-width:1000px){.pts small{display:none}}
 @media(min-width:1001px){.mois td button{min-height:86px;padding-bottom:14px}.mois .mo{bottom:5px}}
+.agenda summary{display:flex;align-items:center;gap:11px;min-height:50px;padding:0 16px 0 12px;border-radius:14px;background:#ffffff1f;font-size:16px;cursor:pointer;list-style:none}.agenda summary::-webkit-details-marker{display:none}.agenda summary::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.agenda[open] summary::after{transform:translateY(3px) rotate(225deg)}.agenda .choix{margin-top:10px}
 .choix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .choix legend{padding:0 0 8px;font-weight:700}
 .choix label{position:relative;cursor:pointer}
@@ -109,7 +111,7 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .voie li{position:absolute;left:var(--x);top:var(--y)}
 .voie button{position:absolute;left:-56px;top:-28px;width:112px;display:grid;justify-items:center;gap:5px;color:inherit;text-align:center;line-height:1.2;font-size:15px;font-weight:400;padding:0;border:0;background:none}.voie button:disabled{opacity:.6;cursor:default}
 .voie b{display:block;font-weight:700}
-.voie button span{display:block;font-size:14px}
+.voie button span{display:block;font-size:14px;text-wrap:balance}
 .prise{position:relative;display:block;width:58px;height:50px;background:var(--prise);border-radius:58% 42% 50% 50%/52% 62% 38% 48%;box-shadow:inset -8px -9px 0 var(--prise2),0 7px 0 #0003;transform:rotate(var(--r,0deg))}
 .prise::after{content:"";position:absolute;left:44%;top:40%;width:9px;height:9px;border-radius:50%;background:#7c1f0b}
 li:nth-child(3n+1) .prise{--r:-14deg;border-radius:48% 52% 36% 64%/60% 42% 58% 40%}
@@ -126,7 +128,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 .now b{background:var(--craie);color:var(--nuit);border-radius:8px;padding:3px 9px;justify-self:center;margin:0 auto 3px;width:max-content}
 .grimpeuse{position:absolute;z-index:1;left:-115px;top:-23px;width:150px;pointer-events:none}.grimpeuse .fig{width:100%}
 @media(min-width:601px){.voie li:nth-child(even) .grimpeuse{left:-35px;transform:scaleX(-1)}.voie li:nth-child(even):has(+ .now) .prise-c::before{right:auto;left:-9px}.voie li:nth-child(even):has(+ .now) .prise-c::after{right:auto;left:0}} /* un jour sur deux, de l'autre côté de la prise */
-@media(max-width:860px){.mur>.w{grid-template-columns:minmax(0,1fr)}.paroi{height:430px}}
+@media(max-width:1160px){.mur>.w{grid-template-columns:minmax(0,1fr)}.paroi{height:430px}}
 @media(max-width:600px){
 .large,.autres{display:none}.petit{display:block}.paroi{height:480px;margin-top:4px}
 .voie li{left:var(--mx);top:var(--my)}
@@ -150,10 +152,10 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="intro">
     <h1><i class="prise" aria-hidden="true"></i>Renfo maison escalade</h1>
     <div class="soir" id="soir"></div>
-    <div class="agenda">
-      <fieldset class="choix" id="choix"><legend>Tes jours d'escalade, chaque semaine</legend></fieldset>
-      <p>Une exception&nbsp;? Touche le jour dans le calendrier. Les autres soirs, renfo.</p>
-    </div>
+    <details class="agenda" id="hb"><summary><i class="pt vol ok" aria-hidden="true">E</i><span id="hs"></span></summary>
+      <fieldset class="choix" id="choix"><legend class="vh">Tes jours d'escalade, chaque semaine</legend></fieldset>
+      <p>Chaque semaine. Une exception&nbsp;? Touche le jour dans le calendrier. Les autres soirs, renfo.</p>
+    </details>
   </div>
   <div class="cal" id="cal">
     <div class="barre"><div class="onglets" role="group" aria-label="Affichage du calendrier"><button type="button" id="o0" aria-pressed="true">Semaine</button><button type="button" id="o1" aria-pressed="false">Mois</button></div>
@@ -164,12 +166,15 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
       <ol class="voie" id="voie"></ol>
     </div>
     <div id="vm" hidden></div>
-    <div class="sauve"><button type="button" id="cop">Sauvegarder</button><p id="cs" role="status"></p></div>
+    <div class="sauve"><div class="outils"><button type="button" id="cop">Sauvegarder</button><button type="button" id="rap" aria-expanded="false" aria-controls="rb">Rappel du soir</button></div>
+      <p id="cs" role="status"></p>
+      <div class="rb" id="rb" hidden><label>À quelle heure&nbsp;?<input type="time" id="rh" value="20:00"></label><a class="go" id="rg">Ajouter à Google Agenda</a>
+        <p>Google Agenda s'ouvre avec la séance, tous les soirs. Regarde l'heure de la notification, puis touche «&nbsp;Enregistrer&nbsp;».</p><p>Autre agenda&nbsp;: <a id="ri" download="renfo.ics">télécharger le rappel</a>.</p></div></div>
   </div>
 </div></header>
 
 <style>
-#inst::before{display:none}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
+#inst::before,#rg::before{display:none}#rg{font-weight:700;text-decoration:none}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
 @media(max-width:600px){.appli{display:block}}
 @media(display-mode:standalone){.appli{display:none}}
 </style>
@@ -222,6 +227,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(min-width:601px) and (max-width:1000px){.mvts figure{--z:1.3}}
 .ser{display:flex;gap:4px;margin-top:12px}.ser i{width:30px;height:9px;border-radius:5px;background:var(--prise)}.ser i.f{background:light-dark(#ffc6b8,#74392a)}
 .mvts .ch{line-height:1.35}
+.vid{display:flex;align-items:center;width:max-content;min-height:44px;color:light-dark(#10546b,#8fd0e2);font-weight:500;text-underline-offset:4px}
 .mvts .but{margin-top:7px;font-weight:500}.mvts .but b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap}@media(min-width:601px) and (max-width:1000px){.mvts .but b{font-size:20px}}
 .mvts .lg{font-size:15px;color:var(--doux);margin-top:4px}
 .mvts p.c{margin:10px 0 14px}
@@ -412,6 +418,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></dialog>
 <dialog id="fiche" aria-labelledby="ft"><div class="fc" id="fc"></div></dialog>
 
-<script src="app.js?v=8e9b2fdd" defer></script>
+<script src="app.js?v=8993766f" defer></script>
 </body>
 </html>

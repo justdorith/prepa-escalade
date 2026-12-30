@@ -234,9 +234,12 @@ const ensuite=x=>{const c=cible(x);
     if(z.w!==c.w)return`${d}&nbsp;: ${z.w.n===c.w.n?'':min(z.w.n)+', '}${min(z.w.ch)}.`;
     if(z.n>c.n)return`${d}&nbsp;: ${z.t}.`}
   return'Dernier cran. Pour durcir encore, descends en 5&nbsp;s.'};
+/* démonstrations filmées, par version ; rien quand le film montrerait autre chose */
+const FILM='https://musclewiki.com/fr-fr/exercise/',VID={rdl:['dumbbell-romanian-deadlift','dumbbell-single-leg-stiff-leg-deadlift','dumbbell-single-leg-stiff-leg-deadlift'],squat:['','dumbbell-bulgarian-split-squat','dumbbell-bulgarian-split-squat'],hollow:['','hollow-hold'],ecartes:['band-pull-apart','band-pull-apart'],lsit:Array(3).fill('https://fitwill.app/fr/exercise/1402/parallel-bar-l-sit/video/')};
+const video=x=>{const v=niv(x),f=VID[x]?.[v-1];return f?`<a class="vid" href="${/^http/.test(f)?f:FILM+f}" target="_blank" rel="noopener noreferrer">${x==='lsit'&&v<3?'Voir la version finale en vidéo':'Voir en vidéo'}</a>`:''};
 const main=new Set(); /* fiches où le réglage à la main est déplié */
 const pm=x=>`<div class="pm"><button data-d="-1" ${peut(x,-1)?'':'disabled'}>Plus facile</button><button data-d="1" ${peut(x,1)?'':'disabled'}>Plus dur</button></div>`;
-const carte=x=>{const c=cible(x),l=4-series(),v=leger(x),z=cible(x,0,v);return`<figure>${figure(c.w.f||x)}</figure><h3>${c.w.n}</h3><p class="ch">${c.w.ch}</p><p class="ser" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i>l?'':'f'}"></i>`).join('')}</p><p class="but"><b>${series()}&nbsp;séries de&nbsp;${c.n}</b> ${c.u.m}</p><p class="lg">D'abord ${l}&nbsp;série${l>1?'s':''} légère${l>1?'s':''}&nbsp;: ${v===niv(x)?z.t+', sans forcer':(z.w.n===c.w.n?'':min(z.w.n)+', ')+min(z.w.ch)+', '+z.t}.</p><p class="c">${MV[x].c}${/sac à dos/i.test(c.w.ch)?" Dans le sac&nbsp;: les deux haltères de 2&nbsp;kg et les deux de 1,5&nbsp;kg, calés dans une serviette.":''}</p><div class="suite"><p>${ensuite(x)}</p><details ${main.has(x)?'open':''}><summary>Régler à la main</summary>${pm(x)}</details></div>`};
+const carte=x=>{const c=cible(x),l=4-series(),v=leger(x),z=cible(x,0,v);return`<figure>${figure(c.w.f||x)}</figure><h3>${c.w.n}</h3><p class="ch">${c.w.ch}</p><p class="ser" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i>l?'':'f'}"></i>`).join('')}</p><p class="but"><b>${series()}&nbsp;séries de&nbsp;${c.n}</b> ${c.u.m}</p><p class="lg">D'abord ${l}&nbsp;série${l>1?'s':''} légère${l>1?'s':''}&nbsp;: ${v===niv(x)?z.t+', sans forcer':(z.w.n===c.w.n?'':min(z.w.n)+', ')+min(z.w.ch)+', '+z.t}.</p><p class="c">${MV[x].c}${/sac à dos/i.test(c.w.ch)?" Dans le sac&nbsp;: les deux haltères de 2&nbsp;kg et les deux de 1,5&nbsp;kg, calés dans une serviette.":''}${video(x)}</p><div class="suite"><p>${ensuite(x)}</p><details ${main.has(x)?'open':''}><summary>Régler à la main</summary>${pm(x)}</details></div>`};
 const refait=()=>document.querySelectorAll('[data-x]').forEach(a=>{const h=carte(a.dataset.x);if(a.h!==h){a.h=h;a.innerHTML=h;anime(a)}});
 
 /* ---------- l'agenda : les séances maison se placent autour des jours d'escalade */
@@ -417,7 +420,7 @@ $('fiche').addEventListener('close',()=>{const j=fj;fj='';document.querySelector
 /* ---------- le reste de la page suit la semaine en cours */
 const ordre=()=>{
   const w=sem(cle(0)),a=auj(),x=w.p[a],L=plus(lu(new Date()),7),apres=sem(cle(1)).p;
-  JR.forEach((_,i)=>$('g'+i).checked=et.hab.includes(i));
+  JR.forEach((_,i)=>$('g'+i).checked=et.hab.includes(i));$('hs').innerHTML=et.hab.length?`Escalade&nbsp;: <b>${liste(et.hab.map(i=>JR[i].toLowerCase()))}</b>`:"<b>Coche tes jours d'escalade</b>";
   const js=id=>w.p.flatMap((y,i)=>y===id?[i]:[]),dit=l=>liste(l.map((i,n)=>n?JR[i].toLowerCase():JR[i]));
   const ou=id=>{const l=js(id);return l.find(i=>i>=a)??(l.length?l[0]+7:99)};
   [...SE].sort((p,q)=>ou(p.id)-ou(q.id)).forEach(s=>$('seances').append($(s.id)));
@@ -584,7 +587,7 @@ const nouveauJour=()=>{if(jour(new Date())===ne||M||document.hidden)return;scrol
 document.addEventListener('visibilitychange',nouveauJour);setInterval(nouveauJour,6e4);
 
 /* ---------- départ */
-const demarre=()=>{cartes();toutRevoir();anime(document);
+const demarre=()=>{cartes();toutRevoir();$('hb').open=!et.hab.length;anime(document);
   if(!fixe){let der=0;const boucle=ts=>{if(ts-der>32){der=ts;const o=$('t').open;vus.forEach(s=>{if(!o||$('t').contains(s))dessine(s,phase(F[s.dataset.f],ts))})}requestAnimationFrame(boucle)};requestAnimationFrame(boucle)}};
 demarre();
 /* ---------- l'appli : copie hors connexion, et suivi que le téléphone n'efface pas */
@@ -624,4 +627,15 @@ $('soir').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dat
 const recoit=()=>{const m=/^#r=([\w-]+)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);
   deballe(m[1]).then(propre).then(o=>{const n=new Set([o.d,o.e,o.m].flatMap(x=>Object.keys(x||{}))).size;if(confirm(`Reprendre le suivi de ce lien (${n} jour${n>1?'s':''} noté${n>1?'s':''}) ? Il remplace celui de ce téléphone.`)){localStorage.setItem(CLE,JSON.stringify({...o,sp:dansN(28)}));location.reload()}},()=>alert("Ce lien est incomplet. Renvoie-le depuis l'autre téléphone."))};
 recoit();addEventListener('hashchange',recoit);
+/* ---------- rappel du soir : le site ne peut pas envoyer de notification, l'agenda du téléphone le peut */
+const rappels=()=>{
+  const[H,M]=($('rh').value||'20:00').split(':').map(Number),n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(n.getHours()*60+n.getMinutes()>=H*60+M),H,M),f=new Date(d.getTime()+9e5),
+    s=x=>`${jour(x).replace(/-/g,'')}T${String(x.getHours()).padStart(2,'0')}${String(x.getMinutes()).padStart(2,'0')}00`,titre='Séance du soir, 15 min',page=location.origin+location.pathname,
+    web='https://calendar.google.com/calendar/render?'+Object.entries({action:'TEMPLATE',text:titre,dates:`${s(d)}/${s(f)}`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,recur:'RRULE:FREQ=DAILY',details:`Ouvre l'appli : ${page}`}).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join('&');
+  /* sur Android, on ouvre l'appli Google Agenda ; sans elle, son site */
+  $('rg').href=/Android/.test(navigator.userAgent)?`intent://${web.slice(8)}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
+  URL.revokeObjectURL($('ri').href);
+  $('ri').href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Renfo//FR','BEGIN:VEVENT',`UID:renfo-soir@${location.hostname}`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${s(d)}`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${titre.replace(',','\\,')}`,`DESCRIPTION:${page}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${titre.replace(',','\\,')}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))};
+$('rap').onclick=()=>{const o=$('rb').hidden;$('rb').hidden=!o;$('cs').hidden=o;$('rap').setAttribute('aria-expanded',o);if(o)rappels()};
+$('rh').addEventListener('input',rappels);
 }
