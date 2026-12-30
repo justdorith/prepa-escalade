@@ -132,8 +132,8 @@ const MV={
  ecartes:{d:1,u:'len',c:"Bras tendus devant toi, à hauteur d'épaules. Serre les omoplates et ouvre jusqu'à toucher la poitrine, reviens en 3&nbsp;s. Trop dur&nbsp;? Écarte plus les mains au départ.",v:[{n:"Ouvertures à l'élastique (pull-apart)",ch:'Élastique turquoise, un seul brin de la boucle',f:'ecartes'},{n:"Ouvertures à l'élastique (pull-apart)",ch:'Élastique bleu, un seul brin de la boucle',f:'ecartes3'}]},
  developpe:{d:2,c:'Debout, fessiers et ventre serrés, sans cambrer. Finis les bras près des oreilles.',v:[{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg, avec élan des jambes',f:'dev1'},{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg',f:'developpe'},{n:'Développé haltères',ch:'Deux haltères de 10&nbsp;kg',f:'developpe'}]},
  rowing:{d:3,c:'Une main par barre, corps gainé. Tire la poitrine entre les barres, pause 1&nbsp;s en haut.',v:[{n:'Tirage sous les barres',ch:'Genoux pliés',f:'row1'},{n:'Tirage sous les barres',ch:'Jambes tendues',f:'rowing'},{n:'Tirage sous les barres',ch:'Pieds sur une chaise',f:'row3'},{n:'Tirage sous les barres',ch:'Pieds sur une chaise, pause 3&nbsp;s en haut',f:'row4'}]},
- squat:{d:2,c:'Le genou suit la pointe du pied. Descends en 3&nbsp;s, pousse dans le talon pour remonter.',v:[{n:'Squat haltères',ch:'Deux haltères de 10&nbsp;kg',u:'lg',f:'squat2'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg, pied arrière sur le canapé',u:'jam',f:'bulgare'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg et sac à dos de 7&nbsp;kg, pied arrière sur le canapé',u:'jam',f:'bulgare2'},{n:'Squat sur une jambe',ch:'Une main sur la barre',u:'jam',f:'pistolb',l:2}]},
- thrust:{d:2,u:'jam',c:'Un pied au sol, monte le bassin à hauteur des épaules, pause 1&nbsp;s.',v:[{n:'Hip thrust une jambe',ch:'Dos au sol',f:'thrust1'},{n:'Hip thrust une jambe',ch:'Haut du dos sur le canapé',f:'thrust'},{n:'Hip thrust une jambe',ch:'Haut du dos sur le canapé, un haltère de 10&nbsp;kg sur le bassin',f:'thrust3'}]},
+ squat:{d:2,c:'Le genou suit la pointe du pied. Descends en 3&nbsp;s, pousse dans le talon pour remonter.',v:[{n:'Squat haltères',ch:'Deux haltères de 10&nbsp;kg',u:'lg',f:'squat2'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg, pied arrière sur le canapé',u:'jam',f:'bulgare'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg, sac à dos de 7&nbsp;kg',u:'jam',f:'bulgare2'},{n:'Squat sur une jambe',ch:'Une main sur la barre',u:'jam',f:'pistolb',l:2}]},
+ thrust:{d:2,u:'jam',c:'Un pied au sol, monte le bassin à hauteur des épaules, pause 1&nbsp;s.',v:[{n:'Hip thrust une jambe',ch:'Dos au sol',f:'thrust1'},{n:'Hip thrust une jambe',ch:'Haut du dos sur le canapé',f:'thrust'},{n:'Hip thrust une jambe',ch:'Dos au canapé, un haltère de 10&nbsp;kg sur le bassin',f:'thrust3'}]},
  biceps:{d:2,c:'Coudes collés au corps. Pars paumes face à face, tourne-les vers le haut en montant, redescends en 3&nbsp;s. Debout ou assise.',v:[{n:'Curl marteau avec rotation',ch:'Élastique jaune sous les pieds',f:'biceps1'},{n:'Curl marteau avec rotation',ch:'Deux haltères de 8&nbsp;kg',f:'biceps'},{n:'Curl marteau avec rotation',ch:'Deux haltères de 10&nbsp;kg',f:'biceps'}]}
 };
 /* tractions à la salle ; m : ce qu'on met dans le sac */
@@ -462,4 +462,25 @@ $('essai').onclick=()=>{
   const n=syn?.getVoices().length,ok=voix().length;if(ok||!n)parle('À toi, 5 répétitions',1300);et.son=son;
   $('vx').textContent=ok||syn&&!n?"Trois bips, puis « À toi, 5 répétitions ». Rien entendu ? Monte le volume des médias.":"Ce téléphone n'a pas de voix française : les bips marchent quand même. Pour la voix, installe l'appli de synthèse vocale de Google depuis le Play Store, puis rouvre la page."};
 if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
+/* ---------- sauvegarde : un lien qui contient les résultats. Ils sont après le #, le navigateur ne les envoie donc pas au site */
+const tube=async(d,s)=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(s)).arrayBuffer());
+const emballe=async o=>btoa(String.fromCharCode(...await tube(JSON.stringify(o),new CompressionStream('deflate-raw')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const deballe=async t=>JSON.parse(new TextDecoder().decode(await tube(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),new DecompressionStream('deflate-raw'))));
+/* d'un lien reçu, on ne garde que ce que l'appli connaît : des dates, des jours et des nombres */
+const propre=o=>{
+  const D=/^\d{4}-\d\d-\d\d$/,a=Object.hasOwn,nb=(v,x,y)=>Number.isInteger(v)&&v>=x&&v<=y,trie=(x,f)=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>f(k,v))),
+    p=x=>trie(x,(k,v)=>a(MV,k)&&nb(v,1,9)),b=x=>trie(x,(k,v)=>a(MV,k)&&nb(v,-60,60)),t=x=>Object.fromEntries([1,8].map(s=>[s,trie(x?.[s],(k,v)=>TESTS.some(t=>t[0]===k)&&nb(v,0,999))]));
+  if(!D.test(o?.s0))throw new Error('lien illisible');
+  const r={s0:o.s0,dep:D.test(o.dep)?o.dep:o.s0,w:{},d:trie(o.d,(k,v)=>D.test(k)&&typeof v==='string'&&a(NOM,v)),p:p(o.p),b:b(o.b),r:p(o.r),t:t(o.t),son:nb(o.son,0,9)?o.son:1};
+  for(const[k,v]of Object.entries(o.w||{}))if(D.test(k)&&Array.isArray(v?.g))r.w[k]={g:[...new Set(v.g.filter(i=>nb(i,0,6)))].sort()};
+  if(o.av5)r.av5=o.av5.non?{non:1}:{p:p(o.av5.p),b:b(o.av5.b),...(o.av5.vu?{vu:1}:{})};
+  if(Array.isArray(o.h))r.h=o.h.filter(x=>D.test(x?.s0)).map(x=>({s0:x.s0,t:t(x.t)}));
+  return r};
+$('cop').onclick=async()=>{
+  const u=`${location.origin}${location.pathname}#r=${await emballe(et)}`,copie=async()=>{await navigator.clipboard.writeText(u);return'Lien copié : colle-le dans un message à toi-même. '};
+  let dit='';try{if(navigator.share)await navigator.share({title:'Renfo, mes résultats',url:u});else dit=await copie()}catch(e){if(e.name==='AbortError')return;try{dit=await copie()}catch{$('cs').textContent="Ce navigateur ne sait pas partager de lien. Ouvre la page dans Chrome.";return}}
+  $('cs').textContent=dit+'Garde ce lien pour toi, il contient tes résultats.'};
+const recoit=()=>{const m=/^#r=([\w-]+)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);
+  deballe(m[1]).then(propre).then(o=>{const n=Object.keys(o.d).length;if(confirm(`Reprendre les résultats de ce lien (${n} soir${n>1?'s':''} fait${n>1?'s':''}) ? Ils remplacent ceux de ce téléphone.`)){localStorage.setItem(CLE,JSON.stringify(o));location.reload()}},()=>alert("Ce lien est incomplet. Renvoie-le depuis l'autre téléphone."))};
+recoit();addEventListener('hashchange',recoit);
 }

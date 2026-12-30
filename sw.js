@@ -1,5 +1,5 @@
 /* Copie hors connexion. Quand le réseau répond, la page vient toujours de lui : une mise à jour se voit dès l'ouverture suivante. */
-const CACHE='renfo-4cbd40f0',PAGE='./',FICHIERS=[PAGE,'app.js?v=01881faa','polices/rubik.woff2','icone-192.png','icone.png','icone-180.png','manifest.webmanifest'];
+const CACHE='renfo-9ea1f9bd',PAGE='./',FICHIERS=[PAGE,'app.js?v=916dcbf1','polices/rubik.woff2','icone-192.png','icone.png','icone-180.png','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n.startsWith('renfo-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const garde=(q,r)=>{if(r.ok){const k=r.clone();caches.open(CACHE).then(c=>c.put(q,k))}return r};
