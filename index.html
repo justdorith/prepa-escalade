@@ -167,6 +167,8 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 <div id="seances"></div>
 
 <style>
+.duo{display:flex;gap:10px}.go.alt{background:#ffffff26;color:inherit}.mobi .go.alt{background:light-dark(#ffffff8c,#ffffff1f);color:inherit}
+@media(max-width:600px){.tete .duo{width:100%}}
 .mobi{background:var(--ciel)}.mobi .tete p.j{color:inherit}.mobi .tete p.r{color:inherit}
 .post{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px}
 .post .fig{--fl:light-dark(#0b2a35,#f6faf9);--ff:light-dark(#5c97a6,#5e97a6);--fo:var(--ciel);--fp:light-dark(#fff,#ffd23e);max-width:220px}
@@ -175,7 +177,7 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 @media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
 <section class="mobi" id="mobilite"><div class="w">
-  <div class="tete"><div><p class="j" id="je"></p><h2>Mobilité</h2><p class="r">Les jours d'escalade, en rentrant&nbsp;: 15&nbsp;minutes d'étirements doux, à tenir en respirant. Fatiguée&nbsp;? Les 6&nbsp;premiers suffisent, ça fait 8&nbsp;minutes. Garde-les pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button></div>
+  <div class="tete"><div><p class="j" id="je"></p><h2>Mobilité</h2><p class="r">Les jours d'escalade, en rentrant&nbsp;: des étirements doux, à tenir en respirant. La version de 8&nbsp;minutes fait les 6&nbsp;premiers. Garde-les pour après&nbsp;: tenus une minute juste avant de grimper, ils font perdre un peu de force.</p></div><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div></div>
   <div class="post" id="post"></div>
 </div></section>
 
@@ -300,6 +302,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
   <div class="seg" id="tg" aria-hidden="true"></div>
 </div></dialog>
 
-<script src="app.js?v=d5fb4bb6" defer></script>
+<script src="app.js?v=2cb87e6a" defer></script>
 </body>
 </html>

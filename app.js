@@ -226,7 +226,7 @@ const mur=()=>{
   for(const[t,c,P]of[['topoL','cordeL',PL],['topoP','cordeP',PP]]){const bas=P===PL?[[-6,122],[-5,98]]:[[P[0][0]-6,112]];$(t).setAttribute('d',courbe([...bas,...P]));$(c).setAttribute('d',courbe([...bas,...P.slice(0,a+1)]))}
   /* ce soir, toujours d'après la semaine en cours */
   const c=vue?sem(0):w,x=c.p[auj()],quand=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité.</p><button class="go" data-go="mobilite">Lancer, 15&nbsp;min</button>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
+  $('soir').innerHTML=`<p class="quand">Ce soir, ${quand}</p><p class="quoi">${NOM[x]}</p>`+(x==='grimpe'?`<p class="note">${tractions(c).includes(auj())?"À la salle, 4&nbsp;séries de 3&nbsp;tractions dures après l'échauffement. ":''}En rentrant, mobilité&nbsp;: choisis ta durée.</p><div class="duo"><button class="go" data-go="mobilite" aria-label="Lancer la mobilité, 15 minutes">15&nbsp;min</button><button class="go alt" data-go="mobilite8" aria-label="Lancer la mobilité, 8 minutes">8&nbsp;min</button></div>`:x==='repos'?'<p class="note">Rien de prévu ce soir.</p>':`<button class="go" data-go="${x}">Lancer, 15&nbsp;min</button><label class="lourd"><input type="checkbox" id="jl" ${lourd()?'checked':''}><span>Jambes lourdes ce soir&nbsp;: version au sol</span></label>`);
   /* jours cochés, ordre et jours des séances */
   JR.forEach((_,i)=>$('g'+i).checked=w.g.includes(i));
   [0,1].forEach(n=>$('o'+n).setAttribute('aria-pressed',vue===n));
@@ -262,7 +262,7 @@ $('sem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 
 /* ---------- minuteur : une liste d'étapes {k,d,l,n,q,p,f} */
 const etapes=id=>{
-  if(id==='mobilite')return MO.flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
+  if(id.startsWith('mobilite'))return MO.slice(0,id==='mobilite'?99:6).flatMap(([f,n,c,m])=>m.map((s,i)=>({k:'m',d:60,l:'Mobilité',n:n+s,q:c,p:!s&&i?'Deuxième minute, un peu plus loin.':'',f,mir:s===', droite'})));
   const s=SE.find(s=>s.id===id),fac=FACILES[semaine()-1],E=(lourd()?EC2:EC).map(([f,n])=>({k:'w',d:30,l:'Échauffement',n,f}));
   for(let r=1;r<5;r++)xs(s).forEach((x,j)=>{
     const dur=r>fac,c=cible(x,dur,dur?niv(x):Math.max(1,niv(x)-1)),base={n:c.w.n,ch:c.w.ch,c,fac:!dur,f:c.w.f||x,x,r};
@@ -317,7 +317,7 @@ const sonne=(e,dans=380)=>{
   else{bip(740,.25);vibre(90);const pareil=e.k==='m'&&M.E[M.i-1]?.n===e.n;
     parle(pareil?'Deuxième minute, un peu plus loin.':`${M.i?e.k==='c'?'Retour au calme. ':'':e.k==='w'?"C'est parti. Échauffement : ":"C'est parti. "}${e.n}. ${e.q||''}`,dans)}};
 const va=(i,son=1)=>{
-  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id;garde();montre();$('tl').textContent='Séance faite';$('tc').innerHTML=`${total(M.E)/60}<small>min</small>`;$('te').textContent='À demain';$('tq').textContent='';$('tz').textContent='Passer';[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
+  if(i>=M.E.length){M.fin=1;M.run=0;M.i=M.E.length-1;M.t=M.E[M.i].d;et.d[jour(new Date())]=M.id.replace('8','');garde();montre();$('tl').textContent='Séance faite';$('tc').innerHTML=`${total(M.E)/60}<small>min</small>`;$('te').textContent='À demain';$('tq').textContent='';$('tz').textContent='Passer';[660,880,1175].forEach((f,k)=>bip(f,.3,k*.18));parle('Séance faite. Bravo.',700);veille(0);mur();return}
   M.fin=0;M.i=Math.max(0,i);M.t=0;if(son)sonne(M.E[M.i]);montre();
 };
 const tic=()=>{
