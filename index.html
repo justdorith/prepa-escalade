@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://renfo-escalade-notifs.justdorith.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#10546b">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Renfo">
@@ -76,7 +76,7 @@ button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;color:inherit;cursor:po
 .nav .fl{width:46px;padding:0;display:grid;place-items:center}.fl::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateX(2px) rotate(45deg)}.fl.d::before{transform:translateX(-2px) rotate(225deg)}
 .titre{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:23px;font-weight:700;line-height:1.15;margin:14px 0 10px}#cr{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:#ffffff26;font-size:15px;font-weight:500}#cr[hidden]{display:none}.titre small{display:block;font-size:15px;font-weight:500;margin-top:3px}
 .sauve{margin-top:22px;font-size:15px;line-height:1.4}.sauve p{max-width:52ch;margin-top:9px}.sauve [hidden]{display:none}.outils{display:flex;flex-wrap:wrap;gap:8px}.outils button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#ffffff26;font-size:16px;font-weight:700}.outils [aria-expanded=true]{background:var(--craie);color:var(--nuit)}
-.rb{display:grid;gap:12px;justify-items:start;margin-top:14px}.rb p{margin:0}.rb a:not(.go){color:inherit;text-underline-offset:3px}.rb label{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}.rb input{min-height:48px;padding:0 12px;border:0;border-radius:12px;background:#ffffff26;color:inherit;font:700 19px Rubik,system-ui,sans-serif;color-scheme:dark}
+.rb{display:grid;gap:12px;justify-items:start;margin-top:14px}.rb p{margin:0}.rb label{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}.rb input{min-height:48px;padding:0 12px;border:0;border-radius:12px;background:#ffffff26;color:inherit;font:700 19px Rubik,system-ui,sans-serif;color-scheme:dark}
 @media(max-width:600px){#vs:not([hidden])~.sauve{margin-left:74px}.sauve{margin-top:10px}} /* la corde passe à gauche */
 /* le mois : rond corail pour un renfo, carré jaune pour l'escalade ; plein quand c'est fait */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -168,13 +168,14 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
     <div id="vm" hidden></div>
     <div class="sauve"><div class="outils"><button type="button" id="cop">Sauvegarder</button><button type="button" id="rap" aria-expanded="false" aria-controls="rb">Rappel du soir</button></div>
       <p id="cs" role="status"></p>
-      <div class="rb" id="rb" hidden><label>À quelle heure&nbsp;?<input type="time" id="rh" value="20:00"></label><a class="go" id="rg">Ajouter à Google Agenda</a>
-        <p>Google Agenda s'ouvre, tout est déjà rempli&nbsp;: tous les soirs, à cette heure. Regarde combien de temps avant il te prévient, puis touche «&nbsp;Enregistrer&nbsp;».</p><p>Autre agenda&nbsp;: <a id="ri" download="renfo.ics">télécharger le rappel</a>.</p></div></div>
+      <div class="rb" id="rb" hidden><label>À quelle heure&nbsp;?<input type="time" id="rh" value="20:00" required></label>
+        <button type="button" class="go" id="ra">Activer le rappel</button><div class="outils" id="rk" hidden><button type="button" id="re">Envoyer un essai</button><button type="button" id="rz">Arrêter</button></div>
+        <p id="rx" role="status"></p></div></div>
   </div>
 </div></header>
 
 <style>
-#inst::before,#rg::before{display:none}#rg{font-weight:700;text-decoration:none}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
+#inst::before,#ra::before{display:none}.appli{display:none}.appli p{margin-top:12px}.appli .go{margin-top:12px}.appli .go.alt{background:light-dark(#e2eef1,#133f4d)}.appli [hidden]{display:none}#vx:empty{display:none}#hc{font-weight:500}#hc:empty{display:none}
 @media(max-width:600px){.appli{display:block}}
 @media(display-mode:standalone){.appli{display:none}}
 </style>
@@ -418,6 +419,6 @@ li:nth-child(3n) .prise{--r:18deg;border-radius:64% 36% 58% 42%/44% 56% 44% 56%}
 </div></dialog>
 <dialog id="fiche" aria-labelledby="ft"><div class="fc" id="fc"></div></dialog>
 
-<script src="app.js?v=8993766f" defer></script>
+<script src="app.js?v=22c72cc4" defer></script>
 </body>
 </html>

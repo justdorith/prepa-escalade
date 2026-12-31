@@ -190,7 +190,7 @@ const reprend=o=>{
   return r};
 try{Object.assign(et,reprend(JSON.parse(localStorage.getItem(CLE)||'{}')))}catch{}
 let film=[];
-const garde=()=>{film=[];try{localStorage.setItem(CLE,JSON.stringify(et))}catch{}};
+const garde=()=>{film=[];clearTimeout(garde.t);garde.t=setTimeout(()=>{garde.t=0;dispatchEvent(new Event('suivi'))},400);try{localStorage.setItem(CLE,JSON.stringify(et))}catch{}};
 
 /* ---------- la surcharge progressive, déduite du carnet
    s : les trois premiers crans, un par semaine faite ; pas, lo, hi : au-delà ; l : série légère */
@@ -627,15 +627,57 @@ $('soir').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dat
 const recoit=()=>{const m=/^#r=([\w-]+)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);
   deballe(m[1]).then(propre).then(o=>{const n=new Set([o.d,o.e,o.m].flatMap(x=>Object.keys(x||{}))).size;if(confirm(`Reprendre le suivi de ce lien (${n} jour${n>1?'s':''} noté${n>1?'s':''}) ? Il remplace celui de ce téléphone.`)){localStorage.setItem(CLE,JSON.stringify({...o,sp:dansN(28)}));location.reload()}},()=>alert("Ce lien est incomplet. Renvoie-le depuis l'autre téléphone."))};
 recoit();addEventListener('hashchange',recoit);
-/* ---------- rappel du soir : le site ne peut pas envoyer de notification, l'agenda du téléphone le peut */
-const rappels=()=>{
-  const[H,M]=($('rh').value||'20:00').split(':').map(Number),n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+(n.getHours()*60+n.getMinutes()>=H*60+M),H,M),f=new Date(d.getTime()+9e5),
-    s=x=>`${jour(x).replace(/-/g,'')}T${String(x.getHours()).padStart(2,'0')}${String(x.getMinutes()).padStart(2,'0')}00`,titre='Séance du soir, 15 min',page=location.origin+location.pathname,
-    web='https://calendar.google.com/calendar/render?'+Object.entries({action:'TEMPLATE',text:titre,dates:`${s(d)}/${s(f)}`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,recur:'RRULE:FREQ=DAILY',details:`Ouvre l'appli : ${page}`}).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join('&');
-  /* sur Android, on ouvre l'appli Google Agenda ; sans elle, son site */
-  $('rg').href=/Android/.test(navigator.userAgent)?`intent://${web.slice(8)}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
-  URL.revokeObjectURL($('ri').href);
-  $('ri').href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Renfo//FR','BEGIN:VEVENT',`UID:renfo-soir@${location.hostname}`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${s(d)}`,'DURATION:PT15M','RRULE:FREQ=DAILY',`SUMMARY:${titre.replace(',','\\,')}`,`DESCRIPTION:${page}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${titre.replace(',','\\,')}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))};
-$('rap').onclick=()=>{const o=$('rb').hidden;$('rb').hidden=!o;$('cs').hidden=o;$('rap').setAttribute('aria-expanded',o);if(o)rappels()};
-$('rh').addEventListener('input',rappels);
+/* ---------- rappel du soir : une notification à l'heure choisie, même appli fermée. Elle part d'un petit service (rappel/worker.js)
+   qui ne connaît que l'heure, le fuseau horaire et les dates à sauter. Le nom de la séance est ajouté dans le téléphone, par sw.js */
+const SV='https://renfo-escalade-notifs.justdorith.workers.dev',RS='rappel-soir',cloche={h:'20:00',on:0};
+try{Object.assign(cloche,JSON.parse(localStorage.getItem(RS)||'{}'))}catch{}
+const noteC=()=>{try{localStorage.setItem(RS,JSON.stringify(cloche))}catch{}},hm=()=>cloche.h.split(':').map(Number),aH=()=>{const[h,m]=hm();return`${h}\u00a0h${m?'\u00a0'+String(m).padStart(2,'0'):''}`};
+const appel=async(ou,c)=>{const r=await fetch(SV+ou,{signal:AbortSignal.timeout(12000),...(c&&{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify(c)})});if(!r.ok)throw Object.assign(new Error('service'),{code:r.status});return r.json()};
+/* les quatre semaines qui viennent : ce que dira la notification, ou 0 quand il n'y a rien à rappeler (séance cochée, repos) */
+const soirs=()=>{const o={},b=document.createElement('b');
+  for(let n=0;n<28;n++){const j=dansN(n),k=lundi(j),x=sem(k).p[jours(k).indexOf(j)];
+    if(SEANCE[x])b.innerHTML=sortir(x);
+    o[j]=x==='grimpe'?et.m[j]?0:["Jour d'escalade",'En rentrant : mobilité, 8 ou 15 min.']:SEANCE[x]&&!et.d[j]?['Ce soir : '+min(NOM[x]),'15 min. '+b.textContent]:0}
+  return o};
+/* l'adresse d'envoi de ce navigateur ; neuve : la précédente est morte */
+const inscription=async neuve=>{const P=(await navigator.serviceWorker.ready).pushManager;let s=await P.getSubscription();if(s&&neuve){await s.unsubscribe();s=null}
+  return s||P.subscribe({userVisibleOnly:true,applicationServerKey:(await appel('/cle')).cle})};
+/* une demande à la fois, et seulement si quelque chose a changé ou une fois par jour */
+let tour=Promise.resolve();
+const accorde=essai=>tour=tour.catch(()=>{}).then(async()=>{
+  const p=soirs();await(await caches.open('rappel')).put('soirs.json',new Response(JSON.stringify(p),{headers:{'content-type':'application/json'}}));
+  if(!essai&&!cloche.on||Notification.permission!=='granted')return;
+  const envoi=async neuve=>{const{endpoint,keys:{p256dh,auth}}=(await inscription(neuve)).toJSON(),[h,m]=hm(),c={endpoint,p256dh,auth,heure:h*60+m,fuseau:Intl.DateTimeFormat().resolvedOptions().timeZone,sans:Object.keys(p).filter(j=>!p[j])},v=ajd()+JSON.stringify(c);
+    if(!essai&&v===cloche.v)return;
+    await appel('/rappel',essai?{...c,essai}:c);cloche.v=v;noteC()};
+  try{await envoi()}catch(e){if(e.code!==410)throw e;await envoi(true)}});
+/* l'appli déjà ouverte peut tourner avec une copie hors connexion d'avant le rappel : on attend la nouvelle */
+const frais=async()=>{const R=await navigator.serviceWorker.ready;await R.update().catch(()=>{});const w=R.installing||R.waiting;if(w)await new Promise(ok=>{const f=()=>/activated|redundant/.test(w.state)&&ok();w.addEventListener('statechange',f);f();setTimeout(ok,8000)})};
+const SAUF='Rien si ta séance est déjà cochée.',bloque=()=>matchMedia('(display-mode:standalone)').matches?"Les notifications sont bloquées. Appuie longtemps sur l'icône de l'appli, touche «&nbsp;Infos&nbsp;» puis «&nbsp;Notifications&nbsp;», et autorise-les.":"Les notifications sont bloquées. Touche l'icône à gauche de l'adresse du site, puis «&nbsp;Autorisations&nbsp;», et autorise les notifications.";
+const cadran=(t='')=>{const ok=cloche.on&&window.Notification?.permission==='granted';
+  $('rh').value=cloche.h;$('rap').textContent=ok?`Rappel à ${aH()}`:cloche.on?'Rappel bloqué':'Rappel du soir';$('ra').hidden=!!ok;$('rk').hidden=!ok;
+  $('rx').innerHTML=t||(ok?`Activé, chaque soir à ${aH()}, même appli fermée. ${SAUF}`:cloche.on?bloque():`Une notification chaque soir, même appli fermée. ${SAUF}`)};
+/* l'essai est envoyé : on dit s'il est arrivé, sinon où regarder */
+let guet=0;
+const attends=t=>{cadran(t);clearTimeout(guet);guet=setTimeout(()=>cadran("L'essai met parfois quelques minutes. S'il n'arrive pas, ouvre les réglages du téléphone&nbsp;: autorise les notifications de l'appli et de Chrome, et le démarrage automatique de Chrome."),40000)};
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.recu!=='essai')return;clearTimeout(guet);cadran(`Essai reçu, le rappel marche&nbsp;: chaque soir à ${aH()}. ${SAUF}`)});
+$('rap').onclick=()=>{const o=$('rb').hidden;$('rb').hidden=!o;$('cs').hidden=o;$('rap').setAttribute('aria-expanded',o);if(o)cadran()};
+$('ra').onclick=async()=>{const N=window.Notification;
+  if(!N||!window.PushManager||!navigator.serviceWorker)return cadran(/iPhone|iPad/.test(navigator.userAgent)?"Sur iPhone, installe d'abord l'appli, puis active le rappel dedans.":'Ce navigateur ne reçoit pas les notifications. Ouvre le site dans Chrome.');
+  try{if(N.permission==='default')cadran('Touche «&nbsp;Autoriser&nbsp;» dans la fenêtre qui s\'ouvre.');
+    const p=await N.requestPermission();
+    if(p!=='granted')cadran(p==='denied'?bloque():'Pas encore activé&nbsp;: touche de nouveau le bouton, puis autorise les notifications.');
+    else{$('ra').disabled=true;cadran('Un instant…');await frais();await accorde(true);cloche.on=1;noteC();attends(`C'est activé, chaque soir à ${aH()}. Une notification d'essai arrive.`)}}
+  catch(e){cadran(e.name==='AbortError'?"Ce téléphone n'arrive pas à s'inscrire aux notifications. Vérifie que les services Google sont activés dans ses réglages, puis réessaie.":"Ça n'a pas marché. Vérifie le réseau, puis réessaie.")}
+  $('ra').disabled=false};
+$('re').onclick=async()=>{$('re').disabled=true;try{await accorde(true);attends("L'essai est parti, il arrive.")}catch{cadran("L'essai n'est pas parti. Vérifie le réseau, puis réessaie.")}$('re').disabled=false};
+$('rz').onclick=async()=>{clearTimeout(guet);cloche.on=0;delete cloche.v;noteC();cadran('Rappel arrêté.');
+  try{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await appel('/arret',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}catch{}};
+$('rh').addEventListener('change',()=>{if(!/^\d\d:\d\d$/.test($('rh').value))return cadran();clearTimeout(guet);cloche.h=$('rh').value;noteC();cadran(cloche.on?`C'est noté&nbsp;: chaque soir à ${aH()}.`:'');
+  accorde().catch(()=>cadran("Pas de réseau&nbsp;: la nouvelle heure sera prise en compte à la prochaine ouverture."))});
+/* raté : la prochaine ouverture ou le prochain changement recommencera */
+const signale=()=>{if(navigator.serviceWorker&&window.Notification)accorde().catch(()=>{})};
+addEventListener('suivi',signale);addEventListener('online',signale);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&garde.t){clearTimeout(garde.t);garde.t=0;signale()}});
+cadran();signale();
 }
