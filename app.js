@@ -306,9 +306,16 @@ const long=j=>`${JR[(date(j).getDay()+6)%7]} ${jm(date(j))}`,num=j=>+j.slice(8)=
 /* « Soulevé de terre roumain, une jambe » devient « Soulevé de terre » sous un petit dessin */
 const court=n=>n.replace(/ \(.*| roumain|, une jambe| aux barres| sous les barres| haltères| marteau avec rotation| à l'élastique| bras longs/g,'');
 const liste=l=>l.map((x,k)=>(k?k<l.length-1?', ':' et ':'')+x).join('');
-const sortir=id=>{
-  const t=xs(SEANCE[id]).flatMap(x=>[niv(x),leger(x)].map(v=>MV[x].v[v-1].n+' '+MV[x].v[v-1].ch)).join(' ').replace(/&nbsp;/g,' '),h=[8,10].filter(k=>t.includes(` de ${k} kg`)),e=[...new Set([...t.matchAll(/élastique (turquoise|bleu|jaune|textile)/gi)].map(m=>m[1]))];
-  return`<p class="note">À sortir&nbsp;: ${[/barre|Dips/.test(t)&&'barres',/chaise/.test(t)&&'chaise',h.length&&`haltères de ${h.join(' et ')}&nbsp;kg`,e.length&&`élastique${e.length>1?'s':''} ${e.join(' et ')}`,/sac à dos/i.test(t)&&'sac à dos de 7&nbsp;kg'].filter(Boolean).join(', ')}.</p>`};
+/* le matériel du soir, lu dans les versions du moment. k : dessin, n : nom, s : précision donnée juste avant de commencer, c : en court, dans une phrase */
+const TAPIS={k:'tapis',n:'Tapis',s:'déroulé au sol',c:'tapis'},ruban=e=>({k:'ruban',e,n:'Élastique '+e,s:'en bon état',c:'élastique '+e});
+const affaires=id=>{
+  if(!SEANCE[id])return id==='mobilite'?[TAPIS,ruban('jaune')]:[TAPIS];
+  const t=xs(SEANCE[id]).flatMap(x=>[niv(x),leger(x)].map(v=>MV[x].v[v-1].n+' '+MV[x].v[v-1].ch)).join(' ').replace(/&nbsp;/g,' '),
+    q=k=>{const m=[...t.matchAll(new RegExp(`(un|deux) haltères? de ${k} kg`,'gi'))].map(m=>m[1].toLowerCase());return m.includes('deux')?'deux':m[0]||''},h=[8,10].filter(q);
+  return[TAPIS,/barre|Dips/.test(t)&&{k:'barres',n:'Barres',s:'stables, vis serrées',c:'barres'},/chaise/.test(t)&&{k:'chaise',n:'Chaise',s:'contre un mur',c:'chaise'},/canapé|Fente bulgare/.test(t)&&{k:'canape',n:'Canapé',s:'place libre devant',c:'canapé'},
+    h.length&&{k:'haltere',n:h.length<2&&q(h[0])==='un'?'Haltère':'Haltères',s:h.map(k=>`${q(k)} de ${k}&nbsp;kg`).join(',<br>'),c:`haltères de ${h.join(' et ')}&nbsp;kg`},
+    ...new Set([...t.matchAll(/élastique (turquoise|bleu|jaune|textile)/gi)].map(m=>m[1])),/sac à dos/i.test(t)&&{k:'sac',n:'Sac à dos',s:'7&nbsp;kg, bien serré',c:'sac à dos de 7&nbsp;kg'}].filter(Boolean).map(a=>a.k?a:ruban(a))};
+const sortir=id=>`<p class="note">À préparer&nbsp;: ${affaires(id).map(a=>a.c).join(', ')}.</p>`;
 /* ce qui a changé depuis la dernière fois */
 const neuf=id=>{const S=filme(cle(0)),l=xs(SEANCE[id]).map(x=>({x,s:S.x[cl(x)],c:cible(x)}));
   if(S.leger)return'Semaine légère&nbsp;: deux séries dures au lieu de trois.';
@@ -550,14 +557,24 @@ const ouvre=(id,d)=>{const E=etapes(id);M={id,E,j:ajd(),i:0,t:0,run:0,dit:{},...
 /* avant de commencer : le matériel, le son, et ce que veut dire chaque bip. La séance part avec le bouton */
 const SON={1:['Voix et bips',"La voix dit l'exercice, les répétitions et la suite. Les bips donnent le départ et la fin."],2:['Bips',"Pas de voix&nbsp;: l'écran dit quoi faire."],0:['Muet',"Aucun son&nbsp;: l'écran dit quoi faire."]};
 const SIGNE={c:[[880,.13,0],[880,.13,.5],[880,.13,1]],l:[[1175,.42,0]],g:[[523,.12,0],[523,.2,.17]]};
+/* le matériel en dessins, aux couleurs des schémas : jaune ce qu'on prend en main, bleu clair les meubles, chaque élastique dans sa couleur */
+const TEINTE={jaune:'#ffd23e',turquoise:'#45d3cf',bleu:'#7db4ff',textile:'#7db4ff'},PI={
+  tapis:['#ff8a6d','<rect x="3" y="24" width="29" height="5" rx="2.5"/><circle cx="32" cy="20" r="7.2" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="20" r="1.8"/>'],
+  barres:['#ffd23e','<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path opacity=".5" d="M21 27V9q0-4 4-4h10q4 0 4 4v18"/><path d="M5 31V13q0-4 4-4h10q4 0 4 4v18"/></g>'],
+  chaise:['#8fc9d8','<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M13 4v27M13 18h18v13"/>'],
+  canape:['#8fc9d8','<path opacity=".55" d="M8 18v-7q0-5 5-5h18q5 0 5 5v7z"/><path d="M3 17q0-3 3.5-3t3.5 3v3h24v-3q0-3 3.5-3t3.5 3v10q0 2-2 2H5q-2 0-2-2z"/>'],
+  haltere:['#ffd23e','<rect x="2" y="12" width="5" height="10" rx="2"/><rect x="8.5" y="7" width="6.5" height="20" rx="2.5"/><rect x="15" y="15" width="14" height="4"/><rect x="29" y="7" width="6.5" height="20" rx="2.5"/><rect x="37" y="12" width="5" height="10" rx="2"/>'],
+  ruban:['','<rect x="5" y="9" width="34" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="4.5"/>'],
+  sac:['#ffd23e','<path fill="none" stroke="currentColor" stroke-width="3" d="M17 9q0-5 5-5t5 5"/><rect x="11" y="8" width="22" height="23" rx="7"/><rect x="15.5" y="19" width="13" height="7.5" rx="2.5" fill="#10546b"/>']};
+const picto=a=>`<svg viewBox="0 0 44 34" fill="currentColor" style="color:${TEINTE[a.e]||PI[a.k][0]}" aria-hidden="true">${PI[a.k][1]}</svg>`;
 const reveil=()=>{ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume?.()},etire=()=>M.id.startsWith('mob');
-const signes=()=>etire()?et.son?[['c','3&nbsp;bips courts','Ça finit dans 3&nbsp;secondes.'],['m','1&nbsp;bip long',"L'étirement suivant."]]:[]
-  :et.son?[['c','3&nbsp;bips courts','Ça finit dans 3&nbsp;secondes.'],['l','1&nbsp;bip long',"À toi. L'écran devient corail."],['g','2&nbsp;bips graves',"Récup. L'écran devient bleu."]]:[['l','Écran corail','À toi.'],['g','Écran bleu','Récup.']];
+const signes=()=>etire()?et.son?[['c','3&nbsp;bips courts','Fin dans 3&nbsp;s'],['m','1&nbsp;bip long','Étirement suivant']]:[]
+  :et.son?[['c','3&nbsp;bips courts','Fin dans 3&nbsp;s'],['l','1&nbsp;bip long','À toi<br>écran corail'],['g','2&nbsp;bips graves','Récup<br>écran bleu']]:[['l','Écran corail','À toi'],['g','Écran bleu','Récup']];
 const pret=()=>{const m=et.son,s=SEANCE[M.id],l=signes(),sourd=m===1&&syn.getVoices().length&&!voix().length;
   $('t').dataset.k='pret';$('te').textContent='Avant de commencer';$('tn').innerHTML=`${s?s.n:'Mobilité'}<br>${M.id==='mobilite8'?8:15}&nbsp;minutes`;
-  $('tr').innerHTML=`<div><h2>Avant de commencer</h2>${s?sortir(M.id):`<p class="note">À sortir&nbsp;: ${M.id==='mobilite'?'un tapis, élastique jaune':'un tapis'}.</p>`}</div>
+  $('tr').innerHTML=`<div><h2>À préparer</h2><ul class="prep">${affaires(M.id).map(a=>`<li>${picto(a)}<span><b>${a.n}</b>${a.s}</span></li>`).join('')}</ul></div>
   <div><div class="son" role="radiogroup" aria-label="Son">${MODES.map(k=>`<button type="button" role="radio" data-son="${k}" aria-checked="${k===m}">${SON[k][0]}</button>`).join('')}</div><p>${sourd?'Pas de voix française sur ce téléphone, seuls les bips sonneront.':m===1&&!s?"La voix dit l'étirement et la suite. Les bips donnent le départ et la fin.":SON[m][1]}</p></div>
-  <div class="signes">${l.map(([k,a,b])=>`<button type="button" data-signe="${k}" ${m?'':'disabled'}><span class="sg ${k}">${'<i></i>'.repeat(m?k==='c'?3:k==='g'?2:1:0)}</span><span><b>${a}</b>${b}</span></button>`).join('')}${m?'<p>Touche une ligne pour l\'entendre. Rien&nbsp;? Monte le volume.</p>':''}</div>
+  <div class="signes">${l.map(([k,a,b])=>`<button type="button" data-signe="${k}" ${m?'':'disabled'}><span class="sg ${k}">${'<i></i>'.repeat(m?k==='c'?3:k==='g'?2:1:0)}</span><span><b>${a}</b>${b}</span></button>`).join('')}${m?'<p>Touche pour écouter. Rien&nbsp;? Monte le volume.</p>':''}</div>
   <button type="button" class="go" id="tgo">Commencer</button>`};
 const prepare=id=>{M={id,E:etapes(id),j:ajd(),i:0,t:0,run:0,dit:{},pret:1};if($('fiche').open)$('fiche').close();$('to').hidden=true;pret();if(!$('t').open)$('t').showModal();$('tr').scrollTop=0;$('tgo').focus({preventScroll:true})};
 const joueSigne=k=>{reveil();chut();SIGNE[k==='m'?'l':k].forEach(([f,d,t])=>bip(f,d,t));vibre(60);parle(k==='l'?'À toi, 5 répétitions':k==='g'?'Récup. Ensuite : dips':k==='m'?'Posture de l\'enfant':'',500)};
