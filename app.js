@@ -121,6 +121,8 @@ const anime=r=>r.querySelectorAll('.fig:not([data-ok])').forEach(s=>{s.dataset.o
 
 /* ---------- programme : chaque exercice a 2 à 4 versions, de la plus facile à la plus dure ; la page n'en montre qu'une.
    d : version de départ, à ajuster avec « Plus facile » et « Plus dur ». u : unité (rep, lg = série longue, jam = par jambe, len = lentes, ten, lsi, cot = tenues) */
+/* en attendant d'avoir des haltères de 6 kg : 10 kg à deux mains, soit 5 kg par bras. La phrase disparaît toute seule le 16 janvier */
+const ATTEND=Date.now()<Date.UTC(2027,0,16),SIX='Deux haltères de 6&nbsp;kg'+(ATTEND?', ou un de 10&nbsp;kg à&nbsp;deux&nbsp;mains':'');
 const MV={
  pompes:{d:2,c:'Corps en planche, coudes à 45°. Poitrine près du sol, puis repousse fort.',v:[{n:'Pompes',ch:'Mains sur les barres',f:'pompes1'},{n:'Pompes',ch:'Au sol',f:'pompes'},{n:'Pompes',ch:'Pieds sur le canapé',f:'pompes3'},{n:'Pompes',ch:'Pieds sur le canapé, sac à dos de 7&nbsp;kg bien serré',f:'pompes4'}]},
  rdl:{d:2,c:"Dos plat, genou à peine plié. Recule les fesses et descends la charge le long de la jambe, jusqu'à sentir tirer derrière la cuisse.",v:[{n:'Soulevé de terre roumain',ch:'Deux jambes, deux haltères de 10&nbsp;kg',u:'lg',f:'rdl2'},{n:'Soulevé de terre roumain, une jambe',ch:"Un haltère de 10&nbsp;kg, l'autre main sur la barre",u:'jam',f:'rdlb'},{n:'Soulevé de terre roumain, une jambe',ch:'Deux haltères de 10&nbsp;kg',u:'jam',f:'rdl'}]},
@@ -131,7 +133,7 @@ const MV={
  longue:{d:2,u:'ten',c:'Fesses serrées, côtes rentrées. Pousse fort dans le sol.',v:[{n:'Planche bras longs',ch:'Mains 10&nbsp;cm devant les épaules',f:'longue1'},{n:'Planche bras longs',ch:'Mains 30&nbsp;cm devant les épaules',f:'longue2'},{n:'Planche bras longs',ch:'Mains 30&nbsp;cm devant, un pied décollé',f:'longue3'}]},
  dips:{d:1,c:"Épaules basses, coudes vers l'arrière. Arrête-toi quand les coudes sont à l'angle droit.",v:[{n:'Dips',ch:'Pieds au sol, les jambes aident',f:'dips1'},{n:'Dips',ch:'Poids du corps',f:'dips'},{n:'Dips',ch:'Sac à dos de 7&nbsp;kg bien serré',f:'dips3'}]},
  ecartes:{d:1,u:'len',c:"Bras tendus devant toi, à hauteur d'épaules. Serre les omoplates et ouvre jusqu'à toucher la poitrine, reviens en 3&nbsp;s. Trop dur&nbsp;? Écarte plus les mains au départ.",v:[{n:"Ouvertures à l'élastique (pull-apart)",ch:'Élastique turquoise, un seul brin de la boucle',f:'ecartes'},{n:"Ouvertures à l'élastique (pull-apart)",ch:'Élastique jaune, un seul brin de la boucle',f:'ecartes3'}]},
- developpe:{d:2,c:'Debout, fessiers et ventre serrés, sans cambrer. Finis les bras près des oreilles.',v:[{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg, avec élan des jambes',f:'dev1'},{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg',f:'developpe'},{n:'Développé haltères',ch:'Deux haltères de 10&nbsp;kg',f:'developpe'}]},
+ developpe:{d:1,de:'2027-01-02',avant:'Deux haltères de 8&nbsp;kg',c:'Debout, fessiers et ventre serrés, sans cambrer. Finis les bras près des oreilles, redescends en 3&nbsp;s.',v:[{n:'Développé haltères',ch:SIX,u:'moy',f:'developpe'},{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg, avec élan des jambes',f:'dev1'},{n:'Développé haltères',ch:'Deux haltères de 8&nbsp;kg',f:'developpe',l:1},{n:'Développé haltères',ch:'Deux haltères de 10&nbsp;kg',f:'developpe',l:1}]},
  rowing:{d:3,c:'Une main par barre, corps gainé. Tire la poitrine entre les barres, pause 1&nbsp;s en haut.',v:[{n:'Tirage sous les barres',ch:'Genoux pliés',f:'row1'},{n:'Tirage sous les barres',ch:'Jambes tendues',f:'rowing'},{n:'Tirage sous les barres',ch:'Pieds sur une chaise',f:'row3'},{n:'Tirage sous les barres',ch:'Pieds sur une chaise, pause 3&nbsp;s en haut',f:'row4'}]},
  squat:{d:2,c:'Le genou suit la pointe du pied. Descends en 3&nbsp;s, pousse dans le talon pour remonter.',v:[{n:'Squat haltères',ch:'Deux haltères de 10&nbsp;kg',u:'lg',f:'squat2'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg, pied arrière sur le canapé',u:'jam',f:'bulgare'},{n:'Fente bulgare',ch:'Deux haltères de 10&nbsp;kg, sac à dos de 7&nbsp;kg',u:'jam',f:'bulgare2'},{n:'Squat sur une jambe',ch:'Une main sur la barre',u:'jam',f:'pistolb',l:2}]},
  thrust:{d:2,u:'jam',c:'Un pied au sol, monte le bassin à hauteur des épaules, pause 1&nbsp;s.',v:[{n:'Hip thrust une jambe',ch:'Dos au sol',f:'thrust1'},{n:'Hip thrust une jambe',ch:'Haut du dos sur le canapé',f:'thrust'},{n:'Hip thrust une jambe',ch:'Dos au canapé, un haltère de 10&nbsp;kg sur le bassin',f:'thrust3'}]},
@@ -146,7 +148,7 @@ const SE=[
 ];
 /* version au sol, en option, les soirs de jambes lourdes */
 MV.ecartes2={...MV.ecartes,c:"Assise en tailleur, dos droit, bras tendus à hauteur d'épaules. Ouvre jusqu'à toucher la poitrine, reviens en 3&nbsp;s.",v:MV.ecartes.v.map((w,i)=>({...w,f:i?'ecartes4':'ecartes2'}))};
-MV.developpe2={...MV.developpe,c:'À genoux, fessiers et ventre serrés, sans cambrer. Finis les bras près des oreilles.',v:[{n:'Développé haltères',ch:'Un haltère de 10&nbsp;kg tenu à deux mains'},...MV.developpe.v.slice(1)].map(w=>({...w,f:'developpe2'}))};
+MV.developpe2={...MV.developpe,c:'À genoux, fessiers et ventre serrés, sans cambrer. Finis les bras près des oreilles, redescends doucement.',v:[MV.developpe.v[0],{n:'Développé haltères',ch:'Deux haltères de 6&nbsp;kg, descente en 4&nbsp;s'},...MV.developpe.v.slice(2)].map(w=>({...w,f:'developpe2'}))};
 const ALT={squat:'thrust',rdl:'pontl',ecartes:'ecartes2',developpe:'developpe2'},cl=x=>x.replace('2','');
 const lourd=()=>et.sol===ajd(),xs=s=>s.x.map(x=>lourd()&&ALT[x]||x);
 const EC=[['genoux','Genoux hauts sur place'],['cercles','Grands cercles de bras'],['squat','Squats souples'],['chien','Planche, puis chien tête en bas']];
@@ -194,10 +196,10 @@ const garde=()=>{film=[];clearTimeout(garde.t);garde.t=setTimeout(()=>{garde.t=0
 
 /* ---------- la surcharge progressive, déduite du carnet
    s : les trois premiers crans, un par semaine faite ; pas, lo, hi : au-delà ; l : série légère */
-const U={rep:{s:[5,6,7],pas:1,lo:3,hi:8,l:5,m:'répétitions',b:'rép.'},lg:{s:[10,11,12],pas:1,lo:8,hi:12,l:8,m:'répétitions',b:'rép.'},jam:{s:[4,5,6],pas:1,lo:3,hi:6,l:4,m:'répétitions par jambe',b:'rép. par jambe'},len:{s:[10,10,10],pas:2,lo:6,hi:10,l:8,m:'répétitions lentes',b:'rép. lentes'},
+const U={rep:{s:[5,6,7],pas:1,lo:3,hi:8,l:5,m:'répétitions',b:'rép.'},moy:{s:[6,7,8],pas:1,lo:4,hi:10,l:4,m:'répétitions',b:'rép.'},lg:{s:[10,11,12],pas:1,lo:8,hi:12,l:8,m:'répétitions',b:'rép.'},jam:{s:[4,5,6],pas:1,lo:3,hi:6,l:4,m:'répétitions par jambe',b:'rép. par jambe'},len:{s:[10,10,10],pas:2,lo:6,hi:10,l:8,m:'répétitions lentes',b:'rép. lentes'},
  ten:{s:[15,18,20],pas:3,lo:9,hi:30,l:12,h:1,m:'secondes'},lsi:{s:[10,12,15],pas:3,lo:5,hi:24,l:8,h:1,m:'secondes'},cot:{s:[12,15,18],pas:3,lo:8,hi:18,l:10,h:1,m:'secondes par côté'}};
 const SEANCE=Object.fromEntries(SE.map(s=>[s.id,s])),TOUS=[...new Set([...SE.flatMap(s=>s.x),...Object.values(ALT).map(cl)])];
-const exos=j=>{const s=SEANCE[et.d[j]];return s?s.x.map(x=>cl(et.l[j]&&ALT[x]||x)):[]};
+const exos=j=>{const s=SEANCE[et.d[j]];return s?s.x.map(x=>cl(et.l[j]&&ALT[x]||x)).filter(x=>!(j<MV[x].de)):[]}; /* de : date où un exercice a été remanié ; il repart de là */
 const unite=(x,v)=>MV[x].v[v-1].u||MV[x].u||'rep',val=(u,r)=>r<0?Math.max(u.lo,u.s[0]+r*u.pas):r<3?u.s[r]:Math.min(u.hi,u.s[2]+(r-2)*u.pas);
 const bout=(x,v)=>{const u=U[unite(x,v)];return 2+Math.max(0,Math.ceil((u.hi-u.s[2])/u.pas))}; /* dernier cran de la dernière version */
 /* à la main : on change de version, et en bout de liste on joue sur le nombre */
@@ -214,10 +216,10 @@ const filme=k=>{
   while(film.length<=i){
     const n=film.length,p=film[n-1],J=jours(jour(plus(date(et.s0),7*n))),pos=p?p.pos+p.compte:0,leger=FACILES[pos%8]>1,E=n===K&&encours(),faits=E?E.x:new Set(n<K?J.flatMap(exos):TOUS),x={},fin={};
     for(const e of TOUS){
-      let s=p?p.fin[e]:{v:et.b0[e]?.[0]||MV[e].d,r:et.b0[e]?.[1]||0,der:0};const top=MV[e].v.length;
+      const{de,d}=MV[e],b=de?0:et.b0[e],top=MV[e].v.length;let s=p?p.fin[e]:{v:b?.[0]||d,r:b?.[1]||0,der:0};
       if(n-s.der>3)s={...s,r:Math.min(0,s.r)};
       if(!leger&&s.r>2&&s.v<top)s={...s,v:s.v+1,r:0};
-      for(const j of J){const a=et.f[j]?.[e];if(a)s={...s,...pousse(e,s,a)}}
+      for(const j of J){const a=j<de?0:et.f[j]?.[e];if(a)s={...s,...pousse(e,s,a)}}
       x[e]=s;
       fin[e]=faits.has(e)?{v:s.v,r:leger?s.r:Math.min(s.r+1,s.v<top?3:bout(e,s.v)),der:n,av:{v:s.v,n:val(U[unite(e,s.v)],leger?Math.min(0,s.r):s.r)}}:s;if(fin[e].av)fin[e].haut=mieux(s.haut,fin[e].av)}
     film.push({k:J[0],pos,leger,x,fin,compte:+(n>K||(E?E.n:J.filter(j=>et.d[j]).length)>1)})}
@@ -311,16 +313,16 @@ const TAPIS={k:'tapis',n:'Tapis',s:'déroulé au sol',c:'tapis'},ruban=e=>({k:'r
 const affaires=id=>{
   if(!SEANCE[id])return id==='mobilite'?[TAPIS,ruban('jaune')]:[TAPIS];
   const t=xs(SEANCE[id]).flatMap(x=>[niv(x),leger(x)].map(v=>MV[x].v[v-1].n+' '+MV[x].v[v-1].ch)).join(' ').replace(/&nbsp;/g,' '),
-    q=k=>{const m=[...t.matchAll(new RegExp(`(un|deux) haltères? de ${k} kg`,'gi'))].map(m=>m[1].toLowerCase());return m.includes('deux')?'deux':m[0]||''},h=[8,10].filter(q);
+    q=k=>{const m=[...t.matchAll(new RegExp(`(un|deux) haltères? de ${k} kg`,'gi'))].map(m=>m[1].toLowerCase());return m.includes('deux')?'deux':m[0]||''},h=[6,8,10].filter(q);
   return[TAPIS,/barre|Dips/.test(t)&&{k:'barres',n:'Barres',s:'stables, vis serrées',c:'barres'},/chaise/.test(t)&&{k:'chaise',n:'Chaise',s:'contre un mur',c:'chaise'},/canapé|Fente bulgare/.test(t)&&{k:'canape',n:'Canapé',s:'place libre devant',c:'canapé'},
-    h.length&&{k:'haltere',n:h.length<2&&q(h[0])==='un'?'Haltère':'Haltères',s:h.map(k=>`${q(k)} de ${k}&nbsp;kg`).join(',<br>'),c:`haltères de ${h.join(' et ')}&nbsp;kg`},
+    h.length&&{k:'haltere',n:h.length<2&&q(h[0])==='un'?'Haltère':'Haltères',s:h.map(k=>`${q(k)} de ${k}&nbsp;kg${k===6&&ATTEND?'<br>(sinon un de 10&nbsp;kg)':''}`).join(',<br>'),c:`haltères de ${h.join(' et ')}&nbsp;kg`},
     ...new Set([...t.matchAll(/élastique (turquoise|bleu|jaune|textile)/gi)].map(m=>m[1])),/sac à dos/i.test(t)&&{k:'sac',n:'Sac à dos',s:'7&nbsp;kg, bien serré',c:'sac à dos de 7&nbsp;kg'}].filter(Boolean).map(a=>a.k?a:ruban(a))};
 const sortir=id=>`<p class="note">À préparer&nbsp;: ${affaires(id).map(a=>a.c).join(', ')}.</p>`;
 /* ce qui a changé depuis la dernière fois */
 const neuf=id=>{const S=filme(cle(0)),l=xs(SEANCE[id]).map(x=>({x,s:S.x[cl(x)],c:cible(x)}));
   if(S.leger)return'Semaine légère&nbsp;: deux séries dures au lieu de trois.';
   if(jours(cle(0)).some(j=>j<ajd()&&et.d[j]===id))return'';
-  const v=l.filter(o=>o.s.av&&o.s.v>o.s.av.v),p=l.filter(o=>o.s.av&&o.s.v===o.s.av.v&&o.c.n>o.s.av.n);
+  const v=l.filter(o=>o.s.av?o.s.v>o.s.av.v:Object.keys(et.d).some(j=>j<MV[o.x].de&&et.d[j]===id)),p=l.filter(o=>o.s.av&&o.s.v===o.s.av.v&&o.c.n>o.s.av.n);
   if(v.length===1)return`Nouveau&nbsp;: ${min(court(v[0].c.w.n))}, ${min(v[0].c.w.ch)}.`;
   if(v.length)return`Un cran plus dur&nbsp;: ${liste(v.map(o=>min(court(o.c.w.n))))}.`;
   return p.length?p.every(o=>o.c.h)?'Quelques secondes de plus que la dernière fois.':'Une répétition de plus que la dernière fois.':''};
@@ -406,7 +408,7 @@ let fj='';
 const ligne=(q,t,s,j)=>`<button type="button" class="coche ligne" data-q="${q}" data-le="${j}" aria-pressed="${fait(j,q)}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
 const fiche=()=>{if(!fj)return;
   const j=fj,a=ajd(),k=lundi(j),i=jours(k).indexOf(j),w=sem(k),S=filme(k),g=grimpes(k).includes(i),grimpe=g||et.e[j],off=et.o[j],x=off?'off':j<a?prevu(j):w.p[i],r=et.d[j]||(SEANCE[x]?x:''),s8=S.pos%8,s=SEANCE[r];
-  const ex=s?`<ul class="ex">${s.x.map(x=>(et.d[j]?et.l[j]:j===a&&lourd())&&ALT[x]||x).map(x=>{const c=cible(x,1,undefined,k);return`<li><b>${court(c.w.n)}</b> ${series(k)}&nbsp;séries de ${c.t}<small>${c.w.ch}</small></li>`}).join('')}</ul>`:'';
+  const ex=s?`<ul class="ex">${s.x.map(x=>(et.d[j]?et.l[j]:j===a&&lourd())&&ALT[x]||x).map(x=>{const c=cible(x,1,undefined,k),m=MV[x];return`<li><b>${court(c.w.n)}</b>${j<m.de?`<small>${m.avant}</small>`:` ${series(k)}&nbsp;séries de ${c.t}<small>${c.w.ch}</small>`}</li>`}).join('')}</ul>`:'';
   const autres=[...(grimpe?[]:['e']),...SE.map(s=>s.id),...(grimpe||et.m[j]?[]:['mobilite']),...(j<a?['off']:[])].filter(q=>q!==r);
   $('fc').innerHTML=`<header><h2 id="ft">${long(j)}</h2><button type="button" id="fx">Fermer</button></header><p class="sous">${j===a?'Ce soir, semaine':'Semaine'} ${s8+1} sur 8${S.leger?', légère':''}</p>`
    +(j>=a?`<div class="inters"><button type="button" class="inter" id="fe" role="switch" aria-checked="${g}">Jour d'escalade</button><button type="button" class="inter" data-q="off" data-le="${j}" role="switch" aria-checked="${!!off}">Repos, pas disponible</button></div>`:'')
